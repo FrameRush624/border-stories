@@ -667,12 +667,10 @@ def run_long(state):
 
 # ---------------------------------------------------------------- SHORTS
 def run_short(state):
-    # Prefer the published queue; if empty, allow testing a Short from the pending long-video job.
-    from_pending_job = not bool(state.get("queue"))
-    pending_job = L.oku(WORK / "job.json", {}) if from_pending_job else {}
-    queue = pending_job.get("shorts", []) if from_pending_job else state.get("queue", [])
+    # Publish only independently generated Shorts saved in the persistent queue.
+    queue = state.get("queue", [])
     if not queue:
-        print("No Shorts waiting yet.")
+        print("No independent Shorts waiting yet.")
         return
     item = queue[0]
     voice = WORK / "short.mp3"
@@ -716,12 +714,8 @@ def run_short(state):
     description += "\n\n#Shorts #geography #borders #maps"
     tags = item.get("tags") or ["geography", "borders", "world borders", "maps", "history", "geography facts", "shorts"]
     video_id, _ = upload(final, item["title"], description, tags, cover)
-    if from_pending_job:
-        pending_job["shorts"] = queue[1:]
-        L.yaz(WORK / "job.json", pending_job)
-    else:
-        state["queue"].pop(0)
-        L.yaz(STATE, state)
+    state["queue"].pop(0)
+    L.yaz(STATE, state)
     bot.kapak_yukle(video_id, cover)
 
 
