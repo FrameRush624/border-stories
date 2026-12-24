@@ -9,130 +9,6 @@
  ],
  "queue": [
   {
-   "title": "You Can See Tomorrow From Yesterday",
-   "thumb_words": "One Day Apart",
-   "text": "You can stand in the United States and look directly into tomorrow. The Diomede Islands sit in the middle of the Bering Strait just 2.4 miles apart. Big Diomede belongs to Russia and Little Diomede belongs to the United States. Because the International Date Line runs right between them, Big Diomede is nearly a day ahead of its neighbor. Locals call them Tomorrow Island and Yesterday Island. Under the right winter conditions, an ice bridge even connects the two countries across this narrow gap.",
-   "description": "Discover the fascinating geography of the Diomede Islands, located in the middle of the Bering Strait between mainland Alaska and Siberia. Consisting of two rocky, mesa-like islands—Big Diomede in Russia and Little Diomede in the United States—these landmasses are separated by just 2.4 miles at their closest points. \n\nBecause the International Date Line passes directly between them, Big Diomede is 21 hours ahead of Little Diomede, earning them the nicknames Tomorrow Island and Yesterday Island. Once part of the ancient Bering land bridge, this narrow water gap served as the \"Ice Curtain\" during the Cold War. Under the right winter conditions, a natural ice bridge can even span the distance between the two nations.\n\nHave you ever wondered what it would feel like to look across a narrow strait and see the next calendar day right before your eyes?",
-   "tags": [
-    "Diomede Islands",
-    "Bering Strait",
-    "International Date Line",
-    "Alaska",
-    "Russia",
-    "Geography",
-    "Big Diomede",
-    "Little Diomede",
-    "Time Zones",
-    "Tomorrow Island",
-    "Yesterday Island",
-    "Bering Land Bridge",
-    "Chukotka",
-    "Ice Curtain",
-    "Strange Borders"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "United States",
-      "Russia"
-     ],
-     "focus": {
-      "lat": 65.75,
-      "lon": -169.0,
-      "span": 45.0
-     },
-     "labels": [
-      {
-       "name": "Bering Strait",
-       "lat": 65.5,
-       "lon": -168.0
-      }
-     ]
-    },
-    {
-     "countries": [
-      "United States",
-      "Russia"
-     ],
-     "focus": {
-      "lat": 65.77,
-      "lon": -168.95,
-      "span": 4.0
-     },
-     "labels": [
-      {
-       "name": "Diomede Islands",
-       "lat": 65.77,
-       "lon": -168.95
-      }
-     ]
-    },
-    {
-     "countries": [
-      "United States",
-      "Russia"
-     ],
-     "focus": {
-      "lat": 65.77,
-      "lon": -168.95,
-      "span": 0.8
-     },
-     "labels": [
-      {
-       "name": "Big Diomede (Russia)",
-       "lat": 65.78,
-       "lon": -169.08
-      },
-      {
-       "name": "Little Diomede (USA)",
-       "lat": 65.75,
-       "lon": -168.92
-      }
-     ]
-    },
-    {
-     "countries": [
-      "United States",
-      "Russia"
-     ],
-     "focus": {
-      "lat": 65.77,
-      "lon": -168.95,
-      "span": 0.5
-     },
-     "labels": [
-      {
-       "name": "International Date Line",
-       "lat": 65.77,
-       "lon": -168.99
-      }
-     ]
-    }
-   ],
-   "topic": "The Diomede Islands: two countries, one day apart",
-   "map": {
-    "countries": [
-     "United States",
-     "Russia"
-    ],
-    "focus": {
-     "lat": 65.75,
-     "lon": -169.0,
-     "span": 45.0
-    },
-    "labels": [
-     {
-      "name": "Bering Strait",
-      "lat": 65.5,
-      "lon": -168.0
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Diomede_Islands"
-   ]
-  },
-  {
    "title": "Why Alaska Belongs to the United States",
    "thumb_words": "Russia's Biggest Mistake",
    "text": "Russia once feared it would lose Alaska to the British Empire without getting a single ruble. Following a catastrophic defeat in the Crimean War, Tsar Alexander II chose to sell the vast territory to the United States instead. On March 30, 1867, U.S. Secretary of State William H. Seward agreed to the Alaska Purchase for just 7.22 million dollars. Although critics mocked the acquisition as Seward's Folly, this massive land deal expanded the United States by over 580,000 square miles, ultimately leading to statehood in 1959.",
@@ -261,6 +137,11 @@
    "topic": "Baarle: the town split between Belgium and the Netherlands",
    "date": "2026-12-24",
    "video_id": "qvpkXimg70c"
+  },
+  {
+   "topic": "The Diomede Islands: two countries, one day apart",
+   "date": "2026-12-24",
+   "video_id": "6kpfyKOzVYU"
   }
  ]
 }
