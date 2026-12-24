@@ -20,6 +20,7 @@ import long_bot as L
 bot.VOICE = "en-US-AndrewNeural"
 bot.VOICE_RATE = "+5%"
 WORK = Path("work_border")
+SHORT_WORK = Path("work_shorts")
 STATE = Path("border_state.json")
 L.WORK = WORK
 FONT = L.FONT
@@ -371,12 +372,11 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
 
 
 # ---------------------------------------------------------------- INDEPENDENT SHORTS
-def make_independent_shorts(state, main_topic):
-    """Create three standalone Shorts on topics unrelated to today's long video."""
+def make_independent_shorts(state):
+    """Create three standalone Shorts independently of the long-video pipeline."""
     used = {str(x.get("topic", "")).strip() for x in state.get("short_history", [])}
     used.update(str(x.get("topic", "")).strip() for x in state.get("queue", []))
     used.update(str(x.get("topic", "")).strip() for x in state.get("history", []))
-    used.add(str(main_topic).strip())
     topics = [topic for topic in TOPICS if topic not in used][:3]
     if len(topics) < 3:
         raise RuntimeError("Not enough unused independent Shorts topics")
@@ -650,28 +650,32 @@ def run_long(state):
         t += bot.sure_al(p)
     description = (str(job.get("description", "")) + "\n\n" + "\n".join(chapters)
                    + "\n\nSources:\n" + "\n".join(job["sources"]))
-    # Prepare a separate three-Short batch before publishing the long video.
-    independent_shorts = make_independent_shorts(state, job["topic"])
     video_id, _ = upload(final, job["title"], description, job.get("tags"), cover)
     job["done"] = True
     L.yaz(job_file, job)
     state["history"].append({"topic": job["topic"], "title": job["title"], "video_id": video_id,
                              "date": date.today().isoformat()})
-    state["queue"] = (state.get("queue", []) + independent_shorts)[-9:]
-    state.setdefault("short_history", []).extend(
-        {"topic": s["topic"], "date": date.today().isoformat()} for s in independent_shorts
-    )
     L.yaz(STATE, state)
     bot.kapak_yukle(video_id, cover)
 
 
 # ---------------------------------------------------------------- SHORTS
 def run_short(state):
-    # Publish only independently generated Shorts saved in the persistent queue.
+    # Shorts use their own work directory and can run without a long-video job.
+    global WORK
+    WORK = SHORT_WORK
+    L.WORK = WORK
+    WORK.mkdir(exist_ok=True)
+
+    # Generate a standalone batch when the Shorts queue is empty.
     queue = state.get("queue", [])
     if not queue:
-        print("No independent Shorts waiting yet.")
-        return
+        print("Shorts queue empty; generating an independent batch.", flush=True)
+        independent_shorts = make_independent_shorts(state)
+        state["queue"] = independent_shorts
+        L.yaz(STATE, state)
+        queue = state["queue"]
+        print(f"Generated {len(queue)} independent Shorts; none depend on a long video.", flush=True)
     item = queue[0]
     voice = WORK / "short.mp3"
     words = speak(item["text"], voice)
@@ -715,6 +719,9 @@ def run_short(state):
     tags = item.get("tags") or ["geography", "borders", "world borders", "maps", "history", "geography facts", "shorts"]
     video_id, _ = upload(final, item["title"], description, tags, cover)
     state["queue"].pop(0)
+    state.setdefault("short_history", []).append({
+        "topic": item.get("topic", item["title"]), "date": date.today().isoformat(), "video_id": video_id
+    })
     L.yaz(STATE, state)
     bot.kapak_yukle(video_id, cover)
 
