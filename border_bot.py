@@ -327,16 +327,12 @@ answered in the next one. The last section answers the main question and invites
 Each section has 5-7 shots. Alternate precise border maps, close-up border views, regional context maps, and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration. If a topic has no suitable archival photo, plan a distinct map treatment that explains the border from another angle (overview, close-up, neighboring countries, enclave/exclave, coastline or terrain):
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
 The first shot of every section is a map and its cue occurs near the start. Never use a visual unrelated to the sentence being narrated.
-Also write 3 Shorts, each about a DIFFERENT surprising detail from the sources, 70-95 words, self-contained,
-never repeating the title aloud, with its own map.
 Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thumb_words":"2-4 punchy words",
 "thumb_map":{{map}},"description":"3-4 useful paragraphs, 700-1400 characters, explain the story, key facts and context, end with a natural question; no keyword stuffing","tags":["15-20 specific searchable YouTube tags"],
-"sections":[{{"heading":"...","text":"...","shots":[...]}}],
-"shorts":[{{"title":"max 60 chars","thumb_words":"2-4 words","text":"...","description":"3-4 useful paragraphs, 500-1000 characters, specific context and a natural question; no keyword stuffing","tags":["12-18 specific tags for this Short"],"map":{{map}}}}]}}""")
+"sections":[{{"heading":"...","text":"...","shots":[...]}}]}}""")
     sections = job.get("sections", [])
-    shorts = job.get("shorts", [])[:3]
-    if len(sections) != 8 or len(shorts) < 3:
-        raise RuntimeError("Script is incomplete")
+    if len(sections) != 8:
+        raise RuntimeError("Long-video script is incomplete")
     for section_item in sections:
         section_text = str(section_item.get("text", ""))
         shots = section_item.get("shots", [])
@@ -350,14 +346,12 @@ Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thu
 Remove or fix every claim not supported by SOURCES. Make stiff sentences sound spoken. Keep counts and lengths.
 SOURCES: {src}
 SECTIONS: {json.dumps([s['text'] for s in sections])}
-SHORTS: {json.dumps([s['text'] for s in shorts])}
-Return JSON {{"sections":["..."],"shorts":["..."]}}""")
-    for items, key in ((sections, "sections"), (shorts, "shorts")):
-        fixed = edit.get(key, [])
-        if len(fixed) != len(items):
-            raise RuntimeError("Fact check did not return every part")
-        for item, value in zip(items, fixed):
-            item["text"] = str(value).strip()
+Return JSON {{"sections":["..."]}}""")
+    fixed = edit.get("sections", [])
+    if len(fixed) != len(sections):
+        raise RuntimeError("Fact check did not return every section")
+    for item, value in zip(sections, fixed):
+        item["text"] = str(value).strip()
     for section_item in sections:
         text_lower = str(section_item.get("text", "")).lower()
         for shot in section_item.get("shots", []):
@@ -366,7 +360,7 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
     section_counts = [len(str(s.get("text", "")).split()) for s in sections]
     if any(words < 40 for words in section_counts):
         raise RuntimeError(f"Section is too short to be meaningful: {section_counts}")
-    job.update(topic=topic, sources=links, shorts=shorts)
+    job.update(topic=topic, sources=links)
     return job
 
 
