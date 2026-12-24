@@ -108,7 +108,8 @@ def gemini(prompt):
                             "contents": [{"parts": [{"text": prompt}]}],
                             "generationConfig": {
                                 "responseMimeType": "application/json",
-                                "temperature": 0.9,
+                                "temperature": 0.7,
+                                "maxOutputTokens": 8192,
                             },
                         },
                         timeout=90,
