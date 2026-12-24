@@ -57,6 +57,7 @@ jobs:
           path: |
             work_border/final.mp4
             work_border/thumbnail.jpg
+            work_border/preview_report.txt
             work_border/short.mp4
             work_border/short_cover.jpg
           retention-days: 3
