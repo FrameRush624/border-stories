@@ -329,9 +329,9 @@ The first shot of every section is a map and its cue occurs near the start. Neve
 Also write 3 Shorts, each about a DIFFERENT surprising detail from the sources, 70-95 words, self-contained,
 never repeating the title aloud, with its own map.
 Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thumb_words":"2-4 punchy words",
-"thumb_map":{{map}},"description":"2 short paragraphs","tags":["15 tags"],
+"thumb_map":{{map}},"description":"3-4 useful paragraphs, 700-1400 characters, explain the story, key facts and context, end with a natural question; no keyword stuffing","tags":["15-20 specific searchable YouTube tags"],
 "sections":[{{"heading":"...","text":"...","shots":[...]}}],
-"shorts":[{{"title":"max 60 chars","thumb_words":"2-4 words","text":"...","map":{{map}}}}]}}""")
+"shorts":[{{"title":"max 60 chars","thumb_words":"2-4 words","text":"...","description":"3-4 useful paragraphs, 500-1000 characters, specific context and a natural question; no keyword stuffing","tags":["12-18 specific tags for this Short"],"map":{{map}}}}]}}""")
     sections = job.get("sections", [])
     shorts = job.get("shorts", [])[:3]
     if len(sections) != 8 or len(shorts) < 3:
@@ -582,8 +582,10 @@ def run_long(state):
 
 # ---------------------------------------------------------------- SHORTS
 def run_short(state):
-    # Before the first upload, a preview can use the shorts of the waiting long video.
-    queue = state["queue"] or ([] if bot.UPLOAD else L.oku(WORK / "job.json", {}).get("shorts", []))
+    # Prefer the published queue; if empty, allow testing a Short from the pending long-video job.
+    from_pending_job = not bool(state.get("queue"))
+    pending_job = L.oku(WORK / "job.json", {}) if from_pending_job else {}
+    queue = pending_job.get("shorts", []) if from_pending_job else state.get("queue", [])
     if not queue:
         print("No Shorts waiting yet.")
         return
@@ -608,10 +610,22 @@ def run_short(state):
     cover_img.save(cover, quality=88)
     if not bot.UPLOAD:
         return
-    description = f"Full story: https://youtu.be/{item.get('parent', '')}\n\n#Shorts #geography #borders #maps"
-    video_id, _ = upload(final, item["title"], description, item.get("tags"), cover)
-    state["queue"].pop(0)
-    L.yaz(STATE, state)
+    description = str(item.get("description", "")).strip()
+    if not description:
+        description = (f"{item['title']}\\n\\nA quick look at the geography and history behind this surprising border story. "
+                       "What detail surprised you most? Share your thoughts below.")
+    parent = str(item.get("parent", "")).strip()
+    if parent:
+        description += f"\\n\\nFull story: https://youtu.be/{parent}"
+    description += "\\n\\n#Shorts #geography #borders #maps"
+    tags = item.get("tags") or ["geography", "borders", "world borders", "maps", "history", "geography facts", "shorts"]
+    video_id, _ = upload(final, item["title"], description, tags, cover)
+    if from_pending_job:
+        pending_job["shorts"] = queue[1:]
+        L.yaz(WORK / "job.json", pending_job)
+    else:
+        state["queue"].pop(0)
+        L.yaz(STATE, state)
     bot.kapak_yukle(video_id, cover)
 
 
