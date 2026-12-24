@@ -1,6 +1,142 @@
 {
- "history": [],
- "queue": [],
+ "history": [
+  {
+   "topic": "Bir Tawil: the land no country wants",
+   "title": "Bir Tawil: The Land No Country Wants",
+   "video_id": "eU6iQIVqVf0",
+   "date": "2026-12-24"
+  }
+ ],
+ "queue": [
+  {
+   "title": "Why Egypt and Sudan Reject Bir Tawil",
+   "thumb_words": "Two Borders",
+   "text": "Egypt claims the 1899 political border, while Sudan claims the 1902 administrative border. Because of how these conflicting lines intersect, both nations claim the coastal Halaib Triangle. Accepting Bir Tawil would mean giving up Halaib. Since neither country is willing to cede Halaib, they both reject Bir Tawil, leaving it as one of the few unclaimed habitable places on Earth.",
+   "map": {
+    "countries": [
+     "Egypt",
+     "Sudan"
+    ],
+    "focus": {
+     "lat": 22.0,
+     "lon": 34.0,
+     "span": 5.0
+    },
+    "labels": [
+     {
+      "name": "Bir Tawil",
+      "lat": 21.868,
+      "lon": 33.816
+     },
+     {
+      "name": "Halaib Triangle",
+      "lat": 22.2,
+      "lon": 35.5
+     }
+    ]
+   },
+   "parent": "eU6iQIVqVf0",
+   "tags": [
+    "Bir Tawil",
+    "Egypt",
+    "Sudan",
+    "Halaib Triangle",
+    "border dispute",
+    "terra nullius",
+    "geography",
+    "history",
+    "Africa",
+    "colonialism",
+    "micronations",
+    "desert",
+    "unclaimed land",
+    "international law",
+    "documentary"
+   ]
+  },
+  {
+   "title": "Extreme Desert Climate in Bir Tawil",
+   "thumb_words": "45 Degree Heat",
+   "text": "Bir Tawil features a hot desert climate with zero surface water. For about three-quarters of the year, daytime temperatures routinely exceed 40 degrees Celsius, climbing as high as 45 degrees during the peak summer months between June and August. Because the territory sits over 200 kilometers away from the Red Sea, it also experiences a massive daily temperature swing of about 36 degrees Fahrenheit year-round.",
+   "map": {
+    "countries": [
+     "Egypt",
+     "Sudan"
+    ],
+    "focus": {
+     "lat": 21.868,
+     "lon": 33.816,
+     "span": 3.0
+    },
+    "labels": [
+     {
+      "name": "Bir Tawil",
+      "lat": 21.868,
+      "lon": 33.816
+     }
+    ]
+   },
+   "parent": "eU6iQIVqVf0",
+   "tags": [
+    "Bir Tawil",
+    "Egypt",
+    "Sudan",
+    "Halaib Triangle",
+    "border dispute",
+    "terra nullius",
+    "geography",
+    "history",
+    "Africa",
+    "colonialism",
+    "micronations",
+    "desert",
+    "unclaimed land",
+    "international law",
+    "documentary"
+   ]
+  },
+  {
+   "title": "Internet Rulers and Local Reality",
+   "thumb_words": "Online Micronations",
+   "text": "Because Bir Tawil is officially unclaimed, numerous individuals have tried to declare it as a micronation from the comfort of the internet. None of these claims hold any legal weight or official recognition. In reality, local nomadic tribes like the Ababda and Bishari pass through the area, and unregulated mining camps search for gold deposits while well-armed locals watch over the desert.",
+   "map": {
+    "countries": [
+     "Egypt",
+     "Sudan"
+    ],
+    "focus": {
+     "lat": 21.868,
+     "lon": 33.816,
+     "span": 3.0
+    },
+    "labels": [
+     {
+      "name": "Bir Tawil",
+      "lat": 21.868,
+      "lon": 33.816
+     }
+    ]
+   },
+   "parent": "eU6iQIVqVf0",
+   "tags": [
+    "Bir Tawil",
+    "Egypt",
+    "Sudan",
+    "Halaib Triangle",
+    "border dispute",
+    "terra nullius",
+    "geography",
+    "history",
+    "Africa",
+    "colonialism",
+    "micronations",
+    "desert",
+    "unclaimed land",
+    "international law",
+    "documentary"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ]
