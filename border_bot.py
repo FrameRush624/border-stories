@@ -403,7 +403,7 @@ Return JSON:
 "scenes":[{{"countries":["..."],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"...","lat":0,"lon":0}}]}}]}}""")
         scenes = item.get("scenes", [])
         words = len(str(item.get("text", "")).split())
-        if not item.get("title") or not 70 <= words <= 110 or len(scenes) < 4:
+        if not item.get("title") or not 70 <= words <= 95 or len(scenes) < 4:
             raise RuntimeError(f"Incomplete independent Short for topic: {topic}")
         item["topic"] = topic
         item["map"] = scenes[0]
