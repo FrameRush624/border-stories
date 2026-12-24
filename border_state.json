@@ -7,128 +7,7 @@
    "date": "2026-12-24"
   }
  ],
- "queue": [
-  {
-   "title": "Why Alaska Belongs to the United States",
-   "thumb_words": "Russia's Biggest Mistake",
-   "text": "Russia once feared it would lose Alaska to the British Empire without getting a single ruble. Following a catastrophic defeat in the Crimean War, Tsar Alexander II chose to sell the vast territory to the United States instead. On March 30, 1867, U.S. Secretary of State William H. Seward agreed to the Alaska Purchase for just 7.22 million dollars. Although critics mocked the acquisition as Seward's Folly, this massive land deal expanded the United States by over 580,000 square miles, ultimately leading to statehood in 1959.",
-   "description": "Discover the surprising geopolitical history behind the Alaska Purchase of 1867. When the Russian Empire faced financial ruin after the Crimean War and feared losing its hard-to-defend North American colony to the United Kingdom, Tsar Alexander II looked to the United States. Negotiated by U.S. Secretary of State William H. Seward, Russian America was transferred for a mere 7.22 million dollars. Initially labeled as 'Seward's Folly' or 'Seward's Icebox' by skeptical critics who viewed the land as useless, this strategic acquisition vastly expanded American territory across the Bering Sea. From its origins as a fur-trading outpost to the Klondike Gold Rush and eventual statehood in 1959, how might world history look if Russia had never sold its northern possessions?",
-   "tags": [
-    "Alaska Purchase",
-    "United States history",
-    "Russian America",
-    "William H. Seward",
-    "Seward's Folly",
-    "Crimean War",
-    "Tsar Alexander II",
-    "1867 history",
-    "North American geography",
-    "Bering Sea",
-    "Klondike Gold Rush",
-    "U.S. territories",
-    "American expansion",
-    "Sitka Alaska"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "United States",
-      "Russia",
-      "Canada"
-     ],
-     "focus": {
-      "lat": 60.0,
-      "lon": -140.0,
-      "span": 80.0
-     },
-     "labels": [
-      {
-       "name": "Alaska",
-       "lat": 64.2008,
-       "lon": -152.4937
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Russia"
-     ],
-     "focus": {
-      "lat": 61.524,
-      "lon": 105.3188,
-      "span": 40.0
-     },
-     "labels": [
-      {
-       "name": "Russian Empire",
-       "lat": 61.524,
-       "lon": 105.3188
-      }
-     ]
-    },
-    {
-     "countries": [
-      "United States",
-      "Russia"
-     ],
-     "focus": {
-      "lat": 57.0531,
-      "lon": -135.33,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Sitka",
-       "lat": 57.0531,
-       "lon": -135.33
-      }
-     ]
-    },
-    {
-     "countries": [
-      "United States",
-      "Canada"
-     ],
-     "focus": {
-      "lat": 64.2008,
-      "lon": -149.4937,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "State of Alaska",
-       "lat": 64.2008,
-       "lon": -149.4937
-      }
-     ]
-    }
-   ],
-   "topic": "Why Alaska belongs to the United States",
-   "map": {
-    "countries": [
-     "United States",
-     "Russia",
-     "Canada"
-    ],
-    "focus": {
-     "lat": 60.0,
-     "lon": -140.0,
-     "span": 80.0
-    },
-    "labels": [
-     {
-      "name": "Alaska",
-      "lat": 64.2008,
-      "lon": -152.4937
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Alaska_Purchase",
-    "https://en.wikipedia.org/wiki/Territorial_evolution_of_the_United_States"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -142,6 +21,11 @@
    "topic": "The Diomede Islands: two countries, one day apart",
    "date": "2026-12-24",
    "video_id": "6kpfyKOzVYU"
+  },
+  {
+   "topic": "Why Alaska belongs to the United States",
+   "date": "2026-12-24",
+   "video_id": "FG2MFfhCP4o"
   }
  ]
 }
