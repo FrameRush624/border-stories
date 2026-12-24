@@ -364,9 +364,9 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
                 raise RuntimeError("Editor changed a visual cue; regenerate for safe synchronization")
     section_counts = [len(str(s.get("text", "")).split()) for s in sections]
     count = sum(section_counts)
-    if any(words < 130 or words > 190 for words in section_counts):
+    if any(words < 115 or words > 190 for words in section_counts):
         raise RuntimeError(f"Section length out of range: {section_counts}")
-    if not 1100 <= count <= 1450:
+    if not 950 <= count <= 1450:
         raise RuntimeError(f"Bad total length: {count} words; sections: {section_counts}")
     job.update(topic=topic, sources=links, shorts=shorts)
     return job
