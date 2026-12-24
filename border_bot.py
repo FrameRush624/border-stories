@@ -18,7 +18,7 @@ import bot
 import long_bot as L
 
 bot.VOICE = "en-US-AndrewNeural"
-bot.VOICE_RATE = "-10%"
+bot.VOICE_RATE = "+5%"
 WORK = Path("work_border")
 STATE = Path("border_state.json")
 L.WORK = WORK
@@ -273,7 +273,7 @@ def thumbnail(shot, words, w=1280, h=720):
 
 
 # ---------------------------------------------------------------- SCRIPT
-STYLE = """Narrator: a sharp, warm storyteller talking to a friend. Plain spoken English, contractions,
+STYLE = """Narrator: a warm, charismatic human documentary host speaking naturally to one curious friend. Conversational English, contractions, varied sentence length and natural pauses. Sound confident, curious and lightly witty when facts allow; never theatrical, robotic or salesy. Avoid generic AI phrasing, filler and repeated rhetorical questions. Start with a concrete surprising moment. Build a clear story with cause and consequence. Use only facts supported by SOURCES; qualify disputed claims and remain neutral. Plain spoken English, contractions,
 short and long sentences mixed. No "in this video", "let's dive in", "but here's the thing", "little did they know".
 Open in the middle of the most surprising fact. Use only facts found in SOURCES. Say when something is disputed and stay neutral."""
 
@@ -323,9 +323,9 @@ SOURCES:
 {MAP_RULES}
 Write a YouTube video of 8 sections, 130-160 words each. Every section ends on an open question or tension
 answered in the next one. The last section answers the main question and invites comments.
-Each section has 3 or 4 shots alternating maps and archive pictures:
+Each section has 4 or 5 shots alternating precise maps and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration:
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
-The first shot of every section is a map.
+The first shot of every section is a map and its cue occurs near the start. Never use a visual unrelated to the sentence being narrated.
 Also write 3 Shorts, each about a DIFFERENT surprising detail from the sources, 70-95 words, self-contained,
 never repeating the title aloud, with its own map.
 Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thumb_words":"2-4 punchy words",
@@ -334,8 +334,17 @@ Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thu
 "shorts":[{{"title":"max 60 chars","thumb_words":"2-4 words","text":"...","map":{{map}}}}]}}""")
     sections = job.get("sections", [])
     shorts = job.get("shorts", [])[:3]
-    if len(sections) < 7 or len(shorts) < 3:
+    if len(sections) != 8 or len(shorts) < 3:
         raise RuntimeError("Script is incomplete")
+    for section_item in sections:
+        section_text = str(section_item.get("text", ""))
+        shots = section_item.get("shots", [])
+        if not 4 <= len(shots) <= 5:
+            raise RuntimeError("Each section needs 4-5 planned visual shots")
+        for shot in shots:
+            cue = str(shot.get("cue", "")).strip()
+            if len(cue.split()) < 3 or cue.lower() not in section_text.lower():
+                raise RuntimeError("Visual cue is missing from or does not match narration")
     edit = bot.gemini(f"""You are a strict fact checker and editor. {STYLE}
 Remove or fix every claim not supported by SOURCES. Make stiff sentences sound spoken. Keep counts and lengths.
 SOURCES: {src}
@@ -348,6 +357,11 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
             raise RuntimeError("Fact check did not return every part")
         for item, value in zip(items, fixed):
             item["text"] = str(value).strip()
+    for section_item in sections:
+        text_lower = str(section_item.get("text", "")).lower()
+        for shot in section_item.get("shots", []):
+            if str(shot.get("cue", "")).lower() not in text_lower:
+                raise RuntimeError("Editor changed a visual cue; regenerate for safe synchronization")
     count = sum(len(s["text"].split()) for s in sections)
     if not 1050 <= count <= 1400:
         raise RuntimeError(f"Bad length: {count} words")
@@ -453,6 +467,26 @@ def section(i, part):
     return out
 
 
+def quality_check(video, cover, expected_min=300, expected_max=480):
+    """Block publishing when the render is incomplete or missing an audio/video stream."""
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type",
+                            "-of", "json", str(video)], check=True, capture_output=True, text=True)
+    data = json.loads(probe.stdout)
+    streams = {item.get("codec_type") for item in data.get("streams", [])}
+    duration = float(data.get("format", {}).get("duration", 0))
+    if not {"video", "audio"}.issubset(streams):
+        raise RuntimeError("Quality check failed: video/audio stream missing")
+    if not expected_min <= duration <= expected_max:
+        raise RuntimeError(f"Quality check failed: duration {duration:.1f}s outside limits")
+    if not cover.exists() or cover.stat().st_size < 10_000:
+        raise RuntimeError("Quality check failed: thumbnail missing or too small")
+    if video.stat().st_size < 2_000_000:
+        raise RuntimeError("Quality check failed: rendered video file is suspiciously small")
+    report = WORK / "preview_report.txt"
+    report.write_text(f"Video: {video.name}\\nDuration: {duration:.1f}s\\nVideo/audio streams: OK\\nThumbnail: {cover.name}\\n", encoding="utf-8")
+    print("Quality check passed:", report.read_text(encoding="utf-8"), flush=True)
+    return duration
+
 def run_long(state):
     job_file = WORK / "job.json"
     job = L.oku(job_file, {})
@@ -491,7 +525,8 @@ def run_long(state):
         L.yaz(job_file, job)
         raise RuntimeError("Length outside 5-8 minutes; not uploaded")
     cover = WORK / "thumbnail.jpg"
-    thumbnail(job.get("thumb_map", {}), job.get("thumb_words", "")).save(cover, quality=90)
+    thumbnail(job.get("thumb_map", {}), job.get("thumb_words", "")).save(cover, quality=92)
+    quality_check(final, cover)
     if not bot.UPLOAD:
         job["attempts"] = 0
         L.yaz(job_file, job)
