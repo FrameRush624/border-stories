@@ -7,7 +7,253 @@
    "date": "2026-12-24"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "The US Town You Can Only Reach Through Canada",
+   "thumb_words": "Trapped in Canada",
+   "text": "Imagine living in a town belonging to the United States, but you have to drive through a foreign country just to buy groceries on your own mainland. Welcome to Point Roberts, Washington. This strange pene-exclave sits on the southern tip of a Canadian peninsula because 19th-century treaty negotiators blindly drew the 49th parallel straight across a map without checking the geography. Today, this isolated slice of Whatcom County relies on Canadian water, Canadian firefighters, and deep patience at international borders.",
+   "description": "Point Roberts is a unique geographical oddity: a pene-exclave of the United States located on the southernmost tip of the Tsawwassen peninsula, south of Vancouver, British Columbia. Created by the Oregon Treaty of 1846 when the 49th parallel was established as the international boundary, this small area requires travelers from the rest of the U.S. to drive 25 miles through Canada or arrive by boat or private plane.\n\nHistorically a favored fishing spot for Coast Salish groups and mapped by early Spanish and British explorers like George Vancouver, the territory almost went to Britain when the British Foreign Office realized its isolation, but the request to adjust the border was left unresolved. Over the decades, Point Roberts has experienced short-lived gold rush towns, secession talks, water supply tensions with the Canadian municipality of Delta, and severe isolation during pandemic border closures.\n\nHow do modern residents manage daily life when their local grocery store, emergency services, and basic utilities require crossing an international border?",
+   "tags": [
+    "Point Roberts",
+    "Washington state",
+    "Canada US border",
+    "exclave",
+    "pene-exclave",
+    "Oregon Treaty",
+    "Whatcom County",
+    "Tsawwassen peninsula",
+    "geography oddities",
+    "international border",
+    "boundary dispute",
+    "British Columbia",
+    "Vancouver geography",
+    "strange borders",
+    "US geography"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "United States",
+      "Canada"
+     ],
+     "focus": {
+      "lat": 49.0,
+      "lon": -123.0,
+      "span": 5.0
+     },
+     "labels": [
+      {
+       "name": "Vancouver",
+       "lat": 49.2827,
+       "lon": -123.1207
+      }
+     ]
+    },
+    {
+     "countries": [
+      "United States",
+      "Canada"
+     ],
+     "focus": {
+      "lat": 49.0,
+      "lon": -123.05,
+      "span": 0.8
+     },
+     "labels": [
+      {
+       "name": "Tsawwassen Peninsula",
+       "lat": 49.03,
+       "lon": -123.08
+      }
+     ]
+    },
+    {
+     "countries": [
+      "United States",
+      "Canada"
+     ],
+     "focus": {
+      "lat": 49.0,
+      "lon": -123.05,
+      "span": 0.25
+     },
+     "labels": [
+      {
+       "name": "Point Roberts",
+       "lat": 48.987,
+       "lon": -123.056
+      },
+      {
+       "name": "49th Parallel",
+       "lat": 49.002,
+       "lon": -123.05
+      }
+     ]
+    },
+    {
+     "countries": [
+      "United States"
+     ],
+     "focus": {
+      "lat": 48.99,
+      "lon": -123.05,
+      "span": 0.3
+     },
+     "labels": [
+      {
+       "name": "Whatcom County",
+       "lat": 48.99,
+       "lon": -123.05
+      }
+     ]
+    }
+   ],
+   "topic": "Point Roberts",
+   "map": {
+    "countries": [
+     "United States",
+     "Canada"
+    ],
+    "focus": {
+     "lat": 49.0,
+     "lon": -123.0,
+     "span": 5.0
+    },
+    "labels": [
+     {
+      "name": "Vancouver",
+      "lat": 49.2827,
+      "lon": -123.1207
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Point_Roberts,_Washington"
+   ]
+  },
+  {
+   "title": "Why Chile Is So Dangerously Long",
+   "thumb_words": "Why Chile Is Long",
+   "text": "Chile is trapped in a geographic vice that stretched it over four thousand kilometers long! Wedged tightly between the towering Andes Mountains to the east and the Pacific Ocean to the west, this South American nation literally ran out of room to grow sideways. During the nineteenth century, Chile gained its current northern territory in the War of the Pacific by defeating Peru and Bolivia, while finally putting an end to Mapuche resistance in the south in the 1880s.",
+   "description": "Ever wondered why Chile looks like a giant, impossibly thin ribbon clinging to the edge of South America? This unique physical shape is the direct result of being squeezed between the Andes Mountains and the Pacific Ocean, combined with dramatic 19th-century territorial expansion.\n\nFollowing its independence from Spain, Chile fought the War of the Pacific between 1879 and 1883, defeating Peru and Bolivia to secure its mineral-rich northern lands. Meanwhile, the country eventually subdued the autonomous Mapuche resistance in the south during the 1880s.\n\nToday, this extreme length creates a remarkably diverse nation that spans from hyper-arid deserts in the north to icy glaciers near Antarctica, sharing borders with Peru, Bolivia, and Argentina. How does ruling a country shaped like a single highway impact its national unity?",
+   "tags": [
+    "Chile",
+    "South America",
+    "Geography",
+    "Andes Mountains",
+    "Pacific Ocean",
+    "Mapuche",
+    "War of the Pacific",
+    "Peru",
+    "Bolivia",
+    "Argentina",
+    "Santiago",
+    "History",
+    "Borders",
+    "Latin America"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "Chile",
+      "Argentina",
+      "Peru",
+      "Bolivia"
+     ],
+     "focus": {
+      "lat": -30.0,
+      "lon": -71.0,
+      "span": 45.0
+     },
+     "labels": [
+      {
+       "name": "Chile",
+       "lat": -33.4489,
+       "lon": -70.6693
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Chile"
+     ],
+     "focus": {
+      "lat": -33.4489,
+      "lon": -70.6693,
+      "span": 12.0
+     },
+     "labels": [
+      {
+       "name": "Santiago",
+       "lat": -33.4489,
+       "lon": -70.6693
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Chile",
+      "Peru",
+      "Bolivia"
+     ],
+     "focus": {
+      "lat": -18.5,
+      "lon": -69.5,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Northern Territory Gained",
+       "lat": -20.0,
+       "lon": -69.0
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Chile",
+      "Argentina"
+     ],
+     "focus": {
+      "lat": -45.0,
+      "lon": -72.0,
+      "span": 25.0
+     },
+     "labels": [
+      {
+       "name": "Andes and Pacific Squeeze",
+       "lat": -40.0,
+       "lon": -73.0
+      }
+     ]
+    }
+   ],
+   "topic": "Why Chile is so long",
+   "map": {
+    "countries": [
+     "Chile",
+     "Argentina",
+     "Peru",
+     "Bolivia"
+    ],
+    "focus": {
+     "lat": -30.0,
+     "lon": -71.0,
+     "span": 45.0
+    },
+    "labels": [
+     {
+      "name": "Chile",
+      "lat": -33.4489,
+      "lon": -70.6693
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chile"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -26,6 +272,11 @@
    "topic": "Why Alaska belongs to the United States",
    "date": "2026-12-24",
    "video_id": "FG2MFfhCP4o"
+  },
+  {
+   "topic": "The Northwest Angle",
+   "date": "2026-12-24",
+   "video_id": "7q3cTL9rN44"
   }
  ]
 }
