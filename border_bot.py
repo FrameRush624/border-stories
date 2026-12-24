@@ -321,7 +321,7 @@ def write_script(topic):
 SOURCES:
 {src}
 {MAP_RULES}
-Write a YouTube video of 8 sections, 130-160 words each. Every section ends on an open question or tension
+Write a YouTube video of exactly 8 sections, 150-170 words EACH (never under 145 words). The 8 sections together must contain 1200-1360 narration words. Count each section before returning JSON. Every section ends on an open question or tension
 answered in the next one. The last section answers the main question and invites comments.
 Each section has 4 or 5 shots alternating precise maps and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration:
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
@@ -362,9 +362,12 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
         for shot in section_item.get("shots", []):
             if str(shot.get("cue", "")).lower() not in text_lower:
                 raise RuntimeError("Editor changed a visual cue; regenerate for safe synchronization")
-    count = sum(len(s["text"].split()) for s in sections)
-    if not 1050 <= count <= 1400:
-        raise RuntimeError(f"Bad length: {count} words")
+    section_counts = [len(str(s.get("text", "")).split()) for s in sections]
+    count = sum(section_counts)
+    if any(words < 130 or words > 190 for words in section_counts):
+        raise RuntimeError(f"Section length out of range: {section_counts}")
+    if not 1100 <= count <= 1450:
+        raise RuntimeError(f"Bad total length: {count} words; sections: {section_counts}")
     job.update(topic=topic, sources=links, shorts=shorts)
     return job
 
