@@ -369,6 +369,54 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
     return job
 
 
+
+# ---------------------------------------------------------------- INDEPENDENT SHORTS
+def make_independent_shorts(state, main_topic):
+    """Create three standalone Shorts on topics unrelated to today's long video."""
+    used = {str(x.get("topic", "")).strip() for x in state.get("short_history", [])}
+    used.update(str(x.get("topic", "")).strip() for x in state.get("queue", []))
+    used.update(str(x.get("topic", "")).strip() for x in state.get("history", []))
+    used.add(str(main_topic).strip())
+    topics = [topic for topic in TOPICS if topic not in used][:3]
+    if len(topics) < 3:
+        raise RuntimeError("Not enough unused independent Shorts topics")
+
+    output = []
+    for topic in topics:
+        sources, links = [], []
+        for query in (topic, topic.split(":")[0] + " border geography history"):
+            content, link = wiki(query)
+            if content and link not in links:
+                sources.append(content)
+                links.append(link)
+        if not sources:
+            raise RuntimeError(f"No reliable source found for Short topic: {topic}")
+        source_text = "\n---\n".join(sources)
+        item = bot.gemini(f"""Create ONE original, standalone YouTube Short for the English geography channel Strange Borders.
+TOPIC: {topic}
+SOURCES (use only these facts; qualify disputed claims):
+{source_text}
+Write a self-contained 70-95 word narration with a surprising first sentence, clear explanation and satisfying ending.
+It must not refer to a longer video, another episode, or say "in this video".
+Create 4 distinct map scenes in the order the narration needs them. Each scene must use a different useful geographic view:
+world/region context, close-up, border detail, and a final explanatory view as appropriate.
+Do not repeat the same map framing. Use accurate coordinates and current country names.
+Map schema: {MAP_RULES}
+Return JSON:
+{{"title":"English title, max 60 characters","thumb_words":"2-4 short words",
+"text":"70-95 word narration","description":"3-4 useful English paragraphs, 500-1000 characters, factual context and a natural question; no links and no keyword stuffing",
+"tags":["12-18 specific English tags"],
+"scenes":[{{"countries":["..."],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"...","lat":0,"lon":0}}]}}]}}""")
+        scenes = item.get("scenes", [])
+        words = len(str(item.get("text", "")).split())
+        if not item.get("title") or not 70 <= words <= 110 or len(scenes) < 4:
+            raise RuntimeError(f"Incomplete independent Short for topic: {topic}")
+        item["topic"] = topic
+        item["map"] = scenes[0]
+        item["sources"] = links
+        output.append(item)
+    return output
+
 # ---------------------------------------------------------------- AUDIO, UPLOAD
 def speak(value, path):
     # Remove partial files left by interrupted Edge TTS streams before retrying.
@@ -602,15 +650,17 @@ def run_long(state):
         t += bot.sure_al(p)
     description = (str(job.get("description", "")) + "\n\n" + "\n".join(chapters)
                    + "\n\nSources:\n" + "\n".join(job["sources"]))
+    # Prepare a separate three-Short batch before publishing the long video.
+    independent_shorts = make_independent_shorts(state, job["topic"])
     video_id, _ = upload(final, job["title"], description, job.get("tags"), cover)
     job["done"] = True
     L.yaz(job_file, job)
     state["history"].append({"topic": job["topic"], "title": job["title"], "video_id": video_id,
                              "date": date.today().isoformat()})
-    for s in job["shorts"]:
-        s["parent"] = video_id
-        s["tags"] = job.get("tags")
-    state["queue"] = (state["queue"] + job["shorts"])[-9:]
+    state["queue"] = (state.get("queue", []) + independent_shorts)[-9:]
+    state.setdefault("short_history", []).extend(
+        {"topic": s["topic"], "date": date.today().isoformat()} for s in independent_shorts
+    )
     L.yaz(STATE, state)
     bot.kapak_yukle(video_id, cover)
 
@@ -628,9 +678,21 @@ def run_short(state):
     voice = WORK / "short.mp3"
     words = speak(item["text"], voice)
     duration = bot.sure_al(voice) + 0.4
-    cover_img = thumbnail(item.get("map", {}), item.get("thumb_words", item["title"]), 1080, 1920)
+    scenes = item.get("scenes") or [item.get("map", {})]
+    cover_img = thumbnail(scenes[0], item.get("thumb_words", item["title"]), 1080, 1920)
+    # Render several distinct map views instead of holding one map for the whole Short.
     silent = WORK / "short_map.mp4"
-    animate(item.get("map", {}), silent, duration, 1080, 1920, cover=cover_img)
+    scene_files = []
+    segment = duration / len(scenes)
+    for index, map_scene in enumerate(scenes):
+        scene_file = WORK / f"short_scene_{index}.mp4"
+        scene_duration = duration - segment * index if index == len(scenes) - 1 else segment
+        animate(map_scene, scene_file, scene_duration, 1080, 1920,
+                cover=cover_img if index == 0 else None)
+        scene_files.append(scene_file)
+    scene_list = WORK / "short_scene_list.txt"
+    scene_list.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in scene_files), encoding="utf-8")
+    L.ff("-f", "concat", "-safe", "0", "-i", scene_list, "-c", "copy", silent)
     subs = WORK / "short.ass"
     bot.altyazi_yaz(item["text"], "", duration, words, subs)
     music = WORK / "short_music.mp3"
@@ -649,9 +711,8 @@ def run_short(state):
     if not description:
         description = (f"{item['title']}\n\nA quick look at the geography and history behind this surprising border story. "
                        "What detail surprised you most? Share your thoughts below.")
-    parent = str(item.get("parent", "")).strip()
-    if parent:
-        description += f"\n\nFull story: https://youtu.be/{parent}"
+    # Shorts are standalone uploads: never append a long-video link.
+    description = description.replace("Full story:", "").strip()
     description += "\n\n#Shorts #geography #borders #maps"
     tags = item.get("tags") or ["geography", "borders", "world borders", "maps", "history", "geography facts", "shorts"]
     video_id, _ = upload(final, item["title"], description, tags, cover)
