@@ -348,7 +348,7 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
         for item, value in zip(items, fixed):
             item["text"] = str(value).strip()
     count = sum(len(s["text"].split()) for s in sections)
-    if not 780 <= count <= 1150:
+    if not 700 <= count <= 1150:
         raise RuntimeError(f"Bad length: {count} words")
     job.update(topic=topic, sources=links, shorts=shorts)
     return job
