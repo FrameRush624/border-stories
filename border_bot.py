@@ -1,0 +1,540 @@
+"""Strange Borders: 1 long video + 3 Shorts a day. Needs bot.py and long_bot.py next to it.
+Usage: python border_bot.py long | short"""
+import asyncio
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import date
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+import bot
+import long_bot as L
+
+bot.VOICE = "en-US-AndrewNeural"
+WORK = Path("work_border")
+STATE = Path("border_state.json")
+L.WORK = WORK
+FONT = L.FONT
+FPS = 30
+NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_{}_admin_0_countries.geojson"
+SEA, LAND, EDGE = (13, 27, 48), (54, 68, 88), (112, 128, 150)
+COLORS = [(232, 93, 76), (38, 166, 154), (240, 166, 44), (126, 107, 201)]
+YELLOW = (255, 222, 40)
+
+TOPICS = [
+    "Baarle: the town split between Belgium and the Netherlands", "Bir Tawil: the land no country wants",
+    "The Diomede Islands: two countries, one day apart", "Why Alaska belongs to the United States",
+    "The Northwest Angle", "Point Roberts", "Why Chile is so long", "The Caprivi Strip",
+    "The Wakhan Corridor", "Kaliningrad", "Llivia: a Spanish town inside France",
+    "Campione d'Italia", "Busingen: the German town inside Switzerland", "Why The Gambia follows a river",
+    "Pheasant Island changes country twice a year", "Hans Island and the Whisky War",
+    "The Darien Gap", "Why Bolivia lost its coast", "The India Bangladesh enclaves",
+    "Nakhchivan", "Oecusse", "Cabinda", "San Marino: why it survived", "Lesotho",
+    "The Mason Dixon line", "The 49th parallel", "The Durand Line", "The Sykes Picot lines",
+    "Why Papua New Guinea's island is cut in half", "Cyprus and the Green Line",
+    "Gibraltar", "Ceuta and Melilla", "The Korean border at the 38th parallel",
+    "Why Canada and Denmark now share a land border", "Vennbahn: a railway that moved a border",
+    "Sealand", "Liberland", "Tannu Tuva: a country that vanished", "Neutral Moresnet",
+    "The Free City of Danzig",
+]
+
+
+# ---------------------------------------------------------------- MAP ENGINE
+_geo = {}
+
+
+def geo(res):
+    if res not in _geo:
+        path = WORK / f"ne_{res}.json"
+        if not path.exists():
+            r = bot.SESSION.get(NE.format(res), headers=L.UA, timeout=180)
+            r.raise_for_status()
+            path.write_bytes(r.content)
+        countries = []
+        for f in json.loads(path.read_text(encoding="utf-8"))["features"]:
+            p, g = f["properties"], f["geometry"]
+            polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            rings = []
+            for poly in polys:
+                pts = [(x, y) for x, y in poly[0]]
+                xs, ys = [a for a, _ in pts], [b for _, b in pts]
+                rings.append((pts, (min(xs), min(ys), max(xs), max(ys))))
+            names = {str(p.get(k, "")).lower() for k in ("ADMIN", "NAME", "NAME_LONG", "SOVEREIGNT")
+                     if k != "SOVEREIGNT" or p.get("ADMIN") == p.get("SOVEREIGNT")}
+            countries.append((names, rings))
+        _geo[res] = countries
+    return _geo[res]
+
+
+ALIASES = {"usa": "united states of america", "united states": "united states of america",
+           "uk": "united kingdom", "czech republic": "czechia", "gambia": "the gambia",
+           "east timor": "east timor", "timor-leste": "east timor", "drc": "democratic republic of the congo"}
+
+
+def find(name, res):
+    n = str(name).strip().lower()
+    n = ALIASES.get(n, n)
+    for names, rings in geo(res):
+        if n in names:
+            return rings
+    return []
+
+
+def default_focus(names):
+    boxes = []
+    for n in names:
+        rings = find(n, "50m")
+        if rings:
+            boxes.append(max(rings, key=lambda r: len(r[0]))[1])
+    if not boxes:
+        return {"lat": 30, "lon": 10, "span": 120}
+    x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+    x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+    return {"lon": (x0 + x1) / 2, "lat": (y0 + y1) / 2, "span": max(x1 - x0, y1 - y0) * 1.3}
+
+
+def scene(shot):
+    names = [str(c) for c in shot.get("countries", [])][:4]
+    f = shot.get("focus") or default_focus(names)
+    try:
+        focus = (float(f["lon"]), max(-70, min(75, float(f["lat"]))), max(0.15, min(150, float(f["span"]))))
+    except (KeyError, TypeError, ValueError):
+        d = default_focus(names)
+        focus = (d["lon"], d["lat"], d["span"])
+    return names, focus, shot.get("labels", [])[:5]
+
+
+def projector(lon, lat, span, w, h):
+    k = w / span
+    ky = k / math.cos(math.radians(lat))
+    return lambda x, y: ((x - lon) * k + w / 2, h / 2 - (y - lat) * ky)
+
+
+def shared_border(names, res):
+    """Segments that two highlighted countries have in common."""
+    seen, out = {}, []
+    for i, n in enumerate(names):
+        for pts, _ in find(n, res):
+            for a, b in zip(pts, pts[1:]):
+                key = frozenset(((round(a[0], 5), round(a[1], 5)), (round(b[0], 5), round(b[1], 5))))
+                if seen.setdefault(key, i) != i:
+                    out.append((a, b))
+    return out
+
+
+def base_map(names, lon, lat, span, w, h, ss=1):
+    res = "50m" if span > 25 else "10m"
+    W, H = w * ss, h * ss
+    px = projector(lon, lat, span, W, H)
+    img = Image.new("RGB", (W, H), SEA)
+    d = ImageDraw.Draw(img)
+    half_x = span / 2
+    half_y = span * h / w / 2 * math.cos(math.radians(lat))
+    view = (lon - half_x, lat - half_y * 1.3, lon + half_x, lat + half_y * 1.3)
+
+    def draw(rings, fill, outline, width):
+        for pts, b in rings:
+            if b[2] < view[0] or b[0] > view[2] or b[3] < view[1] or b[1] > view[3]:
+                continue
+            poly = [px(x, y) for x, y in pts]
+            d.polygon(poly, fill=fill)
+            d.line(poly, fill=outline, width=width)
+
+    for _, rings in geo(res):
+        draw(rings, LAND, EDGE, ss)
+    for i, n in enumerate(names):
+        draw(find(n, res), COLORS[i], (255, 255, 255), 3 * ss)
+    return img, px
+
+
+def text(d, xy, value, size, fill="white", stroke=5, anchor="mm"):
+    d.text(xy, value, font=ImageFont.truetype(FONT, size), fill=fill,
+           stroke_width=stroke, stroke_fill=(0, 0, 0), anchor=anchor)
+
+
+def final_map(names, focus, labels, w, h, ss=2):
+    img, px = base_map(names, *focus, w, h, ss)
+    d = ImageDraw.Draw(img)
+    for label in labels:
+        try:
+            x, y = px(float(label["lon"]), float(label["lat"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 0 < x < img.width and 0 < y < img.height:
+            d.ellipse([x - 9 * ss, y - 9 * ss, x + 9 * ss, y + 9 * ss], fill=YELLOW, outline="black", width=2 * ss)
+            text(d, (x, y - 40 * ss), str(label.get("name", ""))[:28], 40 * ss, stroke=4 * ss)
+    return img.resize((w, h), Image.LANCZOS), px
+
+
+def animate(shot, out, duration, w, h, cover=None):
+    """World view, zoom in, border draws itself, slow push-in."""
+    names, focus, labels = scene(shot)
+    lon, lat, span = focus
+    still, px1 = final_map(names, focus, labels, w, h)
+    scale = 1
+    segments = []
+    px = projector(lon, lat, span, w, h)
+    for a, b in shared_border(names, "50m" if span > 25 else "10m"):
+        p, q = px(*a), px(*b)
+        if -50 < p[0] < w + 50 and -50 < p[1] < h + 50:
+            segments.append((p, q))
+    n = math.ceil(duration * FPS)
+    n_cover = min(int(1.2 * FPS), n) if cover else 0
+    n_zoom = min(int(2.8 * FPS), n - n_cover)
+    n_draw = max(1, min(int(3 * FPS), n - n_cover - n_zoom))
+    ff = subprocess.Popen([
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
+        "-r", str(FPS), "-i", "-", *L.ENC, "-vf", "setsar=1", str(out)], stdin=subprocess.PIPE)
+    drawn = still.copy()
+    done = 0
+    wide = max(150 if span < 60 else span * 1.6, span)
+    for i in range(n):
+        j = i - n_cover
+        if i < n_cover:
+            frame = cover
+        elif j < n_zoom:
+            t = j / max(n_zoom - 1, 1)
+            t = t * t * (3 - 2 * t)
+            cur = wide * (span / wide) ** t
+            frame = still if j == n_zoom - 1 else base_map(names, lon, lat, cur, w, h)[0]
+        else:
+            m = j - n_zoom
+            goal = min(len(segments), int(len(segments) * (m + 1) / n_draw))
+            if goal > done:
+                d = ImageDraw.Draw(drawn)
+                for p, q in segments[done:goal]:
+                    d.line([p, q], fill=YELLOW, width=8 * scale, joint="curve")
+                    d.ellipse([q[0] - 4, q[1] - 4, q[0] + 4, q[1] + 4], fill=YELLOW)
+                done = goal
+            z = 1 + 0.07 * m / max(n - n_cover - n_zoom, 1)
+            cw, ch = w / z, h / z
+            frame = drawn.resize((w, h), Image.BILINEAR, box=((w - cw) / 2, (h - ch) / 2, (w + cw) / 2, (h + ch) / 2))
+        ff.stdin.write(frame.tobytes())
+    ff.stdin.close()
+    if ff.wait() != 0:
+        raise RuntimeError("ffmpeg failed while drawing map")
+
+
+def thumbnail(shot, words, w=1280, h=720):
+    """Zoomed map, yellow border, red ring and 2-4 huge words."""
+    names, focus, _ = scene(shot)
+    lon, lat, span = focus
+    img, px = base_map(names, lon, lat, span * 1.05, w, h, 2)
+    d = ImageDraw.Draw(img)
+    res = "50m" if span * 1.05 > 25 else "10m"
+    for a, b in shared_border(names, res):
+        d.line([px(*a), px(*b)], fill=YELLOW, width=18)
+    img = img.resize((w, h), Image.LANCZOS)
+    shade = Image.new("L", (w, h), 0)
+    sd = ImageDraw.Draw(shade)
+    top = int(h * 0.46)
+    for y in range(top):
+        sd.line([(0, y), (w, y)], fill=int(235 * (1 - (y / top) ** 2)))
+    img = Image.composite(Image.new("RGB", (w, h), "black"), img, shade)
+    d = ImageDraw.Draw(img)
+    r = int(min(w, h) * 0.17)
+    cy = h * 0.62
+    d.ellipse([w / 2 - r, cy - r, w / 2 + r, cy + r], outline=(255, 40, 40), width=max(10, w // 100))
+    half_x = span * 1.05 / 2
+    half_y = half_x * h / w * math.cos(math.radians(lat))
+    for n in names[:2]:
+        rings = find(n, res)
+        if not rings:
+            continue
+        x0, y0, x1, y1 = max(rings, key=lambda ring: len(ring[0]))[1]
+        x0, x1 = max(x0, lon - half_x), min(x1, lon + half_x)
+        y0, y1 = max(y0, lat - half_y), min(y1, lat + half_y * 0.2)
+        if x0 < x1 and y0 < y1:
+            x, _ = px((x0 + x1) / 2, lat)
+            x = min(max(x / 2, w * 0.2), w * 0.8)  # px is in 2x coordinates
+            label = n.upper()
+            size_n = int(min(w, h) * 0.06)
+            while size_n > 24 and d.textlength(label, font=ImageFont.truetype(FONT, size_n)) > w * 0.38:
+                size_n -= 3
+            text(d, (x, h * 0.86), label, size_n, stroke=6)
+    parts = str(words).upper().split()[:4] or ["WHY HERE?"]
+    half = math.ceil(len(parts) / 2)
+    lines = [" ".join(parts[:half]), " ".join(parts[half:])] if len(parts) > 1 else parts
+    size = int(w * 0.13)
+    while size > 40 and max(d.textlength(t, font=ImageFont.truetype(FONT, size)) for t in lines) > w * 0.9:
+        size -= 4
+    y = size * 0.75 if h < w else h * 0.14
+    for i, line in enumerate(lines):
+        text(d, (w / 2, y + i * size * 1.12), line, size, YELLOW if i else "white", stroke=max(6, size // 12))
+    return img
+
+
+# ---------------------------------------------------------------- SCRIPT
+STYLE = """Narrator: a sharp, warm storyteller talking to a friend. Plain spoken English, contractions,
+short and long sentences mixed. No "in this video", "let's dive in", "but here's the thing", "little did they know".
+Open in the middle of the most surprising fact. Use only facts found in SOURCES. Say when something is disputed and stay neutral."""
+
+MAP_RULES = """A map object is {"countries":["Natural Earth English country names, max 3"],
+"focus":{"lat":0.0,"lon":0.0,"span":map width in degrees of longitude (enclave 0.3, small region 8, country 25, continent 80)},
+"labels":[{"name":"place","lat":0.0,"lon":0.0}]}. Coordinates must be accurate.
+Borders are modern ones: for vanished states list today's countries and mark places with labels."""
+
+
+def wiki(query):
+    try:
+        r = bot.SESSION.get("https://en.wikipedia.org/w/api.php", headers=L.UA, timeout=30, params={
+            "action": "query", "format": "json", "generator": "search", "gsrsearch": query,
+            "gsrlimit": 1, "prop": "extracts|info", "explaintext": 1, "inprop": "url"})
+        r.raise_for_status()
+        for p in r.json().get("query", {}).get("pages", {}).values():
+            return p.get("extract", "")[:9000], p.get("fullurl", "")
+    except Exception as exc:
+        print("Wikipedia error:", exc)
+    return "", ""
+
+
+def pick_topic(state):
+    used = {h.get("topic") for h in state["history"]} | set(state.get("skipped", []))
+    for t in TOPICS:
+        if t not in used:
+            return t
+    data = bot.gemini("Suggest one new, surprising border story not in this list: "
+                      + "; ".join(sorted(filter(None, used))) + ' Return JSON {"topic":"..."}')
+    return str(data["topic"])
+
+
+def write_script(topic):
+    sources, links = [], []
+    for q in (topic, topic.split(":")[0] + " border history"):
+        content, link = wiki(q)
+        if content and link not in links:
+            sources.append(content)
+            links.append(link)
+    if not sources:
+        raise RuntimeError("No sources found")
+    src = "\n---\n".join(sources)
+    job = bot.gemini(f"""TOPIC: {topic}
+{STYLE}
+SOURCES:
+{src}
+{MAP_RULES}
+Write a YouTube video of 8 sections, 110-120 words each. Every section ends on an open question or tension
+answered in the next one. The last section answers the main question and invites comments.
+Each section has 3 or 4 shots alternating maps and archive pictures:
+{{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
+The first shot of every section is a map.
+Also write 3 Shorts, each about a DIFFERENT surprising detail from the sources, 70-95 words, self-contained,
+never repeating the title aloud, with its own map.
+Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thumb_words":"2-4 punchy words",
+"thumb_map":{{map}},"description":"2 short paragraphs","tags":["15 tags"],
+"sections":[{{"heading":"...","text":"...","shots":[...]}}],
+"shorts":[{{"title":"max 60 chars","thumb_words":"2-4 words","text":"...","map":{{map}}}}]}}""")
+    sections = job.get("sections", [])
+    shorts = job.get("shorts", [])[:3]
+    if len(sections) < 7 or len(shorts) < 3:
+        raise RuntimeError("Script is incomplete")
+    edit = bot.gemini(f"""You are a strict fact checker and editor. {STYLE}
+Remove or fix every claim not supported by SOURCES. Make stiff sentences sound spoken. Keep counts and lengths.
+SOURCES: {src}
+SECTIONS: {json.dumps([s['text'] for s in sections])}
+SHORTS: {json.dumps([s['text'] for s in shorts])}
+Return JSON {{"sections":["..."],"shorts":["..."]}}""")
+    for items, key in ((sections, "sections"), (shorts, "shorts")):
+        fixed = edit.get(key, [])
+        if len(fixed) != len(items):
+            raise RuntimeError("Fact check did not return every part")
+        for item, value in zip(items, fixed):
+            item["text"] = str(value).strip()
+    count = sum(len(s["text"].split()) for s in sections)
+    if not 780 <= count <= 1150:
+        raise RuntimeError(f"Bad length: {count} words")
+    job.update(topic=topic, sources=links, shorts=shorts)
+    return job
+
+
+# ---------------------------------------------------------------- AUDIO, UPLOAD
+def speak(value, path):
+    for _ in range(3):
+        try:
+            words = asyncio.run(bot._edge(value, path))
+            if path.exists() and path.stat().st_size > 5000:
+                return words
+        except Exception as exc:
+            print("edge-tts error:", exc)
+            time.sleep(5)
+    from gtts import gTTS
+    gTTS(value, lang="en").save(str(path))
+    return []
+
+
+def upload(path, title, description, tags, cover):
+    from googleapiclient.http import MediaFileUpload
+
+    request = bot.youtube_baglan().videos().insert(part="snippet,status", body={
+        "snippet": {"title": re.sub(r"[<>]", "", title)[:100],
+                    "description": re.sub(r"[<>]", "", description)[:4900], "tags": L.etiketler(tags),
+                    "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        "status": {"privacyStatus": bot.YOUTUBE_PRIVACY, "selfDeclaredMadeForKids": False},
+    }, media_body=MediaFileUpload(str(path), chunksize=-1, resumable=True, mimetype="video/mp4"))
+    response = None
+    while response is None:
+        _, response = request.next_chunk(num_retries=5)
+    print("Uploaded:", response["id"])
+    return response["id"], cover
+
+
+# ---------------------------------------------------------------- LONG VIDEO
+def section(i, part):
+    out = WORK / f"section_{i}.mp4"
+    if out.exists():
+        return out
+    voice = WORK / f"voice_{i}.mp3"
+    words = speak(part["text"], voice)
+    duration = math.ceil((bot.sure_al(voice) + 0.5) * FPS) / FPS
+    shots = [s for s in part.get("shots", []) if isinstance(s, dict)]
+    maps = [s for s in shots if s.get("countries") or s.get("focus")] or [{"countries": []}]
+    count = max(3, math.ceil(duration / 11))
+    each = duration / count
+    files = []
+    for j in range(count):
+        p = WORK / f"shot_{i}_{j}.mp4"
+        shot = shots[j % len(shots)] if shots else maps[0]
+        ok = False
+        if shot.get("type") == "image" and j < len(shots):
+            picture = p.with_suffix(".img")
+            if L.commons_indir(str(shot.get("query", "")), picture, []):
+                try:
+                    L.resim_hareket(picture, p, each, j)
+                    ok = True
+                except Exception as exc:
+                    print("Picture failed:", exc)
+        if not ok:
+            animate(shot if shot in maps else maps[j % len(maps)], p, each, 1920, 1080)
+        files.append(f"file '{p.resolve().as_posix()}'")
+    lst = WORK / f"list_{i}.txt"
+    lst.write_text("\n".join(files), encoding="utf-8")
+    subs = WORK / f"sub_{i}.ass"
+    L.altyazi(part["text"], duration, words, subs)
+    tmp = WORK / f"tmp_{i}.mp4"
+    L.ff("-f", "concat", "-safe", "0", "-i", lst, "-i", voice,
+         "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.7:sample_rate=44100",
+         "-filter_complex",
+         f"[0:v]ass='{subs.resolve().as_posix()}'[v];"
+         "[2:a]highpass=f=400,lowpass=f=3000,volume=0.25,afade=t=in:d=0.3,afade=t=out:st=0.35:d=0.35[w];"
+         "[1:a]aresample=44100,apad[s];[s][w]amix=inputs=2:duration=first:normalize=0[a]",
+         "-map", "[v]", "-map", "[a]", "-t", f"{duration:.3f}", *L.ENC,
+         "-c:a", "aac", "-ar", "44100", "-ac", "2", tmp)
+    tmp.replace(out)
+    for p in WORK.glob(f"shot_{i}_*"):
+        p.unlink()
+    return out
+
+
+def run_long(state):
+    job_file = WORK / "job.json"
+    job = L.oku(job_file, {})
+    if job.get("done") or job.get("attempts", 0) >= 3:
+        if not job.get("done") and job.get("topic"):
+            state.setdefault("skipped", []).append(job["topic"])
+            L.yaz(STATE, state)
+        shutil.rmtree(WORK, ignore_errors=True)
+        WORK.mkdir()
+        job = {}
+    job["attempts"] = job.get("attempts", 0) + 1
+    L.yaz(job_file, job)
+    if "sections" not in job:
+        topic = pick_topic(state)
+        for attempt in range(3):
+            try:
+                job.update(write_script(topic))
+                break
+            except Exception as exc:
+                print(f"Script attempt {attempt + 1}/3 failed: {exc}")
+        else:
+            job["topic"] = topic
+            L.yaz(job_file, job)
+            raise RuntimeError("Could not write a script")
+        L.yaz(job_file, job)
+    parts = []
+    for i, part in enumerate(job["sections"]):
+        print(f"Section {i + 1}/{len(job['sections'])}", flush=True)
+        parts.append(section(i, part))
+    final, total = L.birlestir(parts)
+    print(f"Length: {total / 60:.1f} min")
+    if not 300 <= total <= 480:
+        for p in parts:
+            p.unlink()
+        job = {"attempts": job["attempts"]}
+        L.yaz(job_file, job)
+        raise RuntimeError("Length outside 5-8 minutes; not uploaded")
+    cover = WORK / "thumbnail.jpg"
+    thumbnail(job.get("thumb_map", {}), job.get("thumb_words", "")).save(cover, quality=90)
+    if not bot.UPLOAD:
+        job["attempts"] = 0
+        L.yaz(job_file, job)
+        return
+    t, chapters = 0.0, []
+    for part, p in zip(job["sections"], parts):
+        chapters.append(f"{int(t // 60)}:{int(t % 60):02} {part.get('heading', 'Chapter')}")
+        t += bot.sure_al(p)
+    description = (str(job.get("description", "")) + "\n\n" + "\n".join(chapters)
+                   + "\n\nSources:\n" + "\n".join(job["sources"]))
+    video_id, _ = upload(final, job["title"], description, job.get("tags"), cover)
+    job["done"] = True
+    L.yaz(job_file, job)
+    state["history"].append({"topic": job["topic"], "title": job["title"], "video_id": video_id,
+                             "date": date.today().isoformat()})
+    for s in job["shorts"]:
+        s["parent"] = video_id
+        s["tags"] = job.get("tags")
+    state["queue"] = (state["queue"] + job["shorts"])[-9:]
+    L.yaz(STATE, state)
+    bot.kapak_yukle(video_id, cover)
+
+
+# ---------------------------------------------------------------- SHORTS
+def run_short(state):
+    # Before the first upload, a preview can use the shorts of the waiting long video.
+    queue = state["queue"] or ([] if bot.UPLOAD else L.oku(WORK / "job.json", {}).get("shorts", []))
+    if not queue:
+        print("No Shorts waiting yet.")
+        return
+    item = queue[0]
+    voice = WORK / "short.mp3"
+    words = speak(item["text"], voice)
+    duration = bot.sure_al(voice) + 0.4
+    cover_img = thumbnail(item.get("map", {}), item.get("thumb_words", item["title"]), 1080, 1920)
+    silent = WORK / "short_map.mp4"
+    animate(item.get("map", {}), silent, duration, 1080, 1920, cover=cover_img)
+    subs = WORK / "short.ass"
+    bot.altyazi_yaz(item["text"], "", duration, words, subs)
+    music = WORK / "short_music.mp3"
+    bot.prosedurel_muzik_uret(music, duration, "mysterious")
+    final = WORK / "short.mp4"
+    L.ff("-i", silent, "-i", voice, "-i", music, "-filter_complex",
+         f"[0:v]ass='{subs.resolve().as_posix()}'[v];[2:a]volume=0.4[m];"
+         "[1:a]aresample=44100,apad[s];[s][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
+         "-map", "[v]", "-map", "[a]", "-t", f"{duration:.2f}", *L.ENC,
+         "-c:a", "aac", "-ar", "44100", "-movflags", "+faststart", final)
+    cover = WORK / "short_cover.jpg"
+    cover_img.save(cover, quality=88)
+    if not bot.UPLOAD:
+        return
+    description = f"Full story: https://youtu.be/{item.get('parent', '')}\n\n#Shorts #geography #borders #maps"
+    video_id, _ = upload(final, item["title"], description, item.get("tags"), cover)
+    state["queue"].pop(0)
+    L.yaz(STATE, state)
+    bot.kapak_yukle(video_id, cover)
+
+
+def main():
+    WORK.mkdir(exist_ok=True)
+    state = L.oku(STATE, {"history": [], "queue": [], "skipped": []})
+    mode = sys.argv[1] if len(sys.argv) > 1 else "long"
+    (run_short if mode == "short" else run_long)(state)
+
+
+if __name__ == "__main__":
+    main()
