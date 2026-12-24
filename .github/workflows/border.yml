@@ -1,10 +1,10 @@
 name: Strange Borders
 on:
   schedule:
-    - cron: "0 22 * * *"   # long video, 01:00 Turkey
-    - cron: "0 16 * * *"   # short, 19:00 Turkey
-    - cron: "0 20 * * *"   # short, 23:00 Turkey
-    - cron: "0 0 * * *"    # short, 03:00 Turkey
+    - cron: "7 22 * * *"   # long video, 01:07 Turkey
+    - cron: "17 16 * * *"  # short, 19:17 Turkey
+    - cron: "27 20 * * *"  # short, 23:27 Turkey
+    - cron: "37 0 * * *"   # short, 03:37 Turkey
   workflow_dispatch:
     inputs:
       mode:
@@ -19,6 +19,7 @@ permissions:
 concurrency:
   group: border
   cancel-in-progress: false
+  queue: max
 jobs:
   make:
     runs-on: ubuntu-latest
