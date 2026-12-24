@@ -390,9 +390,9 @@ async def _edge(text, path):
     """Sesi kaydeder, kelime zamanlarını döndürür."""
     import edge_tts
     try:
-        konusma = edge_tts.Communicate(text, VOICE, rate="+5%", boundary="WordBoundary")
+        konusma = edge_tts.Communicate(text, VOICE, rate=globals().get("VOICE_RATE", "+5%"), boundary="WordBoundary")
     except TypeError:  # eski edge-tts sürümü
-        konusma = edge_tts.Communicate(text, VOICE, rate="+5%")
+        konusma = edge_tts.Communicate(text, VOICE, rate=globals().get("VOICE_RATE", "+5%"))
     kelimeler = []
     with path.open("wb") as output:
         async for parca in konusma.stream():
