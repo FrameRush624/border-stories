@@ -320,7 +320,7 @@ def write_script(topic):
 SOURCES:
 {src}
 {MAP_RULES}
-Write a YouTube video of 8 sections, 110-120 words each. Every section ends on an open question or tension
+Write a YouTube video of 8 sections, 120-140 words each. Every section ends on an open question or tension
 answered in the next one. The last section answers the main question and invites comments.
 Each section has 3 or 4 shots alternating maps and archive pictures:
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
@@ -348,7 +348,7 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
         for item, value in zip(items, fixed):
             item["text"] = str(value).strip()
     count = sum(len(s["text"].split()) for s in sections)
-    if not 700 <= count <= 1150:
+    if not 900 <= count <= 1250:
         raise RuntimeError(f"Bad length: {count} words")
     job.update(topic=topic, sources=links, shorts=shorts)
     return job
