@@ -321,7 +321,7 @@ def write_script(topic):
 SOURCES:
 {src}
 {MAP_RULES}
-Write a YouTube video of exactly 8 sections, 150-170 words EACH (never under 145 words). The 8 sections together must contain 1200-1360 narration words. Count each section before returning JSON. Every section ends on an open question or tension
+Write a YouTube documentary in 8 sections. Let each section be as long as the story naturally requires; do not pad or cut narration to hit a word count or target runtime. Prioritize a complete, engaging story with clear explanations. Every section ends on an open question or tension
 answered in the next one. The last section answers the main question and invites comments.
 Each section has 4 or 5 shots alternating precise maps and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration:
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
@@ -363,11 +363,8 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
             if str(shot.get("cue", "")).lower() not in text_lower:
                 raise RuntimeError("Editor changed a visual cue; regenerate for safe synchronization")
     section_counts = [len(str(s.get("text", "")).split()) for s in sections]
-    count = sum(section_counts)
-    if any(words < 115 or words > 190 for words in section_counts):
-        raise RuntimeError(f"Section length out of range: {section_counts}")
-    if not 950 <= count <= 1450:
-        raise RuntimeError(f"Bad total length: {count} words; sections: {section_counts}")
+    if any(words < 40 for words in section_counts):
+        raise RuntimeError(f"Section is too short to be meaningful: {section_counts}")
     job.update(topic=topic, sources=links, shorts=shorts)
     return job
 
@@ -500,7 +497,7 @@ def section(i, part):
     return out
 
 
-def quality_check(video, cover, expected_min=300, expected_max=480):
+def quality_check(video, cover):
     """Block publishing when the render is incomplete or missing an audio/video stream."""
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type",
                             "-of", "json", str(video)], check=True, capture_output=True, text=True)
@@ -509,8 +506,8 @@ def quality_check(video, cover, expected_min=300, expected_max=480):
     duration = float(data.get("format", {}).get("duration", 0))
     if not {"video", "audio"}.issubset(streams):
         raise RuntimeError("Quality check failed: video/audio stream missing")
-    if not expected_min <= duration <= expected_max:
-        raise RuntimeError(f"Quality check failed: duration {duration:.1f}s outside limits")
+    if duration < 30:
+        raise RuntimeError(f"Quality check failed: video is unexpectedly short ({duration:.1f}s)")
     if not cover.exists() or cover.stat().st_size < 10_000:
         raise RuntimeError("Quality check failed: thumbnail missing or too small")
     if video.stat().st_size < 2_000_000:
@@ -551,12 +548,12 @@ def run_long(state):
         parts.append(section(i, part))
     final, total = L.birlestir(parts)
     print(f"Length: {total / 60:.1f} min")
-    if not 300 <= total <= 480:
+    if total < 30:
         for p in parts:
             p.unlink()
         job = {"attempts": job["attempts"]}
         L.yaz(job_file, job)
-        raise RuntimeError("Length outside 5-8 minutes; not uploaded")
+        raise RuntimeError(f"Rendered video is unexpectedly short ({total:.1f}s); not uploaded")
     cover = WORK / "thumbnail.jpg"
     thumbnail(job.get("thumb_map", {}), job.get("thumb_words", "")).save(cover, quality=92)
     quality_check(final, cover)
