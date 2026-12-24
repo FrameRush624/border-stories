@@ -513,7 +513,7 @@ def quality_check(video, cover):
     if video.stat().st_size < 2_000_000:
         raise RuntimeError("Quality check failed: rendered video file is suspiciously small")
     report = WORK / "preview_report.txt"
-    report.write_text(f"Video: {video.name}\\nDuration: {duration:.1f}s\\nVideo/audio streams: OK\\nThumbnail: {cover.name}\\n", encoding="utf-8")
+    report.write_text(f"Video: {video.name}\nDuration: {duration:.1f}s\nVideo/audio streams: OK\nThumbnail: {cover.name}\n", encoding="utf-8")
     print("Quality check passed:", report.read_text(encoding="utf-8"), flush=True)
     return duration
 
@@ -612,12 +612,12 @@ def run_short(state):
         return
     description = str(item.get("description", "")).strip()
     if not description:
-        description = (f"{item['title']}\\n\\nA quick look at the geography and history behind this surprising border story. "
+        description = (f"{item['title']}\n\nA quick look at the geography and history behind this surprising border story. "
                        "What detail surprised you most? Share your thoughts below.")
     parent = str(item.get("parent", "")).strip()
     if parent:
-        description += f"\\n\\nFull story: https://youtu.be/{parent}"
-    description += "\\n\\n#Shorts #geography #borders #maps"
+        description += f"\n\nFull story: https://youtu.be/{parent}"
+    description += "\n\n#Shorts #geography #borders #maps"
     tags = item.get("tags") or ["geography", "borders", "world borders", "maps", "history", "geography facts", "shorts"]
     video_id, _ = upload(final, item["title"], description, tags, cover)
     if from_pending_job:
