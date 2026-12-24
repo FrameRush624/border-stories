@@ -1,0 +1,73 @@
+name: Strange Borders
+on:
+  schedule:
+    - cron: "0 22 * * *"   # long video, 01:00 Turkey
+    - cron: "0 16 * * *"   # short, 19:00 Turkey
+    - cron: "0 20 * * *"   # short, 23:00 Turkey
+    - cron: "0 0 * * *"    # short, 03:00 Turkey
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [long, short]
+        default: long
+      upload:
+        description: "0 = preview only, 1 = publish"
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: border
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements-long.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: work_border
+          key: border-${{ github.run_id }}
+          restore-keys: border-
+      - run: python border_bot.py ${{ github.event_name == 'schedule' && (github.event.schedule == '0 22 * * *' && 'long' || 'short') || inputs.mode }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          UPLOAD: ${{ github.event_name == 'schedule' && '1' || inputs.upload }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work_border
+          key: border-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.upload == '0'
+        with:
+          name: preview
+          path: |
+            work_border/final.mp4
+            work_border/thumbnail.jpg
+            work_border/short.mp4
+            work_border/short_cover.jpg
+          retention-days: 3
+      - name: Save state
+        if: always()
+        run: |
+          [ -f border_state.json ] || exit 0
+          git config user.name "border-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add border_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update state"
+          git pull --rebase && git push
+          
