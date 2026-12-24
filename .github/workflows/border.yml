@@ -58,8 +58,8 @@ jobs:
             work_border/final.mp4
             work_border/thumbnail.jpg
             work_border/preview_report.txt
-            work_border/short.mp4
-            work_border/short_cover.jpg
+            work_shorts/short.mp4
+            work_shorts/short_cover.jpg
           retention-days: 3
       - name: Save state
         if: always()
