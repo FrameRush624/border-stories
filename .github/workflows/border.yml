@@ -38,7 +38,7 @@ jobs:
           path: work_border
           key: border-${{ github.run_id }}
           restore-keys: border-
-      - run: python border_bot.py ${{ github.event_name == 'schedule' && (github.event.schedule == '0 22 * * *' && 'long' || 'short') || inputs.mode }}
+      - run: python border_bot.py ${{ github.event_name == 'schedule' && (github.event.schedule == '7 22 * * *' && 'long' || 'short') || inputs.mode }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
