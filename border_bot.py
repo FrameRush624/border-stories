@@ -323,7 +323,7 @@ SOURCES:
 {MAP_RULES}
 Write a YouTube documentary in 8 sections. Let each section be as long as the story naturally requires; do not pad or cut narration to hit a word count or target runtime. Prioritize a complete, engaging story with clear explanations. Every section ends on an open question or tension
 answered in the next one. The last section answers the main question and invites comments.
-Each section has 4 or 5 shots alternating precise maps and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration:
+Each section has 5-7 shots. Alternate precise border maps, close-up border views, regional context maps, and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration. If a topic has no suitable archival photo, plan a distinct map treatment that explains the border from another angle (overview, close-up, neighboring countries, enclave/exclave, coastline or terrain):
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
 The first shot of every section is a map and its cue occurs near the start. Never use a visual unrelated to the sentence being narrated.
 Also write 3 Shorts, each about a DIFFERENT surprising detail from the sources, 70-95 words, self-contained,
@@ -339,7 +339,7 @@ Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thu
     for section_item in sections:
         section_text = str(section_item.get("text", ""))
         shots = section_item.get("shots", [])
-        if not 4 <= len(shots) <= 5:
+        if not 5 <= len(shots) <= 7:
             raise RuntimeError("Each section needs 4-5 planned visual shots")
         for shot in shots:
             cue = str(shot.get("cue", "")).strip()
@@ -432,6 +432,23 @@ def cue_time(text_value, word_times, cue, duration, fallback):
     return fallback
 
 
+def varied_map_fallback(source, shot_index):
+    """Create a distinct map treatment when a relevant archive image cannot be found."""
+    fallback = dict(source) if isinstance(source, dict) else {}
+    focus = dict(fallback.get("focus") or {})
+    span = float(focus.get("span", 20) or 20)
+    # Cycle through overview, closer border view, and wider regional context.
+    factors = (1.0, 0.68, 1.35, 0.82, 1.65)
+    factor = factors[shot_index % len(factors)]
+    focus["span"] = max(0.15, min(150.0, span * factor))
+    fallback["focus"] = focus
+    labels = list(fallback.get("labels") or [])
+    treatments = ["BORDER OVERVIEW", "CLOSE-UP", "REGIONAL CONTEXT", "BORDER DETAIL", "WIDER VIEW"]
+    label = treatments[shot_index % len(treatments)]
+    fallback["labels"] = (labels[:3] + [label])[:5]
+    return fallback
+
+
 def section(i, part):
     out = WORK / f"section_{i}.mp4"
     if out.exists():
@@ -491,8 +508,9 @@ def section(i, part):
                 map_shot = shot if shot.get("type") == "map" else next(
                     (candidate for candidate in shots if candidate.get("type") == "map"), shots[0]
                 )
+                map_shot = varied_map_fallback(map_shot, j)
                 animate(map_shot, p, each, 1920, 1080)
-                print(f"Visual fallback to map in section {i + 1}, shot {j + 1}", flush=True)
+                print(f"Visual fallback: alternate map treatment in section {i + 1}, shot {j + 1}", flush=True)
         files.append(f"file '{p.resolve().as_posix()}'")
     lst = WORK / f"list_{i}.txt"
     lst.write_text("\n".join(files), encoding="utf-8")
