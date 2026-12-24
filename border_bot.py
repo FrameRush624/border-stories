@@ -18,6 +18,7 @@ import bot
 import long_bot as L
 
 bot.VOICE = "en-US-AndrewNeural"
+bot.VOICE_RATE = "-10%"
 WORK = Path("work_border")
 STATE = Path("border_state.json")
 L.WORK = WORK
@@ -320,7 +321,7 @@ def write_script(topic):
 SOURCES:
 {src}
 {MAP_RULES}
-Write a YouTube video of 8 sections, 120-140 words each. Every section ends on an open question or tension
+Write a YouTube video of 8 sections, 130-160 words each. Every section ends on an open question or tension
 answered in the next one. The last section answers the main question and invites comments.
 Each section has 3 or 4 shots alternating maps and archive pictures:
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
@@ -348,7 +349,7 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
         for item, value in zip(items, fixed):
             item["text"] = str(value).strip()
     count = sum(len(s["text"].split()) for s in sections)
-    if not 900 <= count <= 1250:
+    if not 1050 <= count <= 1400:
         raise RuntimeError(f"Bad length: {count} words")
     job.update(topic=topic, sources=links, shorts=shorts)
     return job
@@ -356,17 +357,37 @@ Return JSON {{"sections":["..."],"shorts":["..."]}}""")
 
 # ---------------------------------------------------------------- AUDIO, UPLOAD
 def speak(value, path):
-    for _ in range(3):
+    # Remove partial files left by interrupted Edge TTS streams before retrying.
+    for attempt in range(3):
         try:
+            path.unlink(missing_ok=True)
             words = asyncio.run(bot._edge(value, path))
             if path.exists() and path.stat().st_size > 5000:
                 return words
+            raise RuntimeError("Edge TTS returned an empty or incomplete audio file")
         except Exception as exc:
-            print("edge-tts error:", exc)
-            time.sleep(5)
+            path.unlink(missing_ok=True)
+            print(f"edge-tts error ({attempt + 1}/3): {type(exc).__name__}: {exc}", flush=True)
+            if attempt < 2:
+                time.sleep(5 * (attempt + 1))
+    # Google TTS is a fallback; retry transient network failures too.
     from gtts import gTTS
-    gTTS(value, lang="en").save(str(path))
-    return []
+    last_error = None
+    for attempt in range(3):
+        try:
+            path.unlink(missing_ok=True)
+            gTTS(value, lang="en").save(str(path))
+            if path.exists() and path.stat().st_size > 5000:
+                print("gTTS fallback succeeded.", flush=True)
+                return []
+            raise RuntimeError("gTTS returned an empty audio file")
+        except Exception as exc:
+            last_error = exc
+            path.unlink(missing_ok=True)
+            print(f"gTTS fallback failed ({attempt + 1}/3): {type(exc).__name__}: {exc}", flush=True)
+            if attempt < 2:
+                time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"Both Edge TTS and gTTS failed: {last_error}")
 
 
 def upload(path, title, description, tags, cover):
