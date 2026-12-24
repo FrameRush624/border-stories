@@ -472,10 +472,27 @@ def section(i, part):
                 except Exception as exc:
                     print("Archive image failed:", type(exc).__name__)
         if not ok:
-            map_shot = shot if shot.get("type") == "map" else next(
-                (candidate for candidate in shots if candidate.get("type") == "map"), shots[0]
-            )
-            animate(map_shot, p, each, 1920, 1080)
+            # Retry relevant archive searches with broader, simpler query variants.
+            if shot.get("type") == "image":
+                base_query = str(shot.get("query", "")).strip()
+                variants = []
+                if base_query:
+                    variants.extend([base_query, " ".join(base_query.split()[:3]), " ".join(base_query.split()[-3:])])
+                for query_variant in dict.fromkeys(variants):
+                    if L.commons_indir(query_variant, picture, []):
+                        try:
+                            L.resim_hareket(picture, p, each, j)
+                            ok = True
+                            print(f"Archive fallback succeeded: {query_variant}", flush=True)
+                            break
+                        except Exception as exc:
+                            print("Archive fallback render failed:", type(exc).__name__)
+            if not ok:
+                map_shot = shot if shot.get("type") == "map" else next(
+                    (candidate for candidate in shots if candidate.get("type") == "map"), shots[0]
+                )
+                animate(map_shot, p, each, 1920, 1080)
+                print(f"Visual fallback to map in section {i + 1}, shot {j + 1}", flush=True)
         files.append(f"file '{p.resolve().as_posix()}'")
     lst = WORK / f"list_{i}.txt"
     lst.write_text("\n".join(files), encoding="utf-8")
