@@ -421,6 +421,17 @@ def upload(path, title, description, tags, cover):
 
 
 # ---------------------------------------------------------------- LONG VIDEO
+def cue_time(text_value, word_times, cue, duration, fallback):
+    """Return the audio timestamp for an exact phrase in the narration."""
+    tokens = re.findall(r"[a-z0-9']+", text_value.lower())
+    phrase = re.findall(r"[a-z0-9']+", str(cue).lower())
+    if phrase:
+        for index in range(max(0, len(tokens) - len(phrase) + 1)):
+            if tokens[index:index + len(phrase)] == phrase and index < len(word_times):
+                return max(0.0, min(duration - 0.25, float(word_times[index][0])))
+    return fallback
+
+
 def section(i, part):
     out = WORK / f"section_{i}.mp4"
     if out.exists():
@@ -429,24 +440,42 @@ def section(i, part):
     words = speak(part["text"], voice)
     duration = math.ceil((bot.sure_al(voice) + 0.5) * FPS) / FPS
     shots = [s for s in part.get("shots", []) if isinstance(s, dict)]
-    maps = [s for s in shots if s.get("countries") or s.get("focus")] or [{"countries": []}]
-    count = max(3, math.ceil(duration / 11))
-    each = duration / count
+    if not shots:
+        raise RuntimeError(f"Section {i + 1} has no visual plan")
+    # Use exact narration cues when Edge TTS supplies word boundaries; otherwise distribute shots evenly.
+    scheduled = []
+    for j, shot in enumerate(shots):
+        fallback = duration * j / len(shots)
+        start = cue_time(part["text"], words, shot.get("cue", ""), duration, fallback)
+        scheduled.append((start, shot))
+    scheduled.sort(key=lambda item: item[0])
+    timeline = []
+    for start, shot in scheduled:
+        if timeline and start - timeline[-1][0] < 1.5:
+            continue
+        timeline.append((start, shot))
+    if not timeline or timeline[0][0] > 0.5:
+        timeline.insert(0, (0.0, shots[0]))
     files = []
-    for j in range(count):
+    for j, (start, shot) in enumerate(timeline):
+        end = timeline[j + 1][0] if j + 1 < len(timeline) else duration
+        each = max(1.0, end - start)
         p = WORK / f"shot_{i}_{j}.mp4"
-        shot = shots[j % len(shots)] if shots else maps[0]
         ok = False
-        if shot.get("type") == "image" and j < len(shots):
+        if shot.get("type") == "image":
             picture = p.with_suffix(".img")
-            if L.commons_indir(str(shot.get("query", "")), picture, []):
+            query = str(shot.get("query", "")).strip()
+            if query and L.commons_indir(query, picture, []):
                 try:
                     L.resim_hareket(picture, p, each, j)
                     ok = True
                 except Exception as exc:
-                    print("Picture failed:", exc)
+                    print("Archive image failed:", type(exc).__name__)
         if not ok:
-            animate(shot if shot in maps else maps[j % len(maps)], p, each, 1920, 1080)
+            map_shot = shot if shot.get("type") == "map" else next(
+                (candidate for candidate in shots if candidate.get("type") == "map"), shots[0]
+            )
+            animate(map_shot, p, each, 1920, 1080)
         files.append(f"file '{p.resolve().as_posix()}'")
     lst = WORK / f"list_{i}.txt"
     lst.write_text("\n".join(files), encoding="utf-8")
@@ -462,6 +491,7 @@ def section(i, part):
          "-map", "[v]", "-map", "[a]", "-t", f"{duration:.3f}", *L.ENC,
          "-c:a", "aac", "-ar", "44100", "-ac", "2", tmp)
     tmp.replace(out)
+    print(f"Section {i + 1}: {len(timeline)} narration-timed shots / {duration:.1f}s", flush=True)
     for p in WORK.glob(f"shot_{i}_*"):
         p.unlink()
     return out
