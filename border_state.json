@@ -7,130 +7,7 @@
    "date": "2026-12-24"
   }
  ],
- "queue": [
-  {
-   "title": "Why Chile Is So Dangerously Long",
-   "thumb_words": "Why Chile Is Long",
-   "text": "Chile is trapped in a geographic vice that stretched it over four thousand kilometers long! Wedged tightly between the towering Andes Mountains to the east and the Pacific Ocean to the west, this South American nation literally ran out of room to grow sideways. During the nineteenth century, Chile gained its current northern territory in the War of the Pacific by defeating Peru and Bolivia, while finally putting an end to Mapuche resistance in the south in the 1880s.",
-   "description": "Ever wondered why Chile looks like a giant, impossibly thin ribbon clinging to the edge of South America? This unique physical shape is the direct result of being squeezed between the Andes Mountains and the Pacific Ocean, combined with dramatic 19th-century territorial expansion.\n\nFollowing its independence from Spain, Chile fought the War of the Pacific between 1879 and 1883, defeating Peru and Bolivia to secure its mineral-rich northern lands. Meanwhile, the country eventually subdued the autonomous Mapuche resistance in the south during the 1880s.\n\nToday, this extreme length creates a remarkably diverse nation that spans from hyper-arid deserts in the north to icy glaciers near Antarctica, sharing borders with Peru, Bolivia, and Argentina. How does ruling a country shaped like a single highway impact its national unity?",
-   "tags": [
-    "Chile",
-    "South America",
-    "Geography",
-    "Andes Mountains",
-    "Pacific Ocean",
-    "Mapuche",
-    "War of the Pacific",
-    "Peru",
-    "Bolivia",
-    "Argentina",
-    "Santiago",
-    "History",
-    "Borders",
-    "Latin America"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "Chile",
-      "Argentina",
-      "Peru",
-      "Bolivia"
-     ],
-     "focus": {
-      "lat": -30.0,
-      "lon": -71.0,
-      "span": 45.0
-     },
-     "labels": [
-      {
-       "name": "Chile",
-       "lat": -33.4489,
-       "lon": -70.6693
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Chile"
-     ],
-     "focus": {
-      "lat": -33.4489,
-      "lon": -70.6693,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Santiago",
-       "lat": -33.4489,
-       "lon": -70.6693
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Chile",
-      "Peru",
-      "Bolivia"
-     ],
-     "focus": {
-      "lat": -18.5,
-      "lon": -69.5,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Northern Territory Gained",
-       "lat": -20.0,
-       "lon": -69.0
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Chile",
-      "Argentina"
-     ],
-     "focus": {
-      "lat": -45.0,
-      "lon": -72.0,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "Andes and Pacific Squeeze",
-       "lat": -40.0,
-       "lon": -73.0
-      }
-     ]
-    }
-   ],
-   "topic": "Why Chile is so long",
-   "map": {
-    "countries": [
-     "Chile",
-     "Argentina",
-     "Peru",
-     "Bolivia"
-    ],
-    "focus": {
-     "lat": -30.0,
-     "lon": -71.0,
-     "span": 45.0
-    },
-    "labels": [
-     {
-      "name": "Chile",
-      "lat": -33.4489,
-      "lon": -70.6693
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Chile"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -159,6 +36,11 @@
    "topic": "Point Roberts",
    "date": "2026-12-25",
    "video_id": "hPqiixFQ-HY"
+  },
+  {
+   "topic": "Why Chile is so long",
+   "date": "2026-12-25",
+   "video_id": "g9RlwA-Kgik"
   }
  ]
 }
