@@ -1,10 +1,13 @@
 name: Strange Borders
 on:
   schedule:
-    - cron: "7 22 * * *"   # long video, 01:07 Turkey
-    - cron: "17 16 * * *"  # short, 19:17 Turkey
-    - cron: "27 20 * * *"  # short, 23:27 Turkey
-    - cron: "37 0 * * *"   # short, 03:37 Turkey
+    - cron: "7 22 * * 1,3,5" # long video, Mon/Wed/Fri 01:07 Turkey
+    - cron: "7 3 * * *"    # short 1, 06:07 Turkey
+    - cron: "7 5 * * *"    # short 2, 08:07 Turkey
+    - cron: "7 7 * * *"    # short 3, 10:07 Turkey
+    - cron: "7 11 * * *"   # short 4, 14:07 Turkey
+    - cron: "7 17 * * *"   # short 5, 20:07 Turkey
+    - cron: "7 20 * * *"   # short 6, 23:07 Turkey
   workflow_dispatch:
     inputs:
       mode:
@@ -38,7 +41,7 @@ jobs:
           path: work_border
           key: border-${{ github.run_id }}
           restore-keys: border-
-      - run: python border_bot.py ${{ github.event_name == 'schedule' && (github.event.schedule == '7 22 * * *' && 'long' || 'short') || inputs.mode }}
+      - run: python border_bot.py ${{ github.event_name == 'schedule' && (github.event.schedule == '7 22 * * 1,3,5' && 'long' || 'short') || inputs.mode }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
