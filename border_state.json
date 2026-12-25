@@ -9,131 +9,6 @@
  ],
  "queue": [
   {
-   "title": "Why Afghanistan Touches China",
-   "thumb_words": "Afghanistan China Border",
-   "text": "An accidental finger of land prevents Russian and British empires from ever touching! The Wakhan Corridor is a narrow, high-altitude strip of territory in northeastern Afghanistan created in the late nineteenth century to serve as a strategic buffer zone. Reaching elevations of nearly 5,000 meters at the Wakhjir Pass, this remote mountain valley directly connects Afghanistan to China's Xinjiang region. Today, this historic trade route is home to an estimated 18,000 residents living on the edge of empires.",
-   "description": "Discover the fascinating geopolitics behind the Wakhan Corridor, a thin protruding strip of land in Afghanistan's Badakhshan Province. Formed out of the 1893 Durand Line Agreement and the 1895 Pamir Boundary Commission protocols, this high mountain valley was intentionally designed so that the Russian dominion—now Tajikistan—would not directly touch the British dominion, now Pakistan.\n\nStretching eastward to the Wakhjir Pass, the corridor reaches a maximum altitude of 4,923 meters and shares a brief 92-kilometer border with China's Xinjiang region. Home to an estimated 18,000 residents as of 2024, including Wakhi, Pamiri, and Kyrgyz peoples, this extreme geography has served as a vital trade route for centuries.\n\nWhat other strange geopolitical borders exist around the world that were drawn solely to keep major empires apart?",
-   "tags": [
-    "Wakhan Corridor",
-    "Afghanistan",
-    "China border",
-    "Tajikistan",
-    "Pakistan",
-    "Pamir Mountains",
-    "geography",
-    "geopolitics",
-    "Badakhshan",
-    "Wakhjir Pass",
-    "Asia borders",
-    "history",
-    "Strange Borders",
-    "Hindu Kush",
-    "Pamir River"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "Afghanistan",
-      "Tajikistan",
-      "Pakistan"
-     ],
-     "focus": {
-      "lat": 36.5,
-      "lon": 72.0,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Wakhan Corridor",
-       "lat": 37.0,
-       "lon": 73.0
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Afghanistan",
-      "Tajikistan",
-      "Pakistan"
-     ],
-     "focus": {
-      "lat": 37.0,
-      "lon": 72.5,
-      "span": 4.0
-     },
-     "labels": [
-      {
-       "name": "Ishkashim",
-       "lat": 36.7,
-       "lon": 71.6
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Afghanistan",
-      "China",
-      "Tajikistan"
-     ],
-     "focus": {
-      "lat": 37.1,
-      "lon": 74.5,
-      "span": 2.0
-     },
-     "labels": [
-      {
-       "name": "Wakhjir Pass",
-       "lat": 37.07,
-       "lon": 74.88
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Afghanistan",
-      "Tajikistan",
-      "Pakistan",
-      "China"
-     ],
-     "focus": {
-      "lat": 35.0,
-      "lon": 75.0,
-      "span": 35.0
-     },
-     "labels": [
-      {
-       "name": "Wakhan Buffer",
-       "lat": 36.8,
-       "lon": 72.5
-      }
-     ]
-    }
-   ],
-   "topic": "The Wakhan Corridor",
-   "map": {
-    "countries": [
-     "Afghanistan",
-     "Tajikistan",
-     "Pakistan"
-    ],
-    "focus": {
-     "lat": 36.5,
-     "lon": 72.0,
-     "span": 15.0
-    },
-    "labels": [
-     {
-      "name": "Wakhan Corridor",
-      "lat": 37.0,
-      "lon": 73.0
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Wakhan_Corridor"
-   ]
-  },
-  {
    "title": "Russia's Secret Window to Europe",
    "thumb_words": "Russia's Lost City",
    "text": "How did a historic German city become a piece of modern Russia sandwiched between Poland and Lithuania? Founded in 1255 as Königsberg by Teutonic Knights, this Baltic port served as the capital of East Prussia for centuries. Following heavy damage in World War II, the Potsdam Agreement placed it under Soviet administration. Renamed Kaliningrad in 1946 after Mikhail Kalinin, the native German population was expelled and replaced by Soviet citizens. Today, this Russian exclave operates as the headquarters of the Baltic Fleet, completely separated from the bulk of Russia.",
@@ -320,6 +195,11 @@
    "topic": "The Caprivi Strip",
    "date": "2026-12-25",
    "video_id": "LHHGIR91KJI"
+  },
+  {
+   "topic": "The Wakhan Corridor",
+   "date": "2026-12-25",
+   "video_id": "R0tBUo_d2is"
   }
  ]
 }
