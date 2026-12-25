@@ -7,7 +7,311 @@
    "date": "2026-12-24"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Italy's Secret Swiss Enclave",
+   "thumb_words": [
+    "ITALY'S",
+    "SECRET",
+    "ENCLAVE"
+   ],
+   "text": "An Italian town is completely surrounded by Switzerland, yet you can legally gamble there under special laws and pay for everything in Swiss francs! Campione d'Italia is less than a kilometre from the rest of Italy by straight line, but mountainous terrain forces a fourteen-kilometre road trip through Switzerland to reach the nearest Italian town. Historically tied to the abbey of Sant’Ambrogio, this unique enclave features Swiss telephone systems, Italian electricity, and local police from Italy alongside Swiss-provided ambulances.",
+   "description": "Discover the fascinating geography of Campione d'Italia, a unique Italian municipality completely surrounded by the Swiss canton of Ticino on the shores of Lake Lugano. Despite being legally part of Italy, the town shares deep economic and administrative integration with Switzerland, utilizing Swiss francs as its main operating currency and relying on Swiss services for healthcare and firefighting.\n\nThis enclave boasts a rich history dating back to the first century BC when Romans founded the garrison town of Campilonum. Over the centuries, it resisted various annexation attempts and maintained its distinct status, even hosting a World War II unit for the US Office of Strategic Services. Today, it features a complex mix of Italian sovereignty and Swiss utility, alongside Europe's largest casino.\n\nWhat other strange European enclaves exist where national borders and daily life blur together in unexpected ways?",
+   "tags": [
+    "Campione d'Italia",
+    "Italy geography",
+    "Switzerland enclaves",
+    "Lake Lugano",
+    "Ticino canton",
+    "European enclaves",
+    "Como province",
+    "Lombardy region",
+    "Swiss francs",
+    "Casinò di Campione",
+    "geography trivia",
+    "unusual borders",
+    "world geography",
+    "strange borders",
+    "enclave history"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "Italy",
+      "Switzerland"
+     ],
+     "focus": {
+      "lat": 46.0,
+      "lon": 9.0,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Campione d'Italia",
+       "lat": 45.9667,
+       "lon": 8.9667
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Switzerland",
+      "Italy"
+     ],
+     "focus": {
+      "lat": 45.9667,
+      "lon": 8.9667,
+      "span": 0.4
+     },
+     "labels": [
+      {
+       "name": "Campione d'Italia",
+       "lat": 45.9667,
+       "lon": 8.9667
+      },
+      {
+       "name": "Lake Lugano",
+       "lat": 45.9833,
+       "lon": 8.95
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Switzerland",
+      "Italy"
+     ],
+     "focus": {
+      "lat": 45.96,
+      "lon": 8.96,
+      "span": 0.15
+     },
+     "labels": [
+      {
+       "name": "Campione d'Italia",
+       "lat": 45.9631,
+       "lon": 8.9719
+      },
+      {
+       "name": "Bissone",
+       "lat": 45.955,
+       "lon": 8.969
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Italy",
+      "Switzerland"
+     ],
+     "focus": {
+      "lat": 45.9667,
+      "lon": 8.9667,
+      "span": 1.5
+     },
+     "labels": [
+      {
+       "name": "Campione d'Italia",
+       "lat": 45.9667,
+       "lon": 8.9667
+      },
+      {
+       "name": "Como",
+       "lat": 45.8081,
+       "lon": 9.0852
+      }
+     ]
+    }
+   ],
+   "topic": "Campione d'Italia",
+   "map": {
+    "countries": [
+     "Italy",
+     "Switzerland"
+    ],
+    "focus": {
+     "lat": 46.0,
+     "lon": 9.0,
+     "span": 8.0
+    },
+    "labels": [
+     {
+      "name": "Campione d'Italia",
+      "lat": 45.9667,
+      "lon": 8.9667
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+    "https://en.wikipedia.org/wiki/Special_territories_of_members_of_the_European_Economic_Area"
+   ]
+  },
+  {
+   "title": "The German Town Completely Trapped Inside Switzerland",
+   "thumb_words": "Germany's Swiss Town",
+   "text": "This German town is entirely surrounded by Switzerland. Büsingen am Hochrhein is a tiny German exclave separated from the rest of Germany by a narrow strip of land. Even though it belongs politically to Germany, it is part of the Swiss customs union with no border controls. Locals mainly pay with Swiss francs, and electricity is supplied entirely by Switzerland. Despite a 1918 referendum where 96 percent of voters wanted to join Switzerland, no land transfer took place, leaving this unique pocket permanently split between two nations.",
+   "description": "Discover the fascinating geography of Büsingen am Hochrhein, a unique German municipality entirely enclosed by Swiss territory. Politically part of Germany's Baden-Württemberg region, Büsingen operates within the Swiss customs union, utilizing Swiss francs, receiving Swiss electricity, and experiencing zero border controls with Switzerland.\n\nExplore how historical events, including a 1918 referendum and post-World War II border negotiations, kept this unusual exclave attached to Germany while deeply integrated into daily Swiss life.\n\nWhat other strange European borders defy conventional national divisions?",
+   "tags": [
+    "Busingen",
+    "Germany",
+    "Switzerland",
+    "exclave",
+    "enclave",
+    "European geography",
+    "Baden-Wuerttemberg",
+    "Schaffhausen",
+    "borders",
+    "customs union",
+    "Swiss francs",
+    "geography trivia",
+    "unusual towns",
+    "European borders",
+    "Strange Borders"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "Germany",
+      "Switzerland",
+      "Austria",
+      "France"
+     ],
+     "focus": {
+      "lat": 47.5,
+      "lon": 8.5,
+      "span": 4.0
+     },
+     "labels": [
+      {
+       "name": "Germany",
+       "lat": 48.0,
+       "lon": 9.0
+      },
+      {
+       "name": "Switzerland",
+       "lat": 46.8,
+       "lon": 8.2
+      },
+      {
+       "name": "Busingen am Hochrhein",
+       "lat": 47.7,
+       "lon": 8.7
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Germany",
+      "Switzerland"
+     ],
+     "focus": {
+      "lat": 47.7,
+      "lon": 8.7,
+      "span": 0.6
+     },
+     "labels": [
+      {
+       "name": "Busingen am Hochrhein",
+       "lat": 47.7,
+       "lon": 8.69
+      },
+      {
+       "name": "Schaffhausen",
+       "lat": 47.69,
+       "lon": 8.63
+      },
+      {
+       "name": "Dorflingen",
+       "lat": 47.71,
+       "lon": 8.67
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Germany",
+      "Switzerland"
+     ],
+     "focus": {
+      "lat": 47.7,
+      "lon": 8.69,
+      "span": 0.15
+     },
+     "labels": [
+      {
+       "name": "Busingen am Hochrhein",
+       "lat": 47.7,
+       "lon": 8.69
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Germany",
+      "Switzerland"
+     ],
+     "focus": {
+      "lat": 47.7,
+      "lon": 8.69,
+      "span": 0.3
+     },
+     "labels": [
+      {
+       "name": "Germany",
+       "lat": 48.0,
+       "lon": 9.0
+      },
+      {
+       "name": "Switzerland",
+       "lat": 46.8,
+       "lon": 8.2
+      },
+      {
+       "name": "Busingen am Hochrhein",
+       "lat": 47.7,
+       "lon": 8.69
+      }
+     ]
+    }
+   ],
+   "topic": "Busingen: the German town inside Switzerland",
+   "map": {
+    "countries": [
+     "Germany",
+     "Switzerland",
+     "Austria",
+     "France"
+    ],
+    "focus": {
+     "lat": 47.5,
+     "lon": 8.5,
+     "span": 4.0
+    },
+    "labels": [
+     {
+      "name": "Germany",
+      "lat": 48.0,
+      "lon": 9.0
+     },
+     {
+      "name": "Switzerland",
+      "lat": 46.8,
+      "lon": 8.2
+     },
+     {
+      "name": "Busingen am Hochrhein",
+      "lat": 47.7,
+      "lon": 8.7
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Switzerland",
+    "https://en.wikipedia.org/wiki/B%C3%BCsingen_am_Hochrhein"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -56,6 +360,11 @@
    "topic": "Kaliningrad",
    "date": "2026-12-25",
    "video_id": "5NO7hJO3exI"
+  },
+  {
+   "topic": "Llivia: a Spanish town inside France",
+   "date": "2026-12-25",
+   "video_id": "bl8uG-FvRDw"
   }
  ]
 }
