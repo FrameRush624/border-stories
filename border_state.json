@@ -7,156 +7,7 @@
    "date": "2026-12-24"
   }
  ],
- "queue": [
-  {
-   "title": "Russia's Secret Window to Europe",
-   "thumb_words": "Russia's Lost City",
-   "text": "How did a historic German city become a piece of modern Russia sandwiched between Poland and Lithuania? Founded in 1255 as Königsberg by Teutonic Knights, this Baltic port served as the capital of East Prussia for centuries. Following heavy damage in World War II, the Potsdam Agreement placed it under Soviet administration. Renamed Kaliningrad in 1946 after Mikhail Kalinin, the native German population was expelled and replaced by Soviet citizens. Today, this Russian exclave operates as the headquarters of the Baltic Fleet, completely separated from the bulk of Russia.",
-   "description": "Discover the fascinating history of Kaliningrad, a unique Russian exclave located on the Baltic Sea between Poland and Lithuania. Originally founded as Königsberg by the Teutonic Knights in 1255, the city spent centuries as a vital German cultural and administrative hub. Everything changed after World War II, when the region was transferred to Soviet administration under the Potsdam Agreement, renamed after Mikhail Kalinin, and repopulated.\n\nToday, Kaliningrad functions as a major industrial centre and the headquarters of the Russian Navy's Baltic Fleet, despite being hundreds of kilometers away from the rest of Russia. How does maintaining this isolated geopolitical exclave impact regional security and trade in modern Europe?",
-   "tags": [
-    "Kaliningrad",
-    "Konigsberg",
-    "Russia",
-    "exclave",
-    "Poland",
-    "Lithuania",
-    "Baltic Sea",
-    "East Prussia",
-    "Soviet history",
-    "geography",
-    "Potsdam Agreement",
-    "World War II",
-    "Baltic Fleet",
-    "European borders",
-    "strange borders"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "Russia",
-      "Poland",
-      "Lithuania"
-     ],
-     "focus": {
-      "lat": 55.0,
-      "lon": 30.0,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "Kaliningrad",
-       "lat": 54.7065,
-       "lon": 20.511
-      },
-      {
-       "name": "Russia",
-       "lat": 55.7558,
-       "lon": 37.6173
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Russia"
-     ],
-     "focus": {
-      "lat": 54.7065,
-      "lon": 20.511,
-      "span": 1.5
-     },
-     "labels": [
-      {
-       "name": "Kaliningrad",
-       "lat": 54.7065,
-       "lon": 20.511
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Russia",
-      "Poland",
-      "Lithuania"
-     ],
-     "focus": {
-      "lat": 54.6,
-      "lon": 21.0,
-      "span": 4.0
-     },
-     "labels": [
-      {
-       "name": "Kaliningrad Oblast",
-       "lat": 54.7,
-       "lon": 21.5
-      },
-      {
-       "name": "Poland",
-       "lat": 53.5,
-       "lon": 20.0
-      },
-      {
-       "name": "Lithuania",
-       "lat": 55.2,
-       "lon": 23.9
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Russia",
-      "Germany",
-      "Poland"
-     ],
-     "focus": {
-      "lat": 52.0,
-      "lon": 15.0,
-      "span": 35.0
-     },
-     "labels": [
-      {
-       "name": "Königsberg (Historical)",
-       "lat": 54.7065,
-       "lon": 20.511
-      },
-      {
-       "name": "Berlin",
-       "lat": 52.52,
-       "lon": 13.405
-      }
-     ]
-    }
-   ],
-   "topic": "Kaliningrad",
-   "map": {
-    "countries": [
-     "Russia",
-     "Poland",
-     "Lithuania"
-    ],
-    "focus": {
-     "lat": 55.0,
-     "lon": 30.0,
-     "span": 25.0
-    },
-    "labels": [
-     {
-      "name": "Kaliningrad",
-      "lat": 54.7065,
-      "lon": 20.511
-     },
-     {
-      "name": "Russia",
-      "lat": 55.7558,
-      "lon": 37.6173
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Kaliningrad",
-    "https://en.wikipedia.org/wiki/Kaliningrad_Oblast"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -200,6 +51,11 @@
    "topic": "The Wakhan Corridor",
    "date": "2026-12-25",
    "video_id": "R0tBUo_d2is"
+  },
+  {
+   "topic": "Kaliningrad",
+   "date": "2026-12-25",
+   "video_id": "5NO7hJO3exI"
   }
  ]
 }
