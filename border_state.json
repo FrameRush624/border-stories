@@ -13,172 +13,7 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [
-  {
-   "title": "The German Town Completely Trapped Inside Switzerland",
-   "thumb_words": "Germany's Swiss Town",
-   "text": "This German town is entirely surrounded by Switzerland. Büsingen am Hochrhein is a tiny German exclave separated from the rest of Germany by a narrow strip of land. Even though it belongs politically to Germany, it is part of the Swiss customs union with no border controls. Locals mainly pay with Swiss francs, and electricity is supplied entirely by Switzerland. Despite a 1918 referendum where 96 percent of voters wanted to join Switzerland, no land transfer took place, leaving this unique pocket permanently split between two nations.",
-   "description": "Discover the fascinating geography of Büsingen am Hochrhein, a unique German municipality entirely enclosed by Swiss territory. Politically part of Germany's Baden-Württemberg region, Büsingen operates within the Swiss customs union, utilizing Swiss francs, receiving Swiss electricity, and experiencing zero border controls with Switzerland.\n\nExplore how historical events, including a 1918 referendum and post-World War II border negotiations, kept this unusual exclave attached to Germany while deeply integrated into daily Swiss life.\n\nWhat other strange European borders defy conventional national divisions?",
-   "tags": [
-    "Busingen",
-    "Germany",
-    "Switzerland",
-    "exclave",
-    "enclave",
-    "European geography",
-    "Baden-Wuerttemberg",
-    "Schaffhausen",
-    "borders",
-    "customs union",
-    "Swiss francs",
-    "geography trivia",
-    "unusual towns",
-    "European borders",
-    "Strange Borders"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "Germany",
-      "Switzerland",
-      "Austria",
-      "France"
-     ],
-     "focus": {
-      "lat": 47.5,
-      "lon": 8.5,
-      "span": 4.0
-     },
-     "labels": [
-      {
-       "name": "Germany",
-       "lat": 48.0,
-       "lon": 9.0
-      },
-      {
-       "name": "Switzerland",
-       "lat": 46.8,
-       "lon": 8.2
-      },
-      {
-       "name": "Busingen am Hochrhein",
-       "lat": 47.7,
-       "lon": 8.7
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Germany",
-      "Switzerland"
-     ],
-     "focus": {
-      "lat": 47.7,
-      "lon": 8.7,
-      "span": 0.6
-     },
-     "labels": [
-      {
-       "name": "Busingen am Hochrhein",
-       "lat": 47.7,
-       "lon": 8.69
-      },
-      {
-       "name": "Schaffhausen",
-       "lat": 47.69,
-       "lon": 8.63
-      },
-      {
-       "name": "Dorflingen",
-       "lat": 47.71,
-       "lon": 8.67
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Germany",
-      "Switzerland"
-     ],
-     "focus": {
-      "lat": 47.7,
-      "lon": 8.69,
-      "span": 0.15
-     },
-     "labels": [
-      {
-       "name": "Busingen am Hochrhein",
-       "lat": 47.7,
-       "lon": 8.69
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Germany",
-      "Switzerland"
-     ],
-     "focus": {
-      "lat": 47.7,
-      "lon": 8.69,
-      "span": 0.3
-     },
-     "labels": [
-      {
-       "name": "Germany",
-       "lat": 48.0,
-       "lon": 9.0
-      },
-      {
-       "name": "Switzerland",
-       "lat": 46.8,
-       "lon": 8.2
-      },
-      {
-       "name": "Busingen am Hochrhein",
-       "lat": 47.7,
-       "lon": 8.69
-      }
-     ]
-    }
-   ],
-   "topic": "Busingen: the German town inside Switzerland",
-   "map": {
-    "countries": [
-     "Germany",
-     "Switzerland",
-     "Austria",
-     "France"
-    ],
-    "focus": {
-     "lat": 47.5,
-     "lon": 8.5,
-     "span": 4.0
-    },
-    "labels": [
-     {
-      "name": "Germany",
-      "lat": 48.0,
-      "lon": 9.0
-     },
-     {
-      "name": "Switzerland",
-      "lat": 46.8,
-      "lon": 8.2
-     },
-     {
-      "name": "Busingen am Hochrhein",
-      "lat": 47.7,
-      "lon": 8.7
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Switzerland",
-    "https://en.wikipedia.org/wiki/B%C3%BCsingen_am_Hochrhein"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -237,6 +72,11 @@
    "topic": "Campione d'Italia",
    "date": "2026-12-25",
    "video_id": "6zBsb8AOvwM"
+  },
+  {
+   "topic": "Busingen: the German town inside Switzerland",
+   "date": "2026-12-26",
+   "video_id": "q9VE16_uuk0"
   }
  ]
 }
