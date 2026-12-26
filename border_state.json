@@ -13,112 +13,7 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [
-  {
-   "title": "The World's Friendliest War Over Hans Island",
-   "thumb_words": "The Whisky War",
-   "text": "Canada and Denmark once waged the world's friendliest war by invading each other with alcohol. For decades, the two NATO allies disputed ownership of Hans Island, a barren 1.3 square kilometer rock in the Kennedy Channel between Greenland and Ellesmere Island. Instead of fighting, soldiers took turns planting flags, leaving bottles of Canadian whisky or Danish schnapps, and welcoming each other to the island. This passive-aggressive border dispute ended peacefully in 2022 when both nations finally split the island in half, creating a new land border.",
-   "description": "Discover the bizarre and amusing history of the Whisky War, an amicable border dispute between Canada and the Kingdom of Denmark over the tiny, uninhabited Hans Island. Spanning from 1973 to 2022, this unique conflict involved no violence or direct combat. Instead, Canadian soldiers and Danish officials engaged in a light-hearted battle of flags and spirits, leaving behind bottles of whisky and schnapps for one another to find.\n\nLearn how this low-priority arctic disagreement was ultimately resolved peacefully in 2022, resulting in a newly shared land border between Canada and Denmark on the rocky outcrop situated in the Kennedy Channel between Greenland and Ellesmere Island. Could other international territorial disputes ever be resolved this amicably?",
-   "tags": [
-    "Hans Island",
-    "Whisky War",
-    "Canada",
-    "Denmark",
-    "Greenland",
-    "Geography",
-    "Border Dispute",
-    "Arctic",
-    "Nares Strait",
-    "Nunavut",
-    "International Relations",
-    "Strange Borders",
-    "History",
-    "NATO"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "Canada",
-      "Denmark"
-     ],
-     "focus": {
-      "lat": 65.0,
-      "lon": -40.0,
-      "span": 80.0
-     },
-     "labels": [
-      "Canada",
-      "Denmark"
-     ]
-    },
-    {
-     "countries": [
-      "Canada",
-      "Denmark"
-     ],
-     "focus": {
-      "lat": 80.8,
-      "lon": -66.4,
-      "span": 8.0
-     },
-     "labels": [
-      "Hans Island",
-      "Greenland",
-      "Ellesmere Island"
-     ]
-    },
-    {
-     "countries": [
-      "Canada",
-      "Denmark"
-     ],
-     "focus": {
-      "lat": 80.826,
-      "lon": -66.45,
-      "span": 0.3
-     },
-     "labels": [
-      "Hans Island"
-     ]
-    },
-    {
-     "countries": [
-      "Canada",
-      "Denmark"
-     ],
-     "focus": {
-      "lat": 80.826,
-      "lon": -66.45,
-      "span": 1.5
-     },
-     "labels": [
-      "Canada-Denmark Border",
-      "Hans Island"
-     ]
-    }
-   ],
-   "topic": "Hans Island and the Whisky War",
-   "map": {
-    "countries": [
-     "Canada",
-     "Denmark"
-    ],
-    "focus": {
-     "lat": 65.0,
-     "lon": -40.0,
-     "span": 80.0
-    },
-    "labels": [
-     "Canada",
-     "Denmark"
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Whisky_War",
-    "https://en.wikipedia.org/wiki/Hans_Island"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -192,6 +87,11 @@
    "topic": "Pheasant Island changes country twice a year",
    "date": "2026-12-26",
    "video_id": "YKkgeeTK66w"
+  },
+  {
+   "topic": "Hans Island and the Whisky War",
+   "date": "2026-12-26",
+   "video_id": "wOD0JgTPpqk"
   }
  ]
 }
