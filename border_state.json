@@ -13,7 +13,252 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Why Bolivia Lost Its Coast",
+   "thumb_words": "LOST COAST",
+   "text": "How did one of South America's richest nations suddenly lose its ocean? Following its independence in 1825, Bolivia possessed a direct outlet to the Pacific Ocean along its southwestern border. However, over the course of the 19th and early 20th centuries, Bolivia lost control of several peripheral territories to neighboring countries. Most notably, Chile seized this vital Pacific coastal region in 1879. Today, Bolivia remains alongside Paraguay as one of only two landlocked countries in the entire Americas.",
+   "description": "Have you ever wondered why Bolivia is landlocked despite its massive size and vast natural resources? While modern Bolivia is the largest landlocked country in the Southern Hemisphere, it wasn't always cut off from the sea. After gaining independence from Spain and being named after Simón Bolívar, the nation initially controlled a stretch of the Pacific coast. However, geopolitical conflicts in the 19th century reshaped South American borders. Chile seized the coastal region in 1879, leaving Bolivia without direct maritime access.\n\nToday, Bolivia relies on inland river systems flowing toward the Atlantic and international agreements to access global trade. Despite losing its coastline, the country features a diverse geography ranging from the high-altitude Altiplano and Andean mountain range to the eastern Amazonian plain and the Gran Chaco. How do modern landlocked nations navigate international trade without direct access to the sea?",
+   "tags": [
+    "Bolivia",
+    "South America",
+    "Chile",
+    "Pacific Ocean",
+    "Landlocked",
+    "Geography",
+    "History",
+    "Latin America",
+    "Borders",
+    "Andes",
+    "Simón Bolívar",
+    "Altiplano",
+    "South American history",
+    "Geopolitics",
+    "Strange Borders"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "Bolivia",
+      "Chile",
+      "Peru",
+      "Argentina",
+      "Brazil"
+     ],
+     "focus": {
+      "lat": -17.5833,
+      "lon": -65.7667,
+      "span": 40.0
+     },
+     "labels": [
+      {
+       "name": "Bolivia",
+       "lat": -16.2902,
+       "lon": -63.5887
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bolivia",
+      "Chile",
+      "Peru"
+     ],
+     "focus": {
+      "lat": -21.0,
+      "lon": -69.0,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Former Coastline",
+       "lat": -22.9028,
+       "lon": -70.1528
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bolivia",
+      "Chile"
+     ],
+     "focus": {
+      "lat": -22.0,
+      "lon": -68.5,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Seized in 1879",
+       "lat": -23.6509,
+       "lon": -70.3975
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Bolivia",
+      "Paraguay"
+     ],
+     "focus": {
+      "lat": -19.0,
+      "lon": -60.0,
+      "span": 50.0
+     },
+     "labels": [
+      {
+       "name": "Landlocked in the Americas",
+       "lat": -17.3895,
+       "lon": -66.1568
+      }
+     ]
+    }
+   ],
+   "topic": "Why Bolivia lost its coast",
+   "map": {
+    "countries": [
+     "Bolivia",
+     "Chile",
+     "Peru",
+     "Argentina",
+     "Brazil"
+    ],
+    "focus": {
+     "lat": -17.5833,
+     "lon": -65.7667,
+     "span": 40.0
+    },
+    "labels": [
+     {
+      "name": "Bolivia",
+      "lat": -16.2902,
+      "lon": -63.5887
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bolivia"
+   ]
+  },
+  {
+   "title": "The World's Craziest Border Puzzle",
+   "thumb_words": "INSIDE AN INSIDE",
+   "text": "Imagine a country having a pocket inside another country, which contains yet another pocket, going three layers deep! Along the India and Bangladesh border, 162 bizarre enclaves once trapped over 50,000 stateless people. Popular legend blames a centuries-old chess game between regional kings for this madness, while historical records point to a confusing 1713 treaty. Finally, in July 2015, both nations swapped territories at midnight, allowing residents to choose their nationality and ending one of history's most complex geographic puzzles.",
+   "description": "The India-Bangladesh border was historically defined by one of the most complex networks of enclaves and counter-enclaves in the world. Originally stemming from a 1713 treaty between the Kingdom of Koch Bihar and the Mughal Empire, these patches of land left thousands of people stranded without basic citizenship rights, utilities, or governmental access.\n\nFor decades, attempts to resolve the border chaos stalled due to legal and political hurdles in both India and Bangladesh. A major breakthrough finally occurred in May 2015 when the Indian Parliament passed the 100th Constitutional Amendment, paving the way for the historic Land Boundary Agreement.\n\nAt midnight on July 31, 2015, the two nations successfully exchanged 162 enclaves. Residents were given the freedom to choose their nationality, permanently transforming the map of South Asia and resolving decades of statelessness for tens of thousands of people.\n\nHow do isolated communities maintain their cultural identity when surrounded entirely by a foreign nation for generations?",
+   "tags": [
+    "geography",
+    "india",
+    "bangladesh",
+    "enclaves",
+    "borders",
+    "strange borders",
+    "geopolitics",
+    "south asia",
+    "history",
+    "maps",
+    "international relations",
+    "land boundary agreement",
+    "cooch behar",
+    "west bengal"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "India",
+      "Bangladesh"
+     ],
+     "focus": {
+      "lat": 24.5,
+      "lon": 89.0,
+      "span": 12.0
+     },
+     "labels": [
+      {
+       "name": "India-Bangladesh Border",
+       "lat": 24.5,
+       "lon": 89.0
+      }
+     ]
+    },
+    {
+     "countries": [
+      "India",
+      "Bangladesh"
+     ],
+     "focus": {
+      "lat": 26.3,
+      "lon": 88.9,
+      "span": 1.5
+     },
+     "labels": [
+      {
+       "name": "Cooch Behar Enclaves",
+       "lat": 26.3,
+       "lon": 88.9
+      }
+     ]
+    },
+    {
+     "countries": [
+      "India",
+      "Bangladesh"
+     ],
+     "focus": {
+      "lat": 26.3,
+      "lon": 89.1,
+      "span": 0.4
+     },
+     "labels": [
+      {
+       "name": "Dahala Khagrabari",
+       "lat": 26.315,
+       "lon": 89.098
+      }
+     ]
+    },
+    {
+     "countries": [
+      "India",
+      "Bangladesh"
+     ],
+     "focus": {
+      "lat": 24.0,
+      "lon": 90.0,
+      "span": 20.0
+     },
+     "labels": [
+      {
+       "name": "Dahagram-Angarpota",
+       "lat": 26.11,
+       "lon": 88.91
+      }
+     ]
+    }
+   ],
+   "topic": "The India Bangladesh enclaves",
+   "map": {
+    "countries": [
+     "India",
+     "Bangladesh"
+    ],
+    "focus": {
+     "lat": 24.5,
+     "lon": 89.0,
+     "span": 12.0
+    },
+    "labels": [
+     {
+      "name": "India-Bangladesh Border",
+      "lat": 24.5,
+      "lon": 89.0
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93India_enclaves"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -92,6 +337,11 @@
    "topic": "Hans Island and the Whisky War",
    "date": "2026-12-26",
    "video_id": "wOD0JgTPpqk"
+  },
+  {
+   "topic": "The Darien Gap",
+   "date": "2026-12-26",
+   "video_id": "q1hgx581YYE"
   }
  ]
 }
