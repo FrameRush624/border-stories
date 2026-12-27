@@ -13,7 +13,260 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "The Lonely Timorese Territory Trapped Inside Indonesia",
+   "thumb_words": "Stranded Territory",
+   "text": "Oecusse is a tiny coastal territory completely trapped inside Indonesia, separated from the rest of Timor-Leste by nearly sixty kilometers of foreign land. Surrounded on all sides except the northern Savu Sea, this unique semi-exclave traces its roots back to Portuguese sandalwood traders who landed here in the sixteenth century, making it the historic cradle of the nation. Today, visitors cross heavily guarded land borders to reach its rugged mountains and active mud volcanoes. Subscribe for more fascinating stories hidden on the map.",
+   "description": "Discover the fascinating geography of Oecusse, the only Special Administrative Region of Timor-Leste. Completely surrounded by Indonesian territory on the island of Timor, this coastal semi-exclave is separated from the rest of its home country by nearly sixty kilometers of land.\n\nOriginally established by Portuguese Dominican friars and sandalwood traders in the sixteenth century at Lifau, Oecusse is considered the cradle of Timor-Leste. Today, the region features rugged terrain rising to over fifteen hundred meters, active mud volcanoes, and a tropical savanna climate.\n\nHow do isolated exclaves like Oecusse maintain their political and cultural identity while completely surrounded by another nation? Let us know your thoughts in the comments.",
+   "tags": [
+    "Oecusse",
+    "Timor-Leste",
+    "Indonesia",
+    "East Timor",
+    "exclave",
+    "geography",
+    "Southeast Asia",
+    "border",
+    "Pante Macassar",
+    "Savu Sea",
+    "Timor Island",
+    "history",
+    "travel",
+    "maps",
+    "strange borders"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "Timor-Leste",
+      "Indonesia",
+      "Australia"
+     ],
+     "focus": {
+      "lat": -8.87,
+      "lon": 125.4,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Timor Island",
+       "lat": -9.2,
+       "lon": 124.8
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Timor-Leste",
+      "Indonesia"
+     ],
+     "focus": {
+      "lat": -9.3,
+      "lon": 124.37,
+      "span": 1.2
+     },
+     "labels": [
+      {
+       "name": "Oecusse",
+       "lat": -9.32,
+       "lon": 124.37
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Timor-Leste",
+      "Indonesia"
+     ],
+     "focus": {
+      "lat": -9.32,
+      "lon": 124.37,
+      "span": 0.4
+     },
+     "labels": [
+      {
+       "name": "Pante Macassar",
+       "lat": -9.2,
+       "lon": 124.46
+      },
+      {
+       "name": "West Timor",
+       "lat": -9.4,
+       "lon": 124.2
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Timor-Leste",
+      "Indonesia"
+     ],
+     "focus": {
+      "lat": -9.25,
+      "lon": 124.5,
+      "span": 3.0
+     },
+     "labels": [
+      {
+       "name": "Savu Sea",
+       "lat": -8.9,
+       "lon": 124.5
+      },
+      {
+       "name": "Rest of Timor-Leste",
+       "lat": -9.1,
+       "lon": 125.5
+      }
+     ]
+    }
+   ],
+   "topic": "Oecusse",
+   "map": {
+    "countries": [
+     "Timor-Leste",
+     "Indonesia",
+     "Australia"
+    ],
+    "focus": {
+     "lat": -8.87,
+     "lon": 125.4,
+     "span": 15.0
+    },
+    "labels": [
+     {
+      "name": "Timor Island",
+      "lat": -9.2,
+      "lon": 124.8
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Oecusse"
+   ]
+  },
+  {
+   "title": "The Oil-Rich Angolan Enclave Trapped Between Two Congos",
+   "thumb_words": "Angola's Oil Enclave",
+   "text": "This tiny Angolan slice is completely cut off from its own country! Cabinda is sandwiched between the Democratic Republic of the Congo and the Republic of the Congo, yet it pumps a massive 700,000 barrels of crude oil every single day. Modern Cabinda formed from three historic kingdoms and became a Portuguese protectorate in 1885 via the Treaty of Simulambuco. Even though Angola absorbed it after 1975, a persistent armed independence struggle continues today. Subscribe for more fascinating stories hidden on the map.",
+   "description": "Discover the geopolitics of Cabinda, an exclave and province of Angola that is geographically separated from the rest of the country by a narrow strip of the Democratic Republic of the Congo. Bordered by the Atlantic Ocean and the Republic of the Congo, Cabinda is home to some of the world's largest offshore oil fields, producing 700,000 barrels of crude oil daily.\n\nTracing its history back to the 1885 Treaty of Simulambuco, which established it as a Portuguese protectorate distinct from Angola, Cabinda's status has fueled decades of separatist movements and armed struggle led by factions like FLEC. How does an isolated territory driving so much of a nation's petroleum wealth maintain its distinct identity against the odds?",
+   "tags": [
+    "Cabinda",
+    "Angola",
+    "Democratic Republic of the Congo",
+    "Republic of the Congo",
+    "African geography",
+    "oil production",
+    "exclave",
+    "Treaty of Simulambuco",
+    "FLEC",
+    "geopolitics",
+    "African borders",
+    "Portuguese Congo",
+    "petroleum",
+    "strange borders",
+    "world geography"
+   ],
+   "scenes": [
+    {
+     "countries": [
+      "Angola",
+      "Democratic Republic of the Congo",
+      "Republic of the Congo"
+     ],
+     "focus": {
+      "lat": -5.0,
+      "lon": 15.0,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Cabinda",
+       "lat": -5.55,
+       "lon": 12.2
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Angola",
+      "Democratic Republic of the Congo",
+      "Republic of the Congo"
+     ],
+     "focus": {
+      "lat": -5.55,
+      "lon": 12.2,
+      "span": 2.5
+     },
+     "labels": [
+      {
+       "name": "Cabinda Province",
+       "lat": -5.55,
+       "lon": 12.2
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Angola",
+      "Democratic Republic of the Congo"
+     ],
+     "focus": {
+      "lat": -5.9,
+      "lon": 12.8,
+      "span": 1.2
+     },
+     "labels": [
+      {
+       "name": "DRC Border Strip",
+       "lat": -6.0,
+       "lon": 12.5
+      }
+     ]
+    },
+    {
+     "countries": [
+      "Angola"
+     ],
+     "focus": {
+      "lat": -12.5,
+      "lon": 18.5,
+      "span": 22.0
+     },
+     "labels": [
+      {
+       "name": "Luanda",
+       "lat": -8.83,
+       "lon": 13.23
+      }
+     ]
+    }
+   ],
+   "topic": "Cabinda",
+   "map": {
+    "countries": [
+     "Angola",
+     "Democratic Republic of the Congo",
+     "Republic of the Congo"
+    ],
+    "focus": {
+     "lat": -5.0,
+     "lon": 15.0,
+     "span": 15.0
+    },
+    "labels": [
+     {
+      "name": "Cabinda",
+      "lat": -5.55,
+      "lon": 12.2
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cabinda_Province"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -107,6 +360,11 @@
    "topic": "The India Bangladesh enclaves",
    "date": "2026-12-26",
    "video_id": "yrOXcsPzAkE"
+  },
+  {
+   "topic": "Nakhchivan",
+   "date": "2026-12-27",
+   "video_id": "T_FR9ii0ctg"
   }
  ]
 }
