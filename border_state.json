@@ -15,129 +15,6 @@
  ],
  "queue": [
   {
-   "title": "The Secret Mistake of the 49th Parallel Border",
-   "thumb_words": "The 49th Parallel Border",
-   "text": "Over two thousand kilometres of the Canada-United States border follows the forty-ninth parallel. Yet, nineteenth-century survey markers physically deviate from this line by up to eight hundred and ten metres. When surveyors used early techniques, they accidentally misplaced boundaries and left a tiny Washington state exclave completely isolated. Even a supreme court case could not change these historic errors. Like and subscribe to explore more strange borders today!",
-   "description": "Discover the fascinating geography and historical survey errors of the 49th parallel, the famous line dividing Canada and the United States. Established by the Anglo-American Convention of 1818 and the Oregon Treaty of 1846, this border spans thousands of kilometres from British Columbia and Washington to Manitoba and Minnesota. However, primitive nineteenth-century surveying techniques caused the physical monuments on the ground to deviate from the true mathematical latitude by hundreds of metres. This resulted in curious anomalies like the isolated Washington state exclave of Point Roberts. Why did early surveyors miss the exact line, and how do these historical mapping mistakes still legally define international borders today?",
-   "tags": [
-    "49th parallel",
-    "Canada US border",
-    "geography shorts",
-    "strange borders",
-    "Point Roberts",
-    "treaty of 1818",
-    "Oregon treaty",
-    "border history",
-    "survey errors",
-    "North America geography",
-    "Washington state",
-    "British Columbia",
-    "Manitoba",
-    "international border",
-    "mapping anomalies"
-   ],
-   "scenes": [
-    {
-     "cue": "Canada-United States border follows",
-     "countries": [
-      "Canada",
-      "United States"
-     ],
-     "focus": {
-      "lat": 49.0,
-      "lon": -105.0,
-      "span": 45.0
-     },
-     "labels": [
-      {
-       "name": "49th Parallel",
-       "lat": 49.0,
-       "lon": -105.0
-      }
-     ]
-    },
-    {
-     "cue": "",
-     "countries": [
-      "United States"
-     ],
-     "focus": {
-      "lat": 49.0,
-      "lon": -123.08,
-      "span": 0.5
-     },
-     "labels": [
-      {
-       "name": "Point Roberts",
-       "lat": 49.0,
-       "lon": -123.08
-      }
-     ]
-    },
-    {
-     "cue": "nineteenth-century survey markers physically deviate",
-     "countries": [
-      "Canada",
-      "United States"
-     ],
-     "focus": {
-      "lat": 49.0,
-      "lon": -110.0,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Survey Line",
-       "lat": 49.0,
-       "lon": -110.0
-      }
-     ]
-    },
-    {
-     "cue": "explore more strange borders",
-     "countries": [
-      "Canada",
-      "United States"
-     ],
-     "focus": {
-      "lat": 49.0,
-      "lon": -95.0,
-      "span": 30.0
-     },
-     "labels": [
-      {
-       "name": "Lake of the Woods",
-       "lat": 49.38,
-       "lon": -95.15
-      }
-     ]
-    }
-   ],
-   "topic": "The 49th parallel",
-   "map": {
-    "cue": "Canada-United States border follows",
-    "countries": [
-     "Canada",
-     "United States"
-    ],
-    "focus": {
-     "lat": 49.0,
-     "lon": -105.0,
-     "span": 45.0
-    },
-    "labels": [
-     {
-      "name": "49th Parallel",
-      "lat": 49.0,
-      "lon": -105.0
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/49th_parallel_north"
-   ]
-  },
-  {
    "title": "The World's Most Dangerous Border",
    "thumb_words": "The Durand Line",
    "text": "Britain secretly drew a 2,640 kilometer scar across Central Asia to block the Russian Empire. In 1893, British diplomat Mortimer Durand and Afghan Emir Abdur Rahman Khan signed a single page treaty creating the Durand Line. This volatile buffer zone divided Pashtun tribal lands and sparked a century of deep regional conflict. Today, it remains internationally recognized by Pakistan while largely disputed in Afghanistan. Like this video and subscribe for more bizarre international borders.",
@@ -513,6 +390,11 @@
    "topic": "The Mason Dixon line",
    "date": "2026-12-27",
    "video_id": "YosCsFoUdHU"
+  },
+  {
+   "topic": "The 49th parallel",
+   "date": "2026-12-27",
+   "video_id": "D5wa14dCtpY"
   }
  ]
 }
