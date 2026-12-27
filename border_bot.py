@@ -490,20 +490,52 @@ Return JSON:
 
 # ---------------------------------------------------------------- AUDIO, UPLOAD
 def speak(value, path):
-    """Use Edge TTS only; never silently switch providers."""
-    for attempt in range(3):
+    """Try Edge TTS first, then use free gTTS as a resilient English fallback.
+
+    Edge word timings are preserved when available. gTTS has no word-boundary
+    data, so downstream caption/scene timing code uses its existing fallback.
+    """
+    edge_delays = (8, 15, 30, 45)
+    for attempt, delay in enumerate(edge_delays, start=1):
         try:
             path.unlink(missing_ok=True)
             words = asyncio.run(bot._edge(value, path))
             if path.exists() and path.stat().st_size > 5000:
+                print("Voice provider: Edge TTS", flush=True)
                 return words
             raise RuntimeError("Edge TTS returned an empty or incomplete audio file")
         except Exception as exc:
             path.unlink(missing_ok=True)
-            print(f"edge-tts error ({attempt + 1}/3): {type(exc).__name__}: {exc}", flush=True)
-            if attempt < 2:
-                time.sleep(5 * (attempt + 1))
-    raise RuntimeError("Edge TTS failed after three attempts; no fallback provider was used.")
+            print(f"Edge TTS error ({attempt}/{len(edge_delays)}): {type(exc).__name__}: {exc}", flush=True)
+            if attempt < len(edge_delays):
+                print(f"Retrying Edge TTS in {delay}s...", flush=True)
+                time.sleep(delay)
+
+    # Edge's websocket endpoint can temporarily reject GitHub-hosted runners.
+    # gTTS is already included in requirements-long.txt and needs no API key.
+    from gtts import gTTS
+
+    fallback_delays = (5, 12, 20)
+    last_error = None
+    for attempt, delay in enumerate(fallback_delays, start=1):
+        try:
+            path.unlink(missing_ok=True)
+            gTTS(text=value, lang="en", slow=False, timeout=(10, 60)).save(str(path))
+            if path.exists() and path.stat().st_size > 5000:
+                print("Voice provider: gTTS fallback (English; estimated word timings)", flush=True)
+                return []
+            raise RuntimeError("gTTS returned an empty or incomplete audio file")
+        except Exception as exc:
+            last_error = exc
+            path.unlink(missing_ok=True)
+            print(f"gTTS fallback error ({attempt}/{len(fallback_delays)}): {type(exc).__name__}: {exc}", flush=True)
+            if attempt < len(fallback_delays):
+                time.sleep(delay)
+
+    raise RuntimeError(
+        "Voice generation failed: Edge TTS and gTTS fallback both failed. "
+        f"Last gTTS error: {type(last_error).__name__}: {last_error}"
+    )
 
 
 def upload(path, title, description, tags, cover):
