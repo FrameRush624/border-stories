@@ -13,134 +13,7 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [
-  {
-   "title": "The Secret 1916 Line That Divided the Middle East",
-   "thumb_words": "Secret 1916 Border",
-   "text": "In 1916, two diplomats secretly drew lines on a map to carve up the Ottoman Empire. British diplomat Mark Sykes and French diplomat François Georges-Picot negotiated this confidential treaty behind closed doors. Their Sykes-Picot line allocated regions like modern Syria, Iraq, and Jordan to British and French control, completely bypassing local Arab leaders. When the Bolsheviks leaked the secret agreement in Moscow in 1917, it caused massive regional outrage. Discover more strange borders and like and subscribe.",
-   "description": "In 1916, British diplomat Mark Sykes and French diplomat François Georges-Picot negotiated a secret treaty to define spheres of influence and control in an eventual partition of the Ottoman Empire. The resulting Sykes-Picot line divided Ottoman provinces outside the Arabian Peninsula into areas of British and French control, allocating modern southern Israel, Jordan, and southern Iraq to the UK, while France took southeastern Turkey, Syria, and Lebanon. \n\nThis confidential agreement was made with assent from Russia and Italy as part of a series of secret agreements during World War I. When the Bolsheviks published the documents in Moscow in November 1917, the British were embarrassed, the Arabs dismayed, and the Turks delighted. Arabs viewed the partition as a broken promise regarding a national Arab homeland following the McMahon-Hussein correspondence. The legacy of these lines continues to shape Middle Eastern geopolitics and has generated lasting resentment.\n\nWhy do disputed borders and secret wartime agreements continue to cause geopolitical friction across the globe today?",
-   "tags": [
-    "Sykes Picot",
-    "Middle East history",
-    "secret treaties",
-    "Ottoman Empire",
-    "British history",
-    "French history",
-    "World War 1",
-    "geography",
-    "strange borders",
-    "border history",
-    "Levant",
-    "historical maps",
-    "international relations",
-    "history facts",
-    "Middle East borders"
-   ],
-   "scenes": [
-    {
-     "cue": "carve up the Ottoman Empire",
-     "countries": [
-      "Turkey",
-      "Syria",
-      "Iraq"
-     ],
-     "focus": {
-      "lat": 33.0,
-      "lon": 38.0,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "Ottoman Empire",
-       "lat": 33.0,
-       "lon": 38.0
-      }
-     ]
-    },
-    {
-     "cue": "behind closed doors",
-     "countries": [
-      "United Kingdom",
-      "France"
-     ],
-     "focus": {
-      "lat": 48.0,
-      "lon": 2.0,
-      "span": 20.0
-     },
-     "labels": [
-      {
-       "name": "London & Paris",
-       "lat": 49.0,
-       "lon": 1.0
-      }
-     ]
-    },
-    {
-     "cue": "Sykes-Picot line allocated regions",
-     "countries": [
-      "Syria",
-      "Iraq",
-      "Jordan"
-     ],
-     "focus": {
-      "lat": 32.5,
-      "lon": 38.5,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Sykes-Picot Line",
-       "lat": 33.5,
-       "lon": 39.0
-      }
-     ]
-    },
-    {
-     "cue": "leaked the secret agreement",
-     "countries": [
-      "Russia"
-     ],
-     "focus": {
-      "lat": 55.75,
-      "lon": 37.61,
-      "span": 30.0
-     },
-     "labels": [
-      {
-       "name": "Moscow",
-       "lat": 55.75,
-       "lon": 37.61
-      }
-     ]
-    }
-   ],
-   "topic": "The Sykes Picot lines",
-   "map": {
-    "cue": "carve up the Ottoman Empire",
-    "countries": [
-     "Turkey",
-     "Syria",
-     "Iraq"
-    ],
-    "focus": {
-     "lat": 33.0,
-     "lon": 38.0,
-     "span": 25.0
-    },
-    "labels": [
-     {
-      "name": "Ottoman Empire",
-      "lat": 33.0,
-      "lon": 38.0
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Sykes%E2%80%93Picot_Agreement"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -274,6 +147,11 @@
    "topic": "The Durand Line",
    "date": "2026-12-27",
    "video_id": "W9O3Hc4zlqM"
+  },
+  {
+   "topic": "The Sykes Picot lines",
+   "date": "2026-12-27",
+   "video_id": "4KlPZxDTncA"
   }
  ]
 }
