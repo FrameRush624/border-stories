@@ -15,133 +15,6 @@
  ],
  "queue": [
   {
-   "title": "The World's Most Dangerous Border",
-   "thumb_words": "The Durand Line",
-   "text": "Britain secretly drew a 2,640 kilometer scar across Central Asia to block the Russian Empire. In 1893, British diplomat Mortimer Durand and Afghan Emir Abdur Rahman Khan signed a single page treaty creating the Durand Line. This volatile buffer zone divided Pashtun tribal lands and sparked a century of deep regional conflict. Today, it remains internationally recognized by Pakistan while largely disputed in Afghanistan. Like this video and subscribe for more bizarre international borders.",
-   "description": "Discover the turbulent history of the Durand Line, the 2,640-kilometre international border between Afghanistan and Pakistan established in 1893. Born out of the British-Russian 'Great Game' rivalry, this single-page agreement was designed by British diplomat Mortimer Durand and Afghan Emir Abdur Rahman Khan to act as a crucial geopolitical buffer zone.\n\nWhile officially recognized as Pakistan's western border, the line has faced deep historical opposition and remains largely unrecognized in Afghanistan, creating complex cross-border tensions among the Pashtun populations and earning its reputation as one of the world's most dangerous borders.\n\nWhy does a simple line drawn on a map by colonial powers over a century ago still cause such intense geopolitical friction today? Explore the complex legacy of this frontier.",
-   "tags": [
-    "Durand Line",
-    "Afghanistan border",
-    "Pakistan border",
-    "British Empire",
-    "Great Game",
-    "Geopolitics",
-    "Central Asia",
-    "History",
-    "Pashtun",
-    "Kabul",
-    "Colonial history",
-    "Border disputes",
-    "World borders",
-    "Strange Borders"
-   ],
-   "scenes": [
-    {
-     "cue": "Britain secretly drew a 2,640 kilometer",
-     "countries": [
-      "Afghanistan",
-      "Pakistan",
-      "Russia"
-     ],
-     "focus": {
-      "lat": 35.0,
-      "lon": 65.0,
-      "span": 40.0
-     },
-     "labels": [
-      {
-       "name": "Central Asia",
-       "lat": 40.0,
-       "lon": 65.0
-      }
-     ]
-    },
-    {
-     "cue": "In 1893, British diplomat Mortimer Durand",
-     "countries": [
-      "Afghanistan",
-      "Pakistan"
-     ],
-     "focus": {
-      "lat": 34.5,
-      "lon": 69.1,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Kabul",
-       "lat": 34.5,
-       "lon": 69.1
-      }
-     ]
-    },
-    {
-     "cue": "This volatile buffer zone divided Pashtun",
-     "countries": [
-      "Afghanistan",
-      "Pakistan"
-     ],
-     "focus": {
-      "lat": 32.0,
-      "lon": 70.0,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Durand Line",
-       "lat": 32.0,
-       "lon": 69.5
-      }
-     ]
-    },
-    {
-     "cue": "Like this video and subscribe for",
-     "countries": [
-      "Afghanistan",
-      "Pakistan",
-      "Iran"
-     ],
-     "focus": {
-      "lat": 33.0,
-      "lon": 66.0,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "Islamabad",
-       "lat": 33.6,
-       "lon": 73.0
-      }
-     ]
-    }
-   ],
-   "topic": "The Durand Line",
-   "map": {
-    "cue": "Britain secretly drew a 2,640 kilometer",
-    "countries": [
-     "Afghanistan",
-     "Pakistan",
-     "Russia"
-    ],
-    "focus": {
-     "lat": 35.0,
-     "lon": 65.0,
-     "span": 40.0
-    },
-    "labels": [
-     {
-      "name": "Central Asia",
-      "lat": 40.0,
-      "lon": 65.0
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Durand_Line"
-   ],
-   "_attempts": 1
-  },
-  {
    "title": "The Secret 1916 Line That Divided the Middle East",
    "thumb_words": "Secret 1916 Border",
    "text": "In 1916, two diplomats secretly drew lines on a map to carve up the Ottoman Empire. British diplomat Mark Sykes and French diplomat François Georges-Picot negotiated this confidential treaty behind closed doors. Their Sykes-Picot line allocated regions like modern Syria, Iraq, and Jordan to British and French control, completely bypassing local Arab leaders. When the Bolsheviks leaked the secret agreement in Moscow in 1917, it caused massive regional outrage. Discover more strange borders and like and subscribe.",
@@ -396,6 +269,11 @@
    "topic": "The 49th parallel",
    "date": "2026-12-27",
    "video_id": "D5wa14dCtpY"
+  },
+  {
+   "topic": "The Durand Line",
+   "date": "2026-12-27",
+   "video_id": "W9O3Hc4zlqM"
   }
  ]
 }
