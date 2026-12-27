@@ -297,28 +297,36 @@ Borders are modern ones: for vanished states list today's countries and mark pla
 
 
 def wiki(query):
+    """Find a relevant English Wikipedia page; tolerate imperfect search ranking."""
     try:
         r = bot.SESSION.get("https://en.wikipedia.org/w/api.php", headers=L.UA, timeout=30, params={
             "action": "query", "format": "json", "generator": "search", "gsrsearch": query,
-            "gsrlimit": 1, "prop": "extracts|info", "explaintext": 1, "inprop": "url"})
+            "gsrlimit": 5, "prop": "extracts|info", "explaintext": 1, "inprop": "url"})
         r.raise_for_status()
         pages = list(r.json().get("query", {}).get("pages", {}).values())
         if not pages:
             return "", ""
-        tokens = [t for t in re.findall(r"[a-z0-9]+", query.lower()) if len(t) > 2]
+        stop = {"the", "and", "for", "why", "border", "geography", "history", "line", "green"}
+        tokens = [t for t in re.findall(r"[a-z0-9]+", query.lower()) if len(t) > 2 and t not in stop]
         ranked = []
         for page in pages:
             title = re.sub(r"[^a-z0-9]+", " ", str(page.get("title", "")).lower())
-            overlap = sum(1 for token in tokens if token in title)
-            ranked.append((overlap, page))
-        overlap, page = max(ranked, key=lambda item: item[0])
-        if tokens and overlap / len(tokens) < 0.30:
-            print(f"Wikipedia result rejected as unrelated: {page.get('title', '')}", flush=True)
-            return "", ""
-        extract = str(page.get("extract", "")).strip()
-        if len(extract) < 300:
-            return "", ""
-        return extract[:9000], page.get("fullurl", "")
+            extract = str(page.get("extract", "")).lower()
+            title_hits = sum(1 for token in tokens if token in title)
+            body_hits = sum(1 for token in tokens if token in extract)
+            ranked.append((title_hits * 3 + body_hits, title_hits, page))
+        ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        for score, title_hits, page in ranked:
+            extract = str(page.get("extract", "")).strip()
+            # Prefer a title match; allow a strong body match when Wikipedia's
+            # page title uses a different but relevant name.
+            if tokens and title_hits == 0 and score < 2:
+                continue
+            if len(extract) < 300:
+                continue
+            print(f"Wikipedia source selected: {page.get('title', '')}", flush=True)
+            return extract[:9000], page.get("fullurl", "")
+        print(f"No relevant Wikipedia result for query: {query}", flush=True)
     except Exception as exc:
         print("Wikipedia error:", exc)
     return "", ""
@@ -399,7 +407,7 @@ def make_independent_shorts(state):
     used = {str(x.get("topic", "")).strip() for x in state.get("short_history", [])}
     used.update(str(x.get("topic", "")).strip() for x in state.get("queue", []))
     used.update(str(x.get("topic", "")).strip() for x in state.get("history", []))
-    topics = [topic for topic in TOPICS if topic not in used][:3]
+    topics = [topic for topic in TOPICS if topic not in used]
     if len(topics) < 3:
         raise RuntimeError("Not enough unused independent Shorts topics")
 
@@ -412,7 +420,8 @@ def make_independent_shorts(state):
                 sources.append(content)
                 links.append(link)
         if not sources:
-            raise RuntimeError(f"No reliable source found for Short topic: {topic}")
+            print(f"Skipping topic with no reliable Wikipedia source: {topic}", flush=True)
+            continue
         source_text = "\n---\n".join(sources)
         item = bot.gemini(f"""Create ONE original, standalone YouTube Short for the English geography channel Strange Borders.
 TOPIC: {topic}
@@ -486,6 +495,10 @@ Return JSON:
         item["map"] = scenes[0]
         item["sources"] = links
         output.append(item)
+        if len(output) >= 3:
+            break
+    if len(output) < 3:
+        raise RuntimeError(f"Only {len(output)} source-backed Shorts could be generated; need 3. Add verified topics or retry later.")
     return output
 
 # ---------------------------------------------------------------- AUDIO, UPLOAD
