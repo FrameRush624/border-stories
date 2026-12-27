@@ -13,133 +13,7 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [
-  {
-   "title": "The Secret History of the Mason-Dixon Line",
-   "thumb_words": "Mason Dixon Secret",
-   "text": "Did you know the famous Mason-Dixon line was drawn to stop a bloody colonial war? In the 1630s, conflicting royal charters placed Philadelphia inside Maryland instead of Pennsylvania. Violent clashes erupted as settlers fought over loyalties. To solve this, English astronomers Charles Mason and Jeremiah Dixon surveyed a jagged chain of stones marking the border. Though later famous as the divide between free and slave states, it began over a map error. Like this video and subscribe for more strange borders!",
-   "description": "Discover the true origins of the Mason-Dixon line, a famous boundary separating Pennsylvania, Maryland, Delaware, and West Virginia. Originally surveyed between 1763 and 1767 by Charles Mason and Jeremiah Dixon to resolve Cresap's War and centuries of colonial charter disputes involving conflicting land grants from Charles I and Charles II, the line eventually gained prominence as the cultural and legal divide between Northern free states and Southern slave states.\n\nOver the decades, the line evolved from a colonial compromise over inaccurate cartography into a powerful symbol during the Missouri Compromise and the American Civil War. Today, while it still serves as a figurative cultural marker between the American Northeast and the South, the physical border remains marked by historic stone markers shipped from England. How did a simple mapping error shape the course of American history and social identity? Explore the fascinating geography behind one of America's most iconic borders.",
-   "tags": [
-    "Mason-Dixon Line",
-    "Pennsylvania",
-    "Maryland",
-    "Delaware",
-    "West Virginia",
-    "American History",
-    "Colonial America",
-    "Geography",
-    "Cresap's War",
-    "Charles Mason",
-    "Jeremiah Dixon",
-    "Free States",
-    "Slave States",
-    "US Borders",
-    "Strange Borders",
-    "History Facts"
-   ],
-   "scenes": [
-    {
-     "cue": "Did you know the famous",
-     "countries": [
-      "United States"
-     ],
-     "focus": {
-      "lat": 39.72,
-      "lon": -77.5,
-      "span": 6.0
-     },
-     "labels": [
-      {
-       "name": "Mason-Dixon Line",
-       "lat": 39.72,
-       "lon": -77.5
-      }
-     ]
-    },
-    {
-     "cue": "In the 1630s, conflicting royal",
-     "countries": [
-      "United States"
-     ],
-     "focus": {
-      "lat": 39.95,
-      "lon": -75.16,
-      "span": 3.0
-     },
-     "labels": [
-      {
-       "name": "Philadelphia",
-       "lat": 39.95,
-       "lon": -75.16
-      },
-      {
-       "name": "Maryland",
-       "lat": 39.0,
-       "lon": -76.8
-      }
-     ]
-    },
-    {
-     "cue": "English astronomers Charles Mason and",
-     "countries": [
-      "United States"
-     ],
-     "focus": {
-      "lat": 39.72,
-      "lon": -76.5,
-      "span": 2.5
-     },
-     "labels": [
-      {
-       "name": "Survey Terminal Point",
-       "lat": 39.72,
-       "lon": -79.0
-      }
-     ]
-    },
-    {
-     "cue": "Though later famous as the",
-     "countries": [
-      "United States"
-     ],
-     "focus": {
-      "lat": 38.5,
-      "lon": -78.0,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "North / South Divide",
-       "lat": 38.5,
-       "lon": -78.0
-      }
-     ]
-    }
-   ],
-   "topic": "The Mason Dixon line",
-   "map": {
-    "cue": "Did you know the famous",
-    "countries": [
-     "United States"
-    ],
-    "focus": {
-     "lat": 39.72,
-     "lon": -77.5,
-     "span": 6.0
-    },
-    "labels": [
-     {
-      "name": "Mason-Dixon Line",
-      "lat": 39.72,
-      "lon": -77.5
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Mason%E2%80%93Dixon_line"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -258,6 +132,11 @@
    "topic": "Lesotho",
    "date": "2026-12-27",
    "video_id": "0i26mI6ZeCE"
+  },
+  {
+   "topic": "The Mason Dixon line",
+   "date": "2026-12-27",
+   "video_id": "YosCsFoUdHU"
   }
  ]
 }
