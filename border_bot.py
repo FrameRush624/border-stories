@@ -152,7 +152,10 @@ def base_map(names, lon, lat, span, w, h, ss=1):
     for _, rings in geo(res):
         draw(rings, LAND, EDGE, ss)
     for i, n in enumerate(names):
-        draw(find(n, res), COLORS[i], (255, 255, 255), 3 * ss)
+        rings = find(n, res)
+        if not rings:
+            raise RuntimeError(f"Map validation failed: country not found in Natural Earth ({n})")
+        draw(rings, COLORS[i], (255, 255, 255), 3 * ss)
     return img, px
 
 
@@ -171,7 +174,11 @@ def final_map(names, focus, labels, w, h, ss=2):
             continue
         if 0 < x < img.width and 0 < y < img.height:
             d.ellipse([x - 9 * ss, y - 9 * ss, x + 9 * ss, y + 9 * ss], fill=YELLOW, outline="black", width=2 * ss)
-            text(d, (x, y - 40 * ss), str(label.get("name", ""))[:28], 40 * ss, stroke=4 * ss)
+            label_text = str(label.get("name", ""))[:28]
+            label_size = 56 * ss
+            while label_size > 28 * ss and d.textlength(label_text, font=ImageFont.truetype(FONT, label_size)) > w * ss * 0.42:
+                label_size -= 2 * ss
+            text(d, (x, y - 40 * ss), label_text, label_size, stroke=4 * ss)
     return img.resize((w, h), Image.LANCZOS), px
 
 
@@ -188,15 +195,16 @@ def animate(shot, out, duration, w, h, cover=None):
         if -50 < p[0] < w + 50 and -50 < p[1] < h + 50:
             segments.append((p, q))
     n = math.ceil(duration * FPS)
-    n_cover = min(int(1.2 * FPS), n) if cover else 0
-    n_zoom = min(int(2.8 * FPS), n - n_cover)
-    n_draw = max(1, min(int(3 * FPS), n - n_cover - n_zoom))
+    # Shorts begin with motion; the cover is uploaded separately.
+    n_cover = 0
+    n_zoom = min(int(0.8 * FPS), n)
+    n_draw = max(1, min(int(3 * FPS), n - n_zoom))
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
         "-r", str(FPS), "-i", "-", *L.ENC, "-vf", "setsar=1", str(out)], stdin=subprocess.PIPE)
     drawn = still.copy()
     done = 0
-    wide = max(150 if span < 60 else span * 1.6, span)
+    wide = max(80 if span < 60 else span * 1.35, span)  # quicker, closer opening
     for i in range(n):
         j = i - n_cover
         if i < n_cover:
@@ -294,8 +302,23 @@ def wiki(query):
             "action": "query", "format": "json", "generator": "search", "gsrsearch": query,
             "gsrlimit": 1, "prop": "extracts|info", "explaintext": 1, "inprop": "url"})
         r.raise_for_status()
-        for p in r.json().get("query", {}).get("pages", {}).values():
-            return p.get("extract", "")[:9000], p.get("fullurl", "")
+        pages = list(r.json().get("query", {}).get("pages", {}).values())
+        if not pages:
+            return "", ""
+        tokens = [t for t in re.findall(r"[a-z0-9]+", query.lower()) if len(t) > 2]
+        ranked = []
+        for page in pages:
+            title = re.sub(r"[^a-z0-9]+", " ", str(page.get("title", "")).lower())
+            overlap = sum(1 for token in tokens if token in title)
+            ranked.append((overlap, page))
+        overlap, page = max(ranked, key=lambda item: item[0])
+        if tokens and overlap / len(tokens) < 0.30:
+            print(f"Wikipedia result rejected as unrelated: {page.get('title', '')}", flush=True)
+            return "", ""
+        extract = str(page.get("extract", "")).strip()
+        if len(extract) < 300:
+            return "", ""
+        return extract[:9000], page.get("fullurl", "")
     except Exception as exc:
         print("Wikipedia error:", exc)
     return "", ""
@@ -467,7 +490,7 @@ Return JSON:
 
 # ---------------------------------------------------------------- AUDIO, UPLOAD
 def speak(value, path):
-    # Remove partial files left by interrupted Edge TTS streams before retrying.
+    """Use Edge TTS only; never silently switch providers."""
     for attempt in range(3):
         try:
             path.unlink(missing_ok=True)
@@ -480,24 +503,7 @@ def speak(value, path):
             print(f"edge-tts error ({attempt + 1}/3): {type(exc).__name__}: {exc}", flush=True)
             if attempt < 2:
                 time.sleep(5 * (attempt + 1))
-    # Google TTS is a fallback; retry transient network failures too.
-    from gtts import gTTS
-    last_error = None
-    for attempt in range(3):
-        try:
-            path.unlink(missing_ok=True)
-            gTTS(value, lang="en").save(str(path))
-            if path.exists() and path.stat().st_size > 5000:
-                print("gTTS fallback succeeded.", flush=True)
-                return []
-            raise RuntimeError("gTTS returned an empty audio file")
-        except Exception as exc:
-            last_error = exc
-            path.unlink(missing_ok=True)
-            print(f"gTTS fallback failed ({attempt + 1}/3): {type(exc).__name__}: {exc}", flush=True)
-            if attempt < 2:
-                time.sleep(5 * (attempt + 1))
-    raise RuntimeError(f"Both Edge TTS and gTTS failed: {last_error}")
+    raise RuntimeError("Edge TTS failed after three attempts; no fallback provider was used.")
 
 
 def upload(path, title, description, tags, cover):
@@ -707,6 +713,26 @@ def run_long(state):
     bot.kapak_yukle(video_id, cover)
 
 
+def short_quality_check(video, cover):
+    """Reject incomplete Shorts before preview approval or upload."""
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", str(video)], check=True, capture_output=True, text=True)
+    data = json.loads(probe.stdout)
+    streams = {item.get("codec_type") for item in data.get("streams", [])}
+    duration = float(data.get("format", {}).get("duration", 0))
+    if not {"video", "audio"}.issubset(streams):
+        raise RuntimeError("Short quality check failed: video/audio stream missing")
+    if not 5 <= duration <= 180:
+        raise RuntimeError(f"Short quality check failed: duration outside 5-180 seconds ({duration:.1f}s)")
+    if not cover.exists() or cover.stat().st_size < 10000:
+        raise RuntimeError("Short quality check failed: cover missing or too small")
+    if not video.exists() or video.stat().st_size < 100000:
+        raise RuntimeError("Short quality check failed: rendered file missing or suspiciously small")
+    report = WORK / "short_preview_report.txt"
+    report.write_text(f"Video: {video.name}\\nDuration: {duration:.1f}s\\nVideo/audio streams: OK\\nCover: {cover.name}\\n", encoding="utf-8")
+    print("Short quality check passed:", report.read_text(encoding="utf-8"), flush=True)
+    return duration
+
+
 # ---------------------------------------------------------------- SHORTS
 def run_short(state):
     # Shorts use their own work directory and can run without a long-video job.
@@ -725,6 +751,16 @@ def run_short(state):
         queue = state["queue"]
         print(f"Generated {len(queue)} independent Shorts; none depend on a long video.", flush=True)
     item = queue[0]
+    attempts = int(item.get("_attempts", 0))
+    if attempts >= 3:
+        failed = state.setdefault("short_failed", [])
+        failed.append({"topic": item.get("topic", item.get("title", "unknown")), "reason": "3 consecutive generation failures", "date": date.today().isoformat()})
+        state["short_failed"] = failed[-100:]
+        state["queue"].pop(0)
+        L.yaz(STATE, state)
+        raise RuntimeError("Short skipped after three failed attempts; rerun to process the next queue item.")
+    item["_attempts"] = attempts + 1
+    L.yaz(STATE, state)
     voice = WORK / "short.mp3"
     words = speak(item["text"], voice)
     # Use the actual generated voice duration. Never reject or pad a Short
@@ -770,6 +806,7 @@ def run_short(state):
          "-c:a", "aac", "-ar", "44100", "-movflags", "+faststart", final)
     cover = WORK / "short_cover.jpg"
     cover_img.save(cover, quality=88)
+    short_quality_check(final, cover)
     if not bot.UPLOAD:
         return
     description = str(item.get("description", "")).strip()
