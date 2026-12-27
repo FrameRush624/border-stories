@@ -727,9 +727,9 @@ def run_short(state):
     item = queue[0]
     voice = WORK / "short.mp3"
     words = speak(item["text"], voice)
-    duration = bot.sure_al(voice) + 0.4
-    if not 28 <= duration <= 38:
-        raise RuntimeError(f"Short voice duration outside safe 30-35s target window: {duration:.1f}s")
+    # Use the actual generated voice duration. Never reject or pad a Short
+    # merely because it is shorter or longer than the target estimate.
+    duration = max(1.0, bot.sure_al(voice) + 0.4)
     scenes = item.get("scenes") or [item.get("map", {})]
     cover_img = thumbnail(scenes[0], item.get("thumb_words", item["title"]), 1080, 1920)
     # Time map changes to exact narration cues instead of equal-length chunks.
