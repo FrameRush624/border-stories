@@ -416,7 +416,7 @@ Return JSON:
         if len(opening.split()) > 12:
             raise RuntimeError("Short hook must be 12 words or fewer")
         final_line = re.split(r"(?<=[.!?])\s+", narration)[-1]
-        if len(final_line.split()) > 10 or not re.search(r"\blike\b", final_line, re.I) or not re.search(r"\bsubscribe\b", final_line, re.I):
+        if not 6 <= len(final_line.split()) <= 10 or not re.search(r"\blike\b", final_line, re.I) or not re.search(r"\bsubscribe\b", final_line, re.I):
             raise RuntimeError("Final CTA must ask viewers to like and subscribe in 6-10 words")
         for scene in scenes:
             cue = str(scene.get("cue", "")).strip()
