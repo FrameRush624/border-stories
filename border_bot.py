@@ -395,28 +395,34 @@ def make_independent_shorts(state):
 TOPIC: {topic}
 SOURCES (use only these facts; qualify disputed claims):
 {source_text}
-Write a self-contained 70-95 word spoken narration with a strong 1-2-second opening hook. Make the FIRST sentence 8-12 words maximum: immediately name the actual place/border and reveal its strangest verified fact or consequence. No vague opening question, greeting or title readout. The viewer must instantly know what the Short is about and why it is surprising.
-Tell an active mini-story: hook -> brief context -> specific mystery/conflict -> verified explanation -> satisfying payoff that directly answers the hook. Use active verbs, concrete facts and energetic natural spoken English. Each sentence must add new information; no passive encyclopedia tone, filler or repeated questions.
-The final sentence must be a short, natural spoken call to action inviting viewers to subscribe for more fascinating stories hidden on the map. Keep the whole narration within 70-95 words, including the CTA.
+Write a self-contained 75-85 word spoken narration designed for a 30-35 second YouTube Short.
+HOOK (0-2 seconds): the FIRST sentence must be 8-12 words maximum. Immediately name the actual place/border and reveal a surprising verified fact or sharp contradiction. A question, contradiction or striking fact is welcome; never use a vague question, greeting, title readout or encyclopedia definition.
+STORY (2-28 seconds): tell an active mini-story with a clear setup, mystery/conflict, verified cause and satisfying answer. Use short, natural spoken English, active verbs and concrete details. Every sentence adds a new fact or advances the story. No filler, repeated ideas or passive encyclopedia tone.
+CTA (final 2-2.5 seconds): the final sentence must be 6-10 words and explicitly ask viewers to LIKE and SUBSCRIBE. Make it sound connected to the story, not generic. The full narration remains 75-85 words including CTA.
 It must stand alone and must not refer to a longer video, another episode, or say "in this video".
-Create 4 distinct map scenes in the order the narration needs them. Each scene must use a different useful geographic view:
-world/region context, close-up, border detail, and a final explanatory view as appropriate.
-Do not repeat the same map framing. Use accurate coordinates and current country names.
+Create exactly 4 distinct map scenes in story order: (1) geographic context, (2) close-up, (3) the border/geographic detail that explains the mystery, (4) final view that visually answers the hook. Each scene must have a "cue" field containing an exact 3-7 word phrase copied verbatim from the narration; cue marks when that scene should appear. Use different useful map framings, not repeated zooms of the same view. Use accurate coordinates and current country names.
 Map schema: {MAP_RULES}
 Return JSON:
 {{"title":"English title, max 60 characters","thumb_words":"2-4 short words",
 "text":"70-95 word narration","description":"3-4 useful English paragraphs, 500-1000 characters, factual context and a natural question; no links and no keyword stuffing",
 "tags":["12-18 specific English tags"],
-"scenes":[{{"countries":["..."],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"...","lat":0,"lon":0}}]}}]}}""")
+"scenes":[{{"cue":"exact 3-7 word narration phrase","countries":["..."],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"...","lat":0,"lon":0}}]}}]}}""")
         scenes = item.get("scenes", [])
         words = len(str(item.get("text", "")).split())
-        if not item.get("title") or not 70 <= words <= 95 or len(scenes) < 4:
-            raise RuntimeError(f"Incomplete independent Short for topic: {topic}")
-        opening = re.split(r"(?<=[.!?])\s+", str(item.get("text", "")).strip())[0]
-        if len(opening.split()) > 20:
-            print(f"Hook-length warning for {topic}: {len(opening.split())} words; continuing so one long opening cannot stop the entire Shorts batch.", flush=True)
-        if not re.search(r"\b(subscribe|follow)\b", str(item.get("text", "")), re.I):
-            raise RuntimeError("Short narration is missing its spoken subscribe CTA")
+        scenes = item.get("scenes", [])
+        if not item.get("title") or not 75 <= words <= 85 or len(scenes) != 4:
+            raise RuntimeError(f"Short must contain 75-85 words and exactly 4 scenes: {topic}")
+        narration = str(item.get("text", "")).strip()
+        opening = re.split(r"(?<=[.!?])\\s+", narration)[0]
+        if len(opening.split()) > 12:
+            raise RuntimeError("Short hook must be 12 words or fewer")
+        final_line = re.split(r"(?<=[.!?])\\s+", narration)[-1]
+        if len(final_line.split()) > 10 or not re.search(r"\\blike\\b", final_line, re.I) or not re.search(r"\\bsubscribe\\b", final_line, re.I):
+            raise RuntimeError("Final CTA must ask viewers to like and subscribe in 6-10 words")
+        for scene in scenes:
+            cue = str(scene.get("cue", "")).strip()
+            if not 3 <= len(cue.split()) <= 7 or cue.lower() not in narration.lower():
+                raise RuntimeError("Each map scene needs an exact 3-7 word narration cue")
         item["topic"] = topic
         item["map"] = scenes[0]
         item["sources"] = links
@@ -686,15 +692,30 @@ def run_short(state):
     voice = WORK / "short.mp3"
     words = speak(item["text"], voice)
     duration = bot.sure_al(voice) + 0.4
+    if not 28 <= duration <= 38:
+        raise RuntimeError(f"Short voice duration outside safe 30-35s target window: {duration:.1f}s")
     scenes = item.get("scenes") or [item.get("map", {})]
     cover_img = thumbnail(scenes[0], item.get("thumb_words", item["title"]), 1080, 1920)
-    # Render several distinct map views instead of holding one map for the whole Short.
+    # Time map changes to exact narration cues instead of equal-length chunks.
     silent = WORK / "short_map.mp4"
-    scene_files = []
-    segment = duration / len(scenes)
+    scheduled = []
     for index, map_scene in enumerate(scenes):
+        fallback = duration * index / len(scenes)
+        start = cue_time(item["text"], words, map_scene.get("cue", ""), duration, fallback)
+        scheduled.append((start, map_scene))
+    scheduled.sort(key=lambda entry: entry[0])
+    timeline = []
+    for start, map_scene in scheduled:
+        if timeline and start - timeline[-1][0] < 1.5:
+            continue
+        timeline.append((start, map_scene))
+    if not timeline or timeline[0][0] > 0.5:
+        timeline.insert(0, (0.0, scenes[0]))
+    scene_files = []
+    for index, (start, map_scene) in enumerate(timeline):
+        end = timeline[index + 1][0] if index + 1 < len(timeline) else duration
+        scene_duration = max(1.0, end - start)
         scene_file = WORK / f"short_scene_{index}.mp4"
-        scene_duration = duration - segment * index if index == len(scenes) - 1 else segment
         animate(map_scene, scene_file, scene_duration, 1080, 1920,
                 cover=cover_img if index == 0 else None)
         scene_files.append(scene_file)
