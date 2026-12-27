@@ -404,20 +404,19 @@ Create exactly 4 distinct map scenes in story order: (1) geographic context, (2)
 Map schema: {MAP_RULES}
 Return JSON:
 {{"title":"English title, max 60 characters","thumb_words":"2-4 short words",
-"text":"70-95 word narration","description":"3-4 useful English paragraphs, 500-1000 characters, factual context and a natural question; no links and no keyword stuffing",
+"text":"75-85 word narration","description":"3-4 useful English paragraphs, 500-1000 characters, factual context and a natural question; no links and no keyword stuffing",
 "tags":["12-18 specific English tags"],
 "scenes":[{{"cue":"exact 3-7 word narration phrase","countries":["..."],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"...","lat":0,"lon":0}}]}}]}}""")
-        scenes = item.get("scenes", [])
         words = len(str(item.get("text", "")).split())
         scenes = item.get("scenes", [])
         if not item.get("title") or not 75 <= words <= 85 or len(scenes) != 4:
             raise RuntimeError(f"Short must contain 75-85 words and exactly 4 scenes: {topic}")
         narration = str(item.get("text", "")).strip()
-        opening = re.split(r"(?<=[.!?])\\s+", narration)[0]
+        opening = re.split(r"(?<=[.!?])\s+", narration)[0]
         if len(opening.split()) > 12:
             raise RuntimeError("Short hook must be 12 words or fewer")
-        final_line = re.split(r"(?<=[.!?])\\s+", narration)[-1]
-        if len(final_line.split()) > 10 or not re.search(r"\\blike\\b", final_line, re.I) or not re.search(r"\\bsubscribe\\b", final_line, re.I):
+        final_line = re.split(r"(?<=[.!?])\s+", narration)[-1]
+        if len(final_line.split()) > 10 or not re.search(r"\blike\b", final_line, re.I) or not re.search(r"\bsubscribe\b", final_line, re.I):
             raise RuntimeError("Final CTA must ask viewers to like and subscribe in 6-10 words")
         for scene in scenes:
             cue = str(scene.get("cue", "")).strip()
