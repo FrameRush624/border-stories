@@ -412,10 +412,10 @@ Return JSON:
         words = len(str(item.get("text", "")).split())
         if not item.get("title") or not 70 <= words <= 95 or len(scenes) < 4:
             raise RuntimeError(f"Incomplete independent Short for topic: {topic}")
-        opening = re.split(r"(?<=[.!?])\\s+", str(item.get("text", "")).strip())[0]
+        opening = re.split(r"(?<=[.!?])\s+", str(item.get("text", "")).strip())[0]
         if len(opening.split()) > 20:
             raise RuntimeError("Short opening hook is too long; it must land immediately")
-        if not re.search(r"\\b(subscribe|follow)\\b", str(item.get("text", "")), re.I):
+        if not re.search(r"\b(subscribe|follow)\b", str(item.get("text", "")), re.I):
             raise RuntimeError("Short narration is missing its spoken subscribe CTA")
         item["topic"] = topic
         item["map"] = scenes[0]
