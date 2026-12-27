@@ -274,9 +274,13 @@ def thumbnail(shot, words, w=1280, h=720):
 
 
 # ---------------------------------------------------------------- SCRIPT
-STYLE = """Narrator: a warm, charismatic human documentary host speaking naturally to one curious friend. Conversational English, contractions, varied sentence length and natural pauses. Sound confident, curious and lightly witty when facts allow; never theatrical, robotic or salesy. Avoid generic AI phrasing, filler and repeated rhetorical questions. Start with a concrete surprising moment. Build a clear story with cause and consequence. Use only facts supported by SOURCES; qualify disputed claims and remain neutral. Plain spoken English, contractions,
-short and long sentences mixed. No "in this video", "let's dive in", "but here's the thing", "little did they know".
-Open in the middle of the most surprising fact. Use only facts found in SOURCES. Say when something is disputed and stay neutral."""
+STYLE = """Narrator: a warm, confident, energetic human documentary host speaking directly to one curious friend. Natural conversational English, contractions, varied sentence lengths, vivid verbs and deliberate pauses. Sound curious, sharp and authoritative, never robotic, passive, theatrical or salesy.
+ACTIVE STORYTELLING IS MANDATORY: tell events as a story unfolding, not as an encyclopedia entry. Put a person, place, decision, conflict, strange rule or surprising consequence into motion. Use active voice and concrete details. Every sentence must reveal a new fact, raise a meaningful question, explain a cause, or move the story forward. No padding, generic setup, repeated rhetorical questions or empty suspense.
+HOOK: the very first spoken sentence must land within the first 1-2 seconds, immediately identify the actual place/border/story and deliver its strangest verified fact or consequence. Do not begin with a vague question, greeting, channel intro or title readout. Make the viewer instantly understand what this story is about and why it is surprising.
+STORY FLOW: establish the place and stakes quickly; reveal the unusual rule, event or conflict; explain how it happened with clear cause and effect; build toward the most surprising implication; then pay off the opening hook with a direct, satisfying answer. Keep curiosity alive with specific unanswered questions, not vague teasing. Add a meaningful new information or visual beat every 3-5 seconds where the narration allows.
+FACTS: use only claims supported by SOURCES. Never invent dates, numbers, motives, quotes, legal status or certainty. Qualify disputed or changing claims and remain neutral. If sources do not establish a detail, omit it.
+ENDING: answer the opening hook before the final line. End with a short, natural spoken call to action that invites viewers to subscribe for more fascinating stories hidden on the map; vary the wording naturally and never sound desperate.
+Avoid: "in this video", "let's dive in", "but here's the thing", "little did they know", passive encyclopedia-style openings, filler and repeated questions."""
 
 MAP_RULES = """A map object is {"countries":["Natural Earth English country names, max 3"],
 "focus":{"lat":0.0,"lon":0.0,"span":map width in degrees of longitude (enclave 0.3, small region 8, country 25, continent 80)},
@@ -322,8 +326,9 @@ def write_script(topic):
 SOURCES:
 {src}
 {MAP_RULES}
-Write a YouTube documentary in 8 sections. Let each section be as long as the story naturally requires; do not pad or cut narration to hit a word count or target runtime. Prioritize a complete, engaging story with clear explanations. Every section ends on an open question or tension
-answered in the next one. The last section answers the main question and invites comments.
+Write a YouTube documentary in 8 sections using ACTIVE STORYTELLING, not passive encyclopedia narration. The first spoken sentence in section 1 must be a powerful 1-2-second hook: name the actual place or border and immediately reveal its strangest verified fact or consequence. The viewer must understand the subject and the reason to keep watching immediately. Do not read the title or begin with a vague question.
+Build a clear narrative: hook -> context and stakes -> mystery/conflict -> verified history and causes -> escalating revelations -> surprising implication -> direct payoff. Each section must move events or understanding forward; avoid repeating facts. Use active verbs, concrete details and natural spoken rhythm. End sections 1-7 with a specific open question or tension that the next section answers. The final section must explicitly answer the opening hook, explain why the story matters, and finish with a concise natural spoken subscribe CTA about more fascinating stories hidden on the map.
+Let each section be as long as the story naturally requires; do not pad or cut narration to hit a word count or target runtime. Prioritize a complete, engaging story with clear explanations. Every sentence must add information or move the story forward.
 Each section has 5-7 shots. Alternate precise border maps, close-up border views, regional context maps, and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration. If a topic has no suitable archival photo, plan a distinct map treatment that explains the border from another angle (overview, close-up, neighboring countries, enclave/exclave, coastline or terrain):
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
 The first shot of every section is a map and its cue occurs near the start. Never use a visual unrelated to the sentence being narrated.
@@ -390,8 +395,10 @@ def make_independent_shorts(state):
 TOPIC: {topic}
 SOURCES (use only these facts; qualify disputed claims):
 {source_text}
-Write a self-contained 70-95 word narration with a surprising first sentence, clear explanation and satisfying ending.
-It must not refer to a longer video, another episode, or say "in this video".
+Write a self-contained 70-95 word spoken narration with a strong 1-2-second opening hook. The first sentence must immediately name the actual place/border and reveal its strangest verified fact or consequence; no vague opening question, greeting or title readout. The viewer must instantly know what the Short is about and why it is surprising.
+Tell an active mini-story: hook -> brief context -> specific mystery/conflict -> verified explanation -> satisfying payoff that directly answers the hook. Use active verbs, concrete facts and energetic natural spoken English. Each sentence must add new information; no passive encyclopedia tone, filler or repeated questions.
+The final sentence must be a short, natural spoken call to action inviting viewers to subscribe for more fascinating stories hidden on the map. Keep the whole narration within 70-95 words, including the CTA.
+It must stand alone and must not refer to a longer video, another episode, or say "in this video".
 Create 4 distinct map scenes in the order the narration needs them. Each scene must use a different useful geographic view:
 world/region context, close-up, border detail, and a final explanatory view as appropriate.
 Do not repeat the same map framing. Use accurate coordinates and current country names.
@@ -405,6 +412,11 @@ Return JSON:
         words = len(str(item.get("text", "")).split())
         if not item.get("title") or not 70 <= words <= 95 or len(scenes) < 4:
             raise RuntimeError(f"Incomplete independent Short for topic: {topic}")
+        opening = re.split(r"(?<=[.!?])\\s+", str(item.get("text", "")).strip())[0]
+        if len(opening.split()) > 20:
+            raise RuntimeError("Short opening hook is too long; it must land immediately")
+        if not re.search(r"\\b(subscribe|follow)\\b", str(item.get("text", "")), re.I):
+            raise RuntimeError("Short narration is missing its spoken subscribe CTA")
         item["topic"] = topic
         item["map"] = scenes[0]
         item["sources"] = links
