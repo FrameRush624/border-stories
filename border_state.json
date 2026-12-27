@@ -13,129 +13,7 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [
-  {
-   "title": "The Oil-Rich Angolan Enclave Trapped Between Two Congos",
-   "thumb_words": "Angola's Oil Enclave",
-   "text": "This tiny Angolan slice is completely cut off from its own country! Cabinda is sandwiched between the Democratic Republic of the Congo and the Republic of the Congo, yet it pumps a massive 700,000 barrels of crude oil every single day. Modern Cabinda formed from three historic kingdoms and became a Portuguese protectorate in 1885 via the Treaty of Simulambuco. Even though Angola absorbed it after 1975, a persistent armed independence struggle continues today. Subscribe for more fascinating stories hidden on the map.",
-   "description": "Discover the geopolitics of Cabinda, an exclave and province of Angola that is geographically separated from the rest of the country by a narrow strip of the Democratic Republic of the Congo. Bordered by the Atlantic Ocean and the Republic of the Congo, Cabinda is home to some of the world's largest offshore oil fields, producing 700,000 barrels of crude oil daily.\n\nTracing its history back to the 1885 Treaty of Simulambuco, which established it as a Portuguese protectorate distinct from Angola, Cabinda's status has fueled decades of separatist movements and armed struggle led by factions like FLEC. How does an isolated territory driving so much of a nation's petroleum wealth maintain its distinct identity against the odds?",
-   "tags": [
-    "Cabinda",
-    "Angola",
-    "Democratic Republic of the Congo",
-    "Republic of the Congo",
-    "African geography",
-    "oil production",
-    "exclave",
-    "Treaty of Simulambuco",
-    "FLEC",
-    "geopolitics",
-    "African borders",
-    "Portuguese Congo",
-    "petroleum",
-    "strange borders",
-    "world geography"
-   ],
-   "scenes": [
-    {
-     "countries": [
-      "Angola",
-      "Democratic Republic of the Congo",
-      "Republic of the Congo"
-     ],
-     "focus": {
-      "lat": -5.0,
-      "lon": 15.0,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Cabinda",
-       "lat": -5.55,
-       "lon": 12.2
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Angola",
-      "Democratic Republic of the Congo",
-      "Republic of the Congo"
-     ],
-     "focus": {
-      "lat": -5.55,
-      "lon": 12.2,
-      "span": 2.5
-     },
-     "labels": [
-      {
-       "name": "Cabinda Province",
-       "lat": -5.55,
-       "lon": 12.2
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Angola",
-      "Democratic Republic of the Congo"
-     ],
-     "focus": {
-      "lat": -5.9,
-      "lon": 12.8,
-      "span": 1.2
-     },
-     "labels": [
-      {
-       "name": "DRC Border Strip",
-       "lat": -6.0,
-       "lon": 12.5
-      }
-     ]
-    },
-    {
-     "countries": [
-      "Angola"
-     ],
-     "focus": {
-      "lat": -12.5,
-      "lon": 18.5,
-      "span": 22.0
-     },
-     "labels": [
-      {
-       "name": "Luanda",
-       "lat": -8.83,
-       "lon": 13.23
-      }
-     ]
-    }
-   ],
-   "topic": "Cabinda",
-   "map": {
-    "countries": [
-     "Angola",
-     "Democratic Republic of the Congo",
-     "Republic of the Congo"
-    ],
-    "focus": {
-     "lat": -5.0,
-     "lon": 15.0,
-     "span": 15.0
-    },
-    "labels": [
-     {
-      "name": "Cabinda",
-      "lat": -5.55,
-      "lon": 12.2
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Cabinda_Province"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -239,6 +117,11 @@
    "topic": "Oecusse",
    "date": "2026-12-27",
    "video_id": "HYC6zjk4pxs"
+  },
+  {
+   "topic": "Cabinda",
+   "date": "2026-12-27",
+   "video_id": "jaz5VBF7Al8"
   }
  ]
 }
