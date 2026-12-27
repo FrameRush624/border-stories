@@ -15,130 +15,6 @@
  ],
  "queue": [
   {
-   "title": "The Country Completely Swallowed By South Africa",
-   "thumb_words": "Enclave Country",
-   "text": "Can a sovereign nation hide entirely inside just one country? The Kingdom of Lesotho forms a complete loop, entirely surrounded by South Africa. Sitting high in the Maloti Mountains, this landlocked enclave spans over thirty thousand square kilometers. Dutch settler encroachments forced King Moshoeshoe the first to seek British protection in eighteen sixty-eight. Today, its people maintain a remarkably homogeneous society with exceptional literacy. Hit like and subscribe to explore more strange borders today!",
-   "description": "Discover Lesotho, one of the world's few sovereign enclaves completely surrounded by a single nation. Situated entirely within the borders of South Africa, this mountainous kingdom spans over thirty thousand square kilometers and reaches some of the highest peaks in southern Africa. Formed in eighteen twenty-four by King Moshoeshoe the first, the territory navigated intense conflicts with Dutch and British colonists before gaining independence in nineteen sixty-six. Today, Lesotho boasts an exceptionally high literacy rate and a predominantly Sotho population.\n\nHow does an entire independent nation function when its only neighbor completely encircles it on all sides? What unique geopolitical agreements keep trade and travel moving across these heavily guarded boundaries? Join us as we uncover the fascinating history and geography of the world's most striking enclaves.",
-   "tags": [
-    "Lesotho",
-    "South Africa",
-    "African geography",
-    "strange borders",
-    "enclave",
-    "landlocked countries",
-    "Maloti Mountains",
-    "Maseru",
-    "Basotho",
-    "African history",
-    "geography facts",
-    "border stories",
-    "Commonwealth",
-    "Southern Africa",
-    "map animation"
-   ],
-   "scenes": [
-    {
-     "cue": "The Kingdom of Lesotho forms",
-     "countries": [
-      "Lesotho",
-      "South Africa"
-     ],
-     "focus": {
-      "lat": -29.61,
-      "lon": 28.23,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Lesotho",
-       "lat": -29.61,
-       "lon": 28.23
-      }
-     ]
-    },
-    {
-     "cue": "Sitting high in the Maloti Mountains",
-     "countries": [
-      "Lesotho"
-     ],
-     "focus": {
-      "lat": -29.5,
-      "lon": 28.5,
-      "span": 3.0
-     },
-     "labels": [
-      {
-       "name": "Maloti Mountains",
-       "lat": -29.5,
-       "lon": 28.5
-      }
-     ]
-    },
-    {
-     "cue": "Dutch settler encroachments forced King",
-     "countries": [
-      "Lesotho",
-      "South Africa"
-     ],
-     "focus": {
-      "lat": -29.31,
-      "lon": 27.48,
-      "span": 6.0
-     },
-     "labels": [
-      {
-       "name": "Maseru",
-       "lat": -29.31,
-       "lon": 27.48
-      }
-     ]
-    },
-    {
-     "cue": "Hit like and subscribe",
-     "countries": [
-      "Lesotho",
-      "South Africa"
-     ],
-     "focus": {
-      "lat": -29.61,
-      "lon": 28.23,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Lesotho",
-       "lat": -29.61,
-       "lon": 28.23
-      }
-     ]
-    }
-   ],
-   "topic": "Lesotho",
-   "map": {
-    "cue": "The Kingdom of Lesotho forms",
-    "countries": [
-     "Lesotho",
-     "South Africa"
-    ],
-    "focus": {
-     "lat": -29.61,
-     "lon": 28.23,
-     "span": 12.0
-    },
-    "labels": [
-     {
-      "name": "Lesotho",
-      "lat": -29.61,
-      "lon": 28.23
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Lesotho",
-    "https://en.wikipedia.org/wiki/Lesotho%E2%80%93South_Africa_border"
-   ]
-  },
-  {
    "title": "The Secret History of the Mason-Dixon Line",
    "thumb_words": "Mason Dixon Secret",
    "text": "Did you know the famous Mason-Dixon line was drawn to stop a bloody colonial war? In the 1630s, conflicting royal charters placed Philadelphia inside Maryland instead of Pennsylvania. Violent clashes erupted as settlers fought over loyalties. To solve this, English astronomers Charles Mason and Jeremiah Dixon surveyed a jagged chain of stones marking the border. Though later famous as the divide between free and slave states, it began over a map error. Like this video and subscribe for more strange borders!",
@@ -377,6 +253,11 @@
    "topic": "San Marino: why it survived",
    "date": "2026-12-27",
    "video_id": "WxbQI82KiDk"
+  },
+  {
+   "topic": "Lesotho",
+   "date": "2026-12-27",
+   "video_id": "0i26mI6ZeCE"
   }
  ]
 }
