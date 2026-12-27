@@ -418,14 +418,14 @@ Return JSON:
         if not 75 <= words <= 95:
             print(f"Short length warning for {topic}: {words} words (target 75-85); continuing.", flush=True)
 
-        sentences = re.split(r"(?<=[.!?])\\s+", narration)
+        sentences = re.split(r"(?<=[.!?])\s+", narration)
         opening = sentences[0] if sentences else narration
         if len(opening.split()) > 12:
             print(f"Hook warning for {topic}: {len(opening.split())} words (target <=12); continuing.", flush=True)
 
         # Enforce a short like+subscribe CTA by repairing it, rather than failing.
         final_line = sentences[-1].strip() if sentences else ""
-        has_cta = re.search(r"\\blike\\b", final_line, re.I) and re.search(r"\\bsubscribe\\b", final_line, re.I)
+        has_cta = re.search(r"\blike\b", final_line, re.I) and re.search(r"\bsubscribe\b", final_line, re.I)
         if not has_cta or not 6 <= len(final_line.split()) <= 10:
             cta = "Like this map mystery and subscribe for more."
             narration = " ".join(sentences[:-1]).strip()
