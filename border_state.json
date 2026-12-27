@@ -13,7 +13,383 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "The Secret Mistake of the 49th Parallel Border",
+   "thumb_words": "The 49th Parallel Border",
+   "text": "Over two thousand kilometres of the Canada-United States border follows the forty-ninth parallel. Yet, nineteenth-century survey markers physically deviate from this line by up to eight hundred and ten metres. When surveyors used early techniques, they accidentally misplaced boundaries and left a tiny Washington state exclave completely isolated. Even a supreme court case could not change these historic errors. Like and subscribe to explore more strange borders today!",
+   "description": "Discover the fascinating geography and historical survey errors of the 49th parallel, the famous line dividing Canada and the United States. Established by the Anglo-American Convention of 1818 and the Oregon Treaty of 1846, this border spans thousands of kilometres from British Columbia and Washington to Manitoba and Minnesota. However, primitive nineteenth-century surveying techniques caused the physical monuments on the ground to deviate from the true mathematical latitude by hundreds of metres. This resulted in curious anomalies like the isolated Washington state exclave of Point Roberts. Why did early surveyors miss the exact line, and how do these historical mapping mistakes still legally define international borders today?",
+   "tags": [
+    "49th parallel",
+    "Canada US border",
+    "geography shorts",
+    "strange borders",
+    "Point Roberts",
+    "treaty of 1818",
+    "Oregon treaty",
+    "border history",
+    "survey errors",
+    "North America geography",
+    "Washington state",
+    "British Columbia",
+    "Manitoba",
+    "international border",
+    "mapping anomalies"
+   ],
+   "scenes": [
+    {
+     "cue": "Canada-United States border follows",
+     "countries": [
+      "Canada",
+      "United States"
+     ],
+     "focus": {
+      "lat": 49.0,
+      "lon": -105.0,
+      "span": 45.0
+     },
+     "labels": [
+      {
+       "name": "49th Parallel",
+       "lat": 49.0,
+       "lon": -105.0
+      }
+     ]
+    },
+    {
+     "cue": "",
+     "countries": [
+      "United States"
+     ],
+     "focus": {
+      "lat": 49.0,
+      "lon": -123.08,
+      "span": 0.5
+     },
+     "labels": [
+      {
+       "name": "Point Roberts",
+       "lat": 49.0,
+       "lon": -123.08
+      }
+     ]
+    },
+    {
+     "cue": "nineteenth-century survey markers physically deviate",
+     "countries": [
+      "Canada",
+      "United States"
+     ],
+     "focus": {
+      "lat": 49.0,
+      "lon": -110.0,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Survey Line",
+       "lat": 49.0,
+       "lon": -110.0
+      }
+     ]
+    },
+    {
+     "cue": "explore more strange borders",
+     "countries": [
+      "Canada",
+      "United States"
+     ],
+     "focus": {
+      "lat": 49.0,
+      "lon": -95.0,
+      "span": 30.0
+     },
+     "labels": [
+      {
+       "name": "Lake of the Woods",
+       "lat": 49.38,
+       "lon": -95.15
+      }
+     ]
+    }
+   ],
+   "topic": "The 49th parallel",
+   "map": {
+    "cue": "Canada-United States border follows",
+    "countries": [
+     "Canada",
+     "United States"
+    ],
+    "focus": {
+     "lat": 49.0,
+     "lon": -105.0,
+     "span": 45.0
+    },
+    "labels": [
+     {
+      "name": "49th Parallel",
+      "lat": 49.0,
+      "lon": -105.0
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/49th_parallel_north"
+   ]
+  },
+  {
+   "title": "The World's Most Dangerous Border",
+   "thumb_words": "The Durand Line",
+   "text": "Britain secretly drew a 2,640 kilometer scar across Central Asia to block the Russian Empire. In 1893, British diplomat Mortimer Durand and Afghan Emir Abdur Rahman Khan signed a single page treaty creating the Durand Line. This volatile buffer zone divided Pashtun tribal lands and sparked a century of deep regional conflict. Today, it remains internationally recognized by Pakistan while largely disputed in Afghanistan. Like this video and subscribe for more bizarre international borders.",
+   "description": "Discover the turbulent history of the Durand Line, the 2,640-kilometre international border between Afghanistan and Pakistan established in 1893. Born out of the British-Russian 'Great Game' rivalry, this single-page agreement was designed by British diplomat Mortimer Durand and Afghan Emir Abdur Rahman Khan to act as a crucial geopolitical buffer zone.\n\nWhile officially recognized as Pakistan's western border, the line has faced deep historical opposition and remains largely unrecognized in Afghanistan, creating complex cross-border tensions among the Pashtun populations and earning its reputation as one of the world's most dangerous borders.\n\nWhy does a simple line drawn on a map by colonial powers over a century ago still cause such intense geopolitical friction today? Explore the complex legacy of this frontier.",
+   "tags": [
+    "Durand Line",
+    "Afghanistan border",
+    "Pakistan border",
+    "British Empire",
+    "Great Game",
+    "Geopolitics",
+    "Central Asia",
+    "History",
+    "Pashtun",
+    "Kabul",
+    "Colonial history",
+    "Border disputes",
+    "World borders",
+    "Strange Borders"
+   ],
+   "scenes": [
+    {
+     "cue": "Britain secretly drew a 2,640 kilometer",
+     "countries": [
+      "Afghanistan",
+      "Pakistan",
+      "Russia"
+     ],
+     "focus": {
+      "lat": 35.0,
+      "lon": 65.0,
+      "span": 40.0
+     },
+     "labels": [
+      {
+       "name": "Central Asia",
+       "lat": 40.0,
+       "lon": 65.0
+      }
+     ]
+    },
+    {
+     "cue": "In 1893, British diplomat Mortimer Durand",
+     "countries": [
+      "Afghanistan",
+      "Pakistan"
+     ],
+     "focus": {
+      "lat": 34.5,
+      "lon": 69.1,
+      "span": 12.0
+     },
+     "labels": [
+      {
+       "name": "Kabul",
+       "lat": 34.5,
+       "lon": 69.1
+      }
+     ]
+    },
+    {
+     "cue": "This volatile buffer zone divided Pashtun",
+     "countries": [
+      "Afghanistan",
+      "Pakistan"
+     ],
+     "focus": {
+      "lat": 32.0,
+      "lon": 70.0,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Durand Line",
+       "lat": 32.0,
+       "lon": 69.5
+      }
+     ]
+    },
+    {
+     "cue": "Like this video and subscribe for",
+     "countries": [
+      "Afghanistan",
+      "Pakistan",
+      "Iran"
+     ],
+     "focus": {
+      "lat": 33.0,
+      "lon": 66.0,
+      "span": 25.0
+     },
+     "labels": [
+      {
+       "name": "Islamabad",
+       "lat": 33.6,
+       "lon": 73.0
+      }
+     ]
+    }
+   ],
+   "topic": "The Durand Line",
+   "map": {
+    "cue": "Britain secretly drew a 2,640 kilometer",
+    "countries": [
+     "Afghanistan",
+     "Pakistan",
+     "Russia"
+    ],
+    "focus": {
+     "lat": 35.0,
+     "lon": 65.0,
+     "span": 40.0
+    },
+    "labels": [
+     {
+      "name": "Central Asia",
+      "lat": 40.0,
+      "lon": 65.0
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Durand_Line"
+   ]
+  },
+  {
+   "title": "The Secret 1916 Line That Divided the Middle East",
+   "thumb_words": "Secret 1916 Border",
+   "text": "In 1916, two diplomats secretly drew lines on a map to carve up the Ottoman Empire. British diplomat Mark Sykes and French diplomat François Georges-Picot negotiated this confidential treaty behind closed doors. Their Sykes-Picot line allocated regions like modern Syria, Iraq, and Jordan to British and French control, completely bypassing local Arab leaders. When the Bolsheviks leaked the secret agreement in Moscow in 1917, it caused massive regional outrage. Discover more strange borders and like and subscribe.",
+   "description": "In 1916, British diplomat Mark Sykes and French diplomat François Georges-Picot negotiated a secret treaty to define spheres of influence and control in an eventual partition of the Ottoman Empire. The resulting Sykes-Picot line divided Ottoman provinces outside the Arabian Peninsula into areas of British and French control, allocating modern southern Israel, Jordan, and southern Iraq to the UK, while France took southeastern Turkey, Syria, and Lebanon. \n\nThis confidential agreement was made with assent from Russia and Italy as part of a series of secret agreements during World War I. When the Bolsheviks published the documents in Moscow in November 1917, the British were embarrassed, the Arabs dismayed, and the Turks delighted. Arabs viewed the partition as a broken promise regarding a national Arab homeland following the McMahon-Hussein correspondence. The legacy of these lines continues to shape Middle Eastern geopolitics and has generated lasting resentment.\n\nWhy do disputed borders and secret wartime agreements continue to cause geopolitical friction across the globe today?",
+   "tags": [
+    "Sykes Picot",
+    "Middle East history",
+    "secret treaties",
+    "Ottoman Empire",
+    "British history",
+    "French history",
+    "World War 1",
+    "geography",
+    "strange borders",
+    "border history",
+    "Levant",
+    "historical maps",
+    "international relations",
+    "history facts",
+    "Middle East borders"
+   ],
+   "scenes": [
+    {
+     "cue": "carve up the Ottoman Empire",
+     "countries": [
+      "Turkey",
+      "Syria",
+      "Iraq"
+     ],
+     "focus": {
+      "lat": 33.0,
+      "lon": 38.0,
+      "span": 25.0
+     },
+     "labels": [
+      {
+       "name": "Ottoman Empire",
+       "lat": 33.0,
+       "lon": 38.0
+      }
+     ]
+    },
+    {
+     "cue": "behind closed doors",
+     "countries": [
+      "United Kingdom",
+      "France"
+     ],
+     "focus": {
+      "lat": 48.0,
+      "lon": 2.0,
+      "span": 20.0
+     },
+     "labels": [
+      {
+       "name": "London & Paris",
+       "lat": 49.0,
+       "lon": 1.0
+      }
+     ]
+    },
+    {
+     "cue": "Sykes-Picot line allocated regions",
+     "countries": [
+      "Syria",
+      "Iraq",
+      "Jordan"
+     ],
+     "focus": {
+      "lat": 32.5,
+      "lon": 38.5,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Sykes-Picot Line",
+       "lat": 33.5,
+       "lon": 39.0
+      }
+     ]
+    },
+    {
+     "cue": "leaked the secret agreement",
+     "countries": [
+      "Russia"
+     ],
+     "focus": {
+      "lat": 55.75,
+      "lon": 37.61,
+      "span": 30.0
+     },
+     "labels": [
+      {
+       "name": "Moscow",
+       "lat": 55.75,
+       "lon": 37.61
+      }
+     ]
+    }
+   ],
+   "topic": "The Sykes Picot lines",
+   "map": {
+    "cue": "carve up the Ottoman Empire",
+    "countries": [
+     "Turkey",
+     "Syria",
+     "Iraq"
+    ],
+    "focus": {
+     "lat": 33.0,
+     "lon": 38.0,
+     "span": 25.0
+    },
+    "labels": [
+     {
+      "name": "Ottoman Empire",
+      "lat": 33.0,
+      "lon": 38.0
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sykes%E2%80%93Picot_Agreement"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
