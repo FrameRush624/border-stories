@@ -391,7 +391,7 @@ Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thu
                 cue = str(shot.get("cue", "")).strip()
                 if not 4 <= len(cue.split()) <= 12 or cue.lower() not in section_text.lower():
                     errors.append(f"Section {index}, shot {shot_index} needs an exact 4-12 word narration cue.")
-            if shots and shots[0].get("type") != "map":
+            if shots and (not isinstance(shots[0], dict) or shots[0].get("type") != "map"):
                 errors.append(f"Section {index} must start with a map shot.")
         return errors
 
