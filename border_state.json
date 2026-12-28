@@ -15,131 +15,6 @@
  ],
  "queue": [
   {
-   "title": "Tannu Tuva: The Country That Vanished",
-   "thumb_words": "VANISHED COUNTRY",
-   "text": "How did Tannu Tuva vanish after gaining independence? This remote territory in Central Asia spent centuries ruled by Mongol regimes and China's Qing dynasty. Slow Russian colonization during the nineteenth century shifted the balance entirely. By the twentieth century, the region was controlled by the Russian Empire and the Soviet Union, before finally joining the Russian Federation in 1992. Today, its borders remain unchanged. Want more lost borders? Like this map mystery and subscribe for more.",
-   "description": "Explore the fascinating history of Tannu Tuva, a territory that transitioned through Mongol suzerainty, Qing dynasty rule, and Russian influence before joining the Russian Federation in 1992. Discover how centuries of shifting control shaped this remote Central Asian region and left its borders virtually unmodified. What other hidden border changes shaped modern Asia? Dive into the surprising history of vanished nations and forgotten frontiers.",
-   "tags": [
-    "Tannu Tuva",
-    "Tuva",
-    "vanished countries",
-    "geography",
-    "history",
-    "Russia",
-    "Soviet Union",
-    "Qing dynasty",
-    "Mongol rule",
-    "Central Asia",
-    "borders",
-    "map history",
-    "strange borders",
-    "lost nations",
-    "Siberia"
-   ],
-   "scenes": [
-    {
-     "cue": "How did Tannu Tuva vanish",
-     "countries": [
-      "Russia",
-      "Mongolia",
-      "China"
-     ],
-     "focus": {
-      "lat": 51.7,
-      "lon": 94.4,
-      "span": 25
-     },
-     "labels": [
-      {
-       "name": "Tuva",
-       "lat": 51.7,
-       "lon": 94.4
-      }
-     ]
-    },
-    {
-     "cue": "This remote territory in Central Asia",
-     "countries": [
-      "Russia",
-      "Mongolia"
-     ],
-     "focus": {
-      "lat": 51.7,
-      "lon": 94.4,
-      "span": 8
-     },
-     "labels": [
-      {
-       "name": "Tannu Uriankhai",
-       "lat": 51.0,
-       "lon": 93.0
-      }
-     ]
-    },
-    {
-     "cue": "Slow Russian colonization during the nineteenth century",
-     "countries": [
-      "Russia"
-     ],
-     "focus": {
-      "lat": 53.0,
-      "lon": 95.0,
-      "span": 12
-     },
-     "labels": [
-      {
-       "name": "Sayan Mountains",
-       "lat": 52.0,
-       "lon": 96.0
-      }
-     ]
-    },
-    {
-     "cue": "joining the Russian Federation in 1992",
-     "countries": [
-      "Russia"
-     ],
-     "focus": {
-      "lat": 51.7,
-      "lon": 94.4,
-      "span": 10
-     },
-     "labels": [
-      {
-       "name": "Kyzyl",
-       "lat": 51.7,
-       "lon": 94.4
-      }
-     ]
-    }
-   ],
-   "topic": "Tannu Tuva: a country that vanished",
-   "map": {
-    "cue": "How did Tannu Tuva vanish",
-    "countries": [
-     "Russia",
-     "Mongolia",
-     "China"
-    ],
-    "focus": {
-     "lat": 51.7,
-     "lon": 94.4,
-     "span": 25
-    },
-    "labels": [
-     {
-      "name": "Tuva",
-      "lat": 51.7,
-      "lon": 94.4
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/1911_Revolution",
-    "https://en.wikipedia.org/wiki/History_of_Tuva"
-   ]
-  },
-  {
    "title": "The Forgotten Delaware Wedge Boundary Mystery",
    "thumb_words": "The Delaware Wedge",
    "text": "How did a surveying blunder leave a tiny 1-square-mile tract belonging to nobody? This mysterious sliver called the Wedge sits right where Delaware, Maryland, and Pennsylvania meet. Eighteenth-century surveying flaws caused the confusion, leaving the land claimed by multiple colonies. Pennsylvania wanted it because it fell outside the twelve-mile circle, while Delaware argued it belonged south of the compromise line. Jurisdiction was finally resolved in 1921 when the states agreed. Like this border mystery and subscribe for more!",
@@ -452,6 +327,11 @@
    "topic": "Sealand",
    "date": "2026-12-28",
    "video_id": "0zbaVdrHLSY"
+  },
+  {
+   "topic": "Tannu Tuva: a country that vanished",
+   "date": "2026-12-28",
+   "video_id": "JBqQJ3BeE4k"
   }
  ]
 }
