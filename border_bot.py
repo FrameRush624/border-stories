@@ -360,24 +360,65 @@ SOURCES:
 Write a YouTube documentary in 8 sections using ACTIVE STORYTELLING, not passive encyclopedia narration. The first spoken sentence in section 1 must be a powerful 1-2-second hook: name the actual place or border and immediately reveal its strangest verified fact or consequence. The viewer must understand the subject and the reason to keep watching immediately. Do not read the title or begin with a vague question.
 Build a clear narrative: hook -> context and stakes -> mystery/conflict -> verified history and causes -> escalating revelations -> surprising implication -> direct payoff. Each section must move events or understanding forward; avoid repeating facts. Use active verbs, concrete details and natural spoken rhythm. End sections 1-7 with a specific open question or tension that the next section answers. The final section must explicitly answer the opening hook, explain why the story matters, and finish with a concise natural spoken subscribe CTA about more fascinating stories hidden on the map.
 Let each section be as long as the story naturally requires; do not pad or cut narration to hit a word count or target runtime. Prioritize a complete, engaging story with clear explanations. Every sentence must add information or move the story forward.
-Each section has 5-7 shots. Alternate precise border maps, close-up border views, regional context maps, and relevant real archival images. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration. If a topic has no suitable archival photo, plan a distinct map treatment that explains the border from another angle (overview, close-up, neighboring countries, enclave/exclave, coastline or terrain):
+Each of the 8 sections MUST contain exactly 5 shots (40 shots total). Alternate precise border maps, close-up border views, regional context maps, and relevant real archival images. Do not return fewer than 5 or more than 5 shots in any section. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration. If a topic has no suitable archival photo, plan a distinct map treatment that explains the border from another angle (overview, close-up, neighboring countries, enclave/exclave, coastline or terrain):
 {{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
 The first shot of every section is a map and its cue occurs near the start. Never use a visual unrelated to the sentence being narrated.
 Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thumb_words":"2-4 punchy words",
 "thumb_map":{{map}},"description":"3-4 useful paragraphs, 700-1400 characters, explain the story, key facts and context, end with a natural question; no keyword stuffing","tags":["15-20 specific searchable YouTube tags"],
 "sections":[{{"heading":"...","text":"...","shots":[...]}}]}}""")
     sections = job.get("sections", [])
-    if len(sections) != 8:
-        raise RuntimeError("Long-video script is incomplete")
-    for section_item in sections:
-        section_text = str(section_item.get("text", ""))
-        shots = section_item.get("shots", [])
-        if not 5 <= len(shots) <= 7:
-            raise RuntimeError("Each section needs 4-5 planned visual shots")
-        for shot in shots:
-            cue = str(shot.get("cue", "")).strip()
-            if len(cue.split()) < 3 or cue.lower() not in section_text.lower():
-                raise RuntimeError("Visual cue is missing from or does not match narration")
+    # Gemini sometimes returns narration with an incomplete visual plan.
+    # Repair the plan once rather than restarting the whole research process.
+    def visual_plan_errors(items):
+        errors = []
+        if not isinstance(items, list) or len(items) != 8:
+            return ["The script must contain exactly 8 sections."]
+        for index, section_item in enumerate(items, start=1):
+            if not isinstance(section_item, dict):
+                errors.append(f"Section {index} is not an object.")
+                continue
+            section_text = str(section_item.get("text", "")).strip()
+            shots = section_item.get("shots", [])
+            if not section_text:
+                errors.append(f"Section {index} has no narration.")
+            if not isinstance(shots, list) or not 5 <= len(shots) <= 7:
+                errors.append(f"Section {index} must contain 5-7 visual shots.")
+                continue
+            for shot_index, shot in enumerate(shots, start=1):
+                if not isinstance(shot, dict):
+                    errors.append(f"Section {index}, shot {shot_index} is not an object.")
+                    continue
+                cue = str(shot.get("cue", "")).strip()
+                if not 4 <= len(cue.split()) <= 12 or cue.lower() not in section_text.lower():
+                    errors.append(f"Section {index}, shot {shot_index} needs an exact 4-12 word narration cue.")
+            if shots and shots[0].get("type") != "map":
+                errors.append(f"Section {index} must start with a map shot.")
+        return errors
+
+    errors = visual_plan_errors(sections)
+    if errors:
+        print("Repairing incomplete long-video visual plan:", "; ".join(errors[:8]), flush=True)
+        repaired = bot.gemini(f"""Repair this documentary JSON. Preserve all existing narration exactly and do not invent facts.
+TOPIC: {topic}
+SOURCE MATERIAL:
+{src}
+DRAFT:
+{json.dumps(job, ensure_ascii=False)}
+REQUIREMENTS:
+- Return one complete JSON object with title, thumb_words, thumb_map, description, tags, and exactly 8 sections.
+- Preserve each section heading and narration text. If a section is missing, create only the missing section using source-supported facts.
+- Every section must have 5-7 visual shots.
+- Every shot must be an object with a cue copied exactly from its own section narration, 4-12 words long.
+- The first shot of every section must be a map with valid countries, focus (lat, lon, span), and labels.
+- Other shots may be a map or a specific relevant archival image query.
+- Do not return markdown fences or commentary. Return valid JSON only.
+""")
+        if isinstance(repaired, dict):
+            job.update({k: v for k, v in repaired.items() if v is not None})
+        sections = job.get("sections", [])
+        errors = visual_plan_errors(sections)
+        if errors:
+            raise RuntimeError("Visual-plan repair failed: " + "; ".join(errors[:6]))
     edit = bot.gemini(f"""You are a strict fact checker and editor. {STYLE}
 Remove or fix every claim not supported by SOURCES. Make stiff sentences sound spoken. Keep counts and lengths.
 SOURCES: {src}
