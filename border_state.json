@@ -13,163 +13,7 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [
-  {
-   "title": "How a Railway Moved a Border",
-   "thumb_words": "Railway Moves Border",
-   "text": "A single German railway line created five accidental islands of Germany inside Belgium. After World War One, the Treaty of Versailles transferred Eupen and Malmedy to Belgium. To keep the Vennbahn railway entirely in Belgian territory, authorities annexed a five meter wide strip of land around it. This bizarre transfer sliced German land completely in half, leaving isolated enclaves. Like and subscribe to explore more strange borders.",
-   "description": "Discover the fascinating history of the Vennbahn, a railway line that literally shifted international borders in Europe. Following the Treaty of Versailles in 1919, territories like Eupen, Malmedy, and St. Vith were transferred to Belgium. By annexing a narrow five-meter-wide strip of land along the railway, European mapmakers accidentally carved out several unique German enclaves trapped entirely within Belgian territory.\n\nExplore how complex territorial legacies, post-world-war adjustments, and historical treaties shaped modern European geography. From the complicated borders of Baarle to the isolated pockets of Munsterbildchen and Mützenich, strange international boundaries continue to fascinate geography enthusiasts around the world.\n\nWhat other bizarre border anomalies exist across Europe? Drop a comment below with your favorite strange geography trivia and let us know which unusual border you want us to cover next!",
-   "tags": [
-    "Vennbahn",
-    "Belgium",
-    "Germany",
-    "borders",
-    "geography",
-    "Treaty of Versailles",
-    "history",
-    "Europe",
-    "enclaves",
-    "map trivia",
-    "border anomalies",
-    "international borders",
-    "Eupen",
-    "Malmedy",
-    "railway history"
-   ],
-   "scenes": [
-    {
-     "cue": "A single German railway line",
-     "countries": [
-      "Belgium",
-      "Germany"
-     ],
-     "focus": {
-      "lat": 50.42,
-      "lon": 6.15,
-      "span": 1.5
-     },
-     "labels": [
-      {
-       "name": "Vennbahn",
-       "lat": 50.42,
-       "lon": 6.15
-      },
-      {
-       "name": "Belgium",
-       "lat": 50.5,
-       "lon": 4.46
-      },
-      {
-       "name": "Germany",
-       "lat": 51.16,
-       "lon": 10.45
-      }
-     ]
-    },
-    {
-     "cue": "five accidental islands of Germany",
-     "countries": [
-      "Belgium",
-      "Germany"
-     ],
-     "focus": {
-      "lat": 50.48,
-      "lon": 6.12,
-      "span": 0.4
-     },
-     "labels": [
-      {
-       "name": "Mützenich",
-       "lat": 50.55,
-       "lon": 6.21
-      },
-      {
-       "name": "Munsterbildchen",
-       "lat": 50.66,
-       "lon": 6.13
-      }
-     ]
-    },
-    {
-     "cue": "annexed a five meter wide strip",
-     "countries": [
-      "Belgium",
-      "Germany"
-     ],
-     "focus": {
-      "lat": 50.35,
-      "lon": 6.08,
-      "span": 0.8
-     },
-     "labels": [
-      {
-       "name": "Eupen",
-       "lat": 50.63,
-       "lon": 6.03
-      },
-      {
-       "name": "Malmedy",
-       "lat": 50.42,
-       "lon": 6.02
-      }
-     ]
-    },
-    {
-     "cue": "Like and subscribe to explore more",
-     "countries": [
-      "Belgium",
-      "Germany",
-      "Netherlands"
-     ],
-     "focus": {
-      "lat": 50.5,
-      "lon": 5.5,
-      "span": 4.0
-     },
-     "labels": [
-      {
-       "name": "Vennbahn Territory",
-       "lat": 50.42,
-       "lon": 6.15
-      }
-     ]
-    }
-   ],
-   "topic": "Vennbahn: a railway that moved a border",
-   "map": {
-    "cue": "A single German railway line",
-    "countries": [
-     "Belgium",
-     "Germany"
-    ],
-    "focus": {
-     "lat": 50.42,
-     "lon": 6.15,
-     "span": 1.5
-    },
-    "labels": [
-     {
-      "name": "Vennbahn",
-      "lat": 50.42,
-      "lon": 6.15
-     },
-     {
-      "name": "Belgium",
-      "lat": 50.5,
-      "lon": 4.46
-     },
-     {
-      "name": "Germany",
-      "lat": 51.16,
-      "lon": 10.45
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Borders_of_Belgium"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -333,6 +177,11 @@
    "topic": "Why Canada and Denmark now share a land border",
    "date": "2026-12-28",
    "video_id": "Ezin73GnXY4"
+  },
+  {
+   "topic": "Vennbahn: a railway that moved a border",
+   "date": "2026-12-28",
+   "video_id": "IQIHy-rnV2M"
   }
  ]
 }
