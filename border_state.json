@@ -15,131 +15,6 @@
  ],
  "queue": [
   {
-   "title": "The British Rock Guarding the Mediterranean",
-   "thumb_words": "British Gibraltar Border",
-   "text": "This tiny British territory in Spain controls half the world's trade. Captured by an Anglo-Dutch fleet in seventeen hundred and four, Gibraltar guards the narrow exit from the Mediterranean Sea into the Atlantic Ocean. Though Spain still asserts a claim to the land, Gibraltarians overwhelmingly rejected Spanish sovereignty in referendums. Recently, a new treaty removed border controls entirely. Want more border secrets? Like this map mystery and subscribe for more.",
-   "description": "Discover the fascinating history and geopolitical significance of Gibraltar, a British Overseas Territory located near the southern tip of the Iberian Peninsula. Spanning just 6.8 square kilometers, this strategic outcrop has been a point of contention in Anglo-Spanish relations for centuries since its capture during the War of the Spanish Succession. \n\nFrom its ancient reputation as one of the Pillars of Hercules to its vital role as a naval base during major world conflicts, Gibraltar controls the narrow entrance to the Mediterranean Sea where half the world's seaborne trade passes. Explore how its unique economy, local Llanito culture, and recent post-Brexit treaties continue to shape this remarkable limestone rock.\n\nWhy did thousands of Spanish inhabitants leave the town in seventeen hundred and four, and how does this tiny territory manage its modern borders today?",
-   "tags": [
-    "Gibraltar",
-    "Strange Borders",
-    "British Overseas Territory",
-    "Iberian Peninsula",
-    "Strait of Gibraltar",
-    "Spain",
-    "Mediterranean Sea",
-    "Rock of Gibraltar",
-    "Treaty of Utrecht",
-    "Brexit",
-    "Schengen Agreement",
-    "European Union",
-    "History",
-    "Geography",
-    "Pillars of Hercules"
-   ],
-   "scenes": [
-    {
-     "cue": "This tiny British territory in Spain",
-     "countries": [
-      "Spain",
-      "United Kingdom"
-     ],
-     "focus": {
-      "lat": 36.14,
-      "lon": -5.35,
-      "span": 8.0
-     },
-     "labels": [
-      {
-       "name": "Gibraltar",
-       "lat": 36.1408,
-       "lon": -5.3536
-      }
-     ]
-    },
-    {
-     "cue": "controls half the world's trade",
-     "countries": [
-      "Spain",
-      "Morocco"
-     ],
-     "focus": {
-      "lat": 35.97,
-      "lon": -5.6,
-      "span": 3.0
-     },
-     "labels": [
-      {
-       "name": "Strait of Gibraltar",
-       "lat": 35.95,
-       "lon": -5.6
-      }
-     ]
-    },
-    {
-     "cue": "Gibraltarians overwhelmingly rejected Spanish sovereignty",
-     "countries": [
-      "Spain",
-      "United Kingdom"
-     ],
-     "focus": {
-      "lat": 36.15,
-      "lon": -5.35,
-      "span": 0.4
-     },
-     "labels": [
-      {
-       "name": "Gibraltar-Spain Border",
-       "lat": 36.153,
-       "lon": -5.347
-      }
-     ]
-    },
-    {
-     "cue": "new treaty removed border controls",
-     "countries": [
-      "Spain",
-      "United Kingdom"
-     ],
-     "focus": {
-      "lat": 36.14,
-      "lon": -5.35,
-      "span": 1.5
-     },
-     "labels": [
-      {
-       "name": "Bay of Gibraltar",
-       "lat": 36.15,
-       "lon": -5.38
-      }
-     ]
-    }
-   ],
-   "topic": "Gibraltar",
-   "map": {
-    "cue": "This tiny British territory in Spain",
-    "countries": [
-     "Spain",
-     "United Kingdom"
-    ],
-    "focus": {
-     "lat": 36.14,
-     "lon": -5.35,
-     "span": 8.0
-    },
-    "labels": [
-     {
-      "name": "Gibraltar",
-      "lat": 36.1408,
-      "lon": -5.3536
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Chief_Minister_of_Gibraltar",
-    "https://en.wikipedia.org/wiki/Gibraltar"
-   ]
-  },
-  {
    "title": "Spain's African Border Crisis",
    "thumb_words": "Spain's African Border",
    "text": "Did you know the European Union has a land border in Africa? Spain's autonomous city of Ceuta on the north coast of Africa saw eighty thousand people illegally cross from Morocco. This sudden surge overwhelmed local facilities and sparked an international political crisis. Morocco's high youth unemployment and severe drought pushed young migrants to swim around the breakwaters into European territory. Prime Minister Sánchez faced massive protests and pressure from European Union leaders. Like and subscribe to explore strange borders now!",
@@ -423,6 +298,11 @@
    "topic": "Why Papua New Guinea's island is cut in half",
    "date": "2026-12-27",
    "video_id": "6XSvRjRn7K8"
+  },
+  {
+   "topic": "Gibraltar",
+   "date": "2026-12-28",
+   "video_id": "o2-i9b_aJmY"
   }
  ]
 }
