@@ -75,45 +75,9 @@ def geo(res):
     return _geo[res]
 
 
-ALIASES = {
-    "usa": "united states of america", "united states": "united states of america",
-    "uk": "united kingdom", "czech republic": "czechia", "gambia": "the gambia",
-    "east timor": "east timor", "timor-leste": "east timor",
-    "drc": "democratic republic of the congo",
-    # Gemini sometimes mistakes a US state for a country in map metadata.
-    "alabama": "united states of america", "alaska": "united states of america",
-    "arizona": "united states of america", "arkansas": "united states of america",
-    "california": "united states of america", "colorado": "united states of america",
-    "connecticut": "united states of america", "delaware": "united states of america",
-    "florida": "united states of america", "georgia": "united states of america",
-    "hawaii": "united states of america", "idaho": "united states of america",
-    "illinois": "united states of america", "indiana": "united states of america",
-    "iowa": "united states of america", "kansas": "united states of america",
-    "kentucky": "united states of america", "louisiana": "united states of america",
-    "maine": "united states of america", "maryland": "united states of america",
-    "massachusetts": "united states of america", "michigan": "united states of america",
-    "minnesota": "united states of america", "mississippi": "united states of america",
-    "missouri": "united states of america", "montana": "united states of america",
-    "nebraska": "united states of america", "nevada": "united states of america",
-    "new hampshire": "united states of america", "new jersey": "united states of america",
-    "new mexico": "united states of america", "new york": "united states of america",
-    "north carolina": "united states of america", "north dakota": "united states of america",
-    "ohio": "united states of america", "oklahoma": "united states of america",
-    "oregon": "united states of america", "pennsylvania": "united states of america",
-    "rhode island": "united states of america", "south carolina": "united states of america",
-    "south dakota": "united states of america", "tennessee": "united states of america",
-    "texas": "united states of america", "utah": "united states of america",
-    "vermont": "united states of america", "virginia": "united states of america",
-    "washington": "united states of america", "west virginia": "united states of america",
-    "wisconsin": "united states of america", "wyoming": "united states of america",
-    # Canadian provinces and territories are part of Canada, not separate countries.
-    "ontario": "canada", "quebec": "canada", "québec": "canada",
-    "manitoba": "canada", "saskatchewan": "canada", "alberta": "canada",
-    "british columbia": "canada", "nova scotia": "canada",
-    "new brunswick": "canada", "newfoundland and labrador": "canada",
-    "prince edward island": "canada", "northwest territories": "canada",
-    "nunavut": "canada", "yukon": "canada"
-}
+ALIASES = {"usa": "united states of america", "united states": "united states of america",
+           "uk": "united kingdom", "czech republic": "czechia", "gambia": "the gambia",
+           "east timor": "east timor", "timor-leste": "east timor", "drc": "democratic republic of the congo"}
 
 
 def find(name, res):
@@ -427,6 +391,26 @@ Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thu
                 errors.append(f"Section {index} must start with a map shot.")
         return errors
 
+    def reject_non_country_map_labels(items, thumbnail_map=None):
+        """Reject a topic if Gemini labels a state/province or unknown place as a country."""
+        candidates = []
+        for section_index, section_item in enumerate(items, start=1):
+            for shot_index, shot in enumerate(section_item.get("shots", []), start=1):
+                if isinstance(shot, dict) and shot.get("type") == "map":
+                    candidates.append((f"section {section_index}, shot {shot_index}", shot))
+        if isinstance(thumbnail_map, dict):
+            candidates.append(("thumbnail map", thumbnail_map))
+        for location, map_item in candidates:
+            countries = map_item.get("countries", [])
+            if not isinstance(countries, list) or not countries:
+                raise RuntimeError(f"Topic rejected: {location} has no valid country list.")
+            invalid = [str(name) for name in countries if not find(name, "50m")]
+            if invalid:
+                raise RuntimeError(
+                    f"Topic rejected: {location} lists non-country/unknown map labels as countries: "
+                    + ", ".join(invalid)
+                )
+
     errors = visual_plan_errors(sections)
     if errors:
         print("Repairing incomplete long-video visual plan:", "; ".join(errors[:8]), flush=True)
@@ -451,6 +435,7 @@ REQUIREMENTS:
         errors = visual_plan_errors(sections)
         if errors:
             raise RuntimeError("Visual-plan repair failed: " + "; ".join(errors[:6]))
+    reject_non_country_map_labels(sections, job.get("thumb_map"))
     edit = bot.gemini(f"""You are a strict fact checker and editor. {STYLE}
 Remove or fix every claim not supported by SOURCES. Make stiff sentences sound spoken. Keep counts and lengths.
 SOURCES: {src}
@@ -798,17 +783,27 @@ def run_long(state):
     job["attempts"] = job.get("attempts", 0) + 1
     L.yaz(job_file, job)
     if "sections" not in job:
-        topic = pick_topic(state)
-        for attempt in range(3):
+        # A bad topic/map plan is discarded completely. Move to a different
+        # topic instead of trying to reinterpret a state/province as a country.
+        last_error = None
+        for attempt in range(8):
+            topic = pick_topic(state)
             try:
-                job.update(write_script(topic))
+                print(f"Long-video topic candidate {attempt + 1}/8: {topic}", flush=True)
+                generated = write_script(topic)
+                job.update(generated)
                 break
             except Exception as exc:
-                print(f"Script attempt {attempt + 1}/3 failed: {exc}")
+                last_error = exc
+                print(f"Topic rejected ({topic}): {type(exc).__name__}: {exc}", flush=True)
+                skipped = state.setdefault("skipped", [])
+                if topic not in skipped:
+                    skipped.append(topic)
+                L.yaz(STATE, state)
         else:
             job["topic"] = topic
             L.yaz(job_file, job)
-            raise RuntimeError("Could not write a script")
+            raise RuntimeError(f"Could not write a valid script after 8 different topics. Last error: {last_error}")
         L.yaz(job_file, job)
     parts = []
     for i, part in enumerate(job["sections"]):
