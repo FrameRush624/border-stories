@@ -15,155 +15,6 @@
  ],
  "queue": [
   {
-   "title": "Why Canada and Denmark Now Share a Land Border",
-   "thumb_words": "New Land Border",
-   "text": "Canada and Denmark surprisingly share a direct land border now! After a historic trade war sparked an unprecedented boycott of the United States in early 2025, Canadians radically shifted their travel and buying habits. With ninety-one percent of Canadians wanting to rely less on America, millions cancelled their Florida vacations and boycotted US products entirely. This dramatic economic and cultural pivot ultimately redefined international relations. Like and subscribe to explore more strange borders today!",
-   "description": "In the context of the 2025 United States trade war with Canada, a massive boycott of American consumer products and travel began across Canada. Polling indicated that ninety-one percent of Canadians preferred to rely less on the US rather than repair the relationship, marking an unprecedented shift in attitude. Canadians heavily replaced US goods, stopped traveling south, and turned toward domestic alternatives or international destinations in Europe and Asia.\n\nThis economic pivot reflects deep changes in modern geopolitical alliances and cross-border commerce. Beyond consumer boycotts, trade restrictions and shifting tourism patterns have fundamentally altered how nations interact in North America. What drives neighboring countries to suddenly reevaluate their deepest economic ties, and how do these commercial shifts reshape global maps?",
-   "tags": [
-    "Canada",
-    "Denmark",
-    "geography",
-    "borders",
-    "trade war",
-    "boycott",
-    "US politics",
-    "travel",
-    "economy",
-    "North America",
-    "global news",
-    "mapping",
-    "international relations",
-    "geopolitics",
-    "current events"
-   ],
-   "scenes": [
-    {
-     "cue": "Canada and Denmark surprisingly share",
-     "countries": [
-      "Canada",
-      "Denmark"
-     ],
-     "focus": {
-      "lat": 60.0,
-      "lon": -95.0,
-      "span": 60.0
-     },
-     "labels": [
-      {
-       "name": "Canada",
-       "lat": 56.13,
-       "lon": -106.34
-      },
-      {
-       "name": "Denmark",
-       "lat": 56.26,
-       "lon": 9.5
-      }
-     ],
-     "lat": 60.0,
-     "lon": -95.0
-    },
-    {
-     "cue": "historic trade war sparked an",
-     "countries": [
-      "Canada",
-      "United States"
-     ],
-     "focus": {
-      "lat": 45.0,
-      "lon": -85.0,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "United States",
-       "lat": 37.09,
-       "lon": -95.71
-      }
-     ],
-     "lat": 45.0,
-     "lon": -85.0
-    },
-    {
-     "cue": "millions cancelled their Florida vacations",
-     "countries": [
-      "United States"
-     ],
-     "focus": {
-      "lat": 27.66,
-      "lon": -81.51,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Florida",
-       "lat": 27.66,
-       "lon": -81.51
-      }
-     ],
-     "lat": 27.66,
-     "lon": -81.51
-    },
-    {
-     "cue": "Like and subscribe to explore",
-     "countries": [
-      "Canada",
-      "Denmark"
-     ],
-     "focus": {
-      "lat": 60.0,
-      "lon": -40.0,
-      "span": 40.0
-     },
-     "labels": [
-      {
-       "name": "Canada",
-       "lat": 56.13,
-       "lon": -106.34
-      },
-      {
-       "name": "Denmark",
-       "lat": 56.26,
-       "lon": 9.5
-      }
-     ],
-     "lat": 60.0,
-     "lon": -40.0
-    }
-   ],
-   "topic": "Why Canada and Denmark now share a land border",
-   "map": {
-    "cue": "Canada and Denmark surprisingly share",
-    "countries": [
-     "Canada",
-     "Denmark"
-    ],
-    "focus": {
-     "lat": 60.0,
-     "lon": -95.0,
-     "span": 60.0
-    },
-    "labels": [
-     {
-      "name": "Canada",
-      "lat": 56.13,
-      "lon": -106.34
-     },
-     {
-      "name": "Denmark",
-      "lat": 56.26,
-      "lon": 9.5
-     }
-    ],
-    "lat": 60.0,
-    "lon": -95.0
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025%E2%80%932026_Canadian_boycott_of_the_United_States",
-    "https://en.wikipedia.org/wiki/Border_control"
-   ]
-  },
-  {
    "title": "How a Railway Moved a Border",
    "thumb_words": "Railway Moves Border",
    "text": "A single German railway line created five accidental islands of Germany inside Belgium. After World War One, the Treaty of Versailles transferred Eupen and Malmedy to Belgium. To keep the Vennbahn railway entirely in Belgian territory, authorities annexed a five meter wide strip of land around it. This bizarre transfer sliced German land completely in half, leaving isolated enclaves. Like and subscribe to explore more strange borders.",
@@ -477,6 +328,11 @@
    "topic": "The Korean border at the 38th parallel",
    "date": "2026-12-28",
    "video_id": "t_y1BD34_yU"
+  },
+  {
+   "topic": "Why Canada and Denmark now share a land border",
+   "date": "2026-12-28",
+   "video_id": "Ezin73GnXY4"
   }
  ]
 }
