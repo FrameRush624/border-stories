@@ -13,148 +13,7 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [
-  {
-   "title": "Spain's African Border Crisis",
-   "thumb_words": "Spain's African Border",
-   "text": "Did you know the European Union has a land border in Africa? Spain's autonomous city of Ceuta on the north coast of Africa saw eighty thousand people illegally cross from Morocco. This sudden surge overwhelmed local facilities and sparked an international political crisis. Morocco's high youth unemployment and severe drought pushed young migrants to swim around the breakwaters into European territory. Prime Minister Sánchez faced massive protests and pressure from European Union leaders. Like and subscribe to explore strange borders now!",
-   "description": "Discover the geopolitics of Ceuta and Melilla, Spain's autonomous cities on the North African coast that form the European Union's only external land borders in Africa. Explore how a massive migration wave in July 2026 overwhelmed local reception facilities, leading to a diplomatic and political crisis involving Spain, Morocco, and the European Union. Learn about the historical background of these contested territories, the impact of Morocco's socio-economic conditions and climate change, and the controversies surrounding Spain's migration policies. Why do these tiny Spanish enclaves remain flashpoints for migration into Europe?",
-   "tags": [
-    "Ceuta",
-    "Melilla",
-    "Spain",
-    "Morocco",
-    "North Africa",
-    "European Union",
-    "Schengen Area",
-    "migration crisis",
-    "border control",
-    "geography",
-    "African borders",
-    "Pedro Sanchez",
-    "Frontex",
-    "Strait of Gibraltar",
-    "international relations"
-   ],
-   "scenes": [
-    {
-     "cue": "European Union has a land border",
-     "countries": [
-      "Spain",
-      "Morocco"
-     ],
-     "focus": {
-      "lat": 35.8894,
-      "lon": -5.3213,
-      "span": 5.0
-     },
-     "labels": [
-      {
-       "name": "Ceuta",
-       "lat": 35.8894,
-       "lon": -5.3213
-      },
-      {
-       "name": "Melilla",
-       "lat": 35.2923,
-       "lon": -2.9381
-      }
-     ]
-    },
-    {
-     "cue": "autonomous city of Ceuta on the",
-     "countries": [
-      "Spain",
-      "Morocco"
-     ],
-     "focus": {
-      "lat": 35.8894,
-      "lon": -5.3213,
-      "span": 0.5
-     },
-     "labels": [
-      {
-       "name": "Ceuta",
-       "lat": 35.8894,
-       "lon": -5.3213
-      }
-     ]
-    },
-    {
-     "cue": "swim around the breakwaters into",
-     "countries": [
-      "Spain",
-      "Morocco"
-     ],
-     "focus": {
-      "lat": 35.8985,
-      "lon": -5.3056,
-      "span": 0.1
-     },
-     "labels": [
-      {
-       "name": "Tarajal Breakwater",
-       "lat": 35.885,
-       "lon": -5.34
-      }
-     ]
-    },
-    {
-     "cue": "Like and subscribe to explore",
-     "countries": [
-      "Spain",
-      "Morocco"
-     ],
-     "focus": {
-      "lat": 35.5,
-      "lon": -4.0,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Ceuta",
-       "lat": 35.8894,
-       "lon": -5.3213
-      },
-      {
-       "name": "Melilla",
-       "lat": 35.2923,
-       "lon": -2.9381
-      }
-     ]
-    }
-   ],
-   "topic": "Ceuta and Melilla",
-   "map": {
-    "cue": "European Union has a land border",
-    "countries": [
-     "Spain",
-     "Morocco"
-    ],
-    "focus": {
-     "lat": 35.8894,
-     "lon": -5.3213,
-     "span": 5.0
-    },
-    "labels": [
-     {
-      "name": "Ceuta",
-      "lat": 35.8894,
-      "lon": -5.3213
-     },
-     {
-      "name": "Melilla",
-      "lat": 35.2923,
-      "lon": -2.9381
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/2026_Ceuta_migrant_crisis",
-    "https://en.wikipedia.org/wiki/Ceuta"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -303,6 +162,11 @@
    "topic": "Gibraltar",
    "date": "2026-12-28",
    "video_id": "o2-i9b_aJmY"
+  },
+  {
+   "topic": "Ceuta and Melilla",
+   "date": "2026-12-28",
+   "video_id": "LuHOC-snk7I"
   }
  ]
 }
