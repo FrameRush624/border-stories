@@ -381,16 +381,12 @@ Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thu
             shots = section_item.get("shots", [])
             if not section_text:
                 errors.append(f"Section {index} has no narration.")
-            if not isinstance(shots, list) or not 5 <= len(shots) <= 7:
-                errors.append(f"Section {index} must contain 5-7 visual shots.")
+            if not isinstance(shots, list) or len(shots) != 5:
+                errors.append(f"Section {index} must contain exactly 5 visual shots.")
                 continue
             for shot_index, shot in enumerate(shots, start=1):
                 if not isinstance(shot, dict):
                     errors.append(f"Section {index}, shot {shot_index} is not an object.")
-                    continue
-                cue = str(shot.get("cue", "")).strip()
-                if not 4 <= len(cue.split()) <= 12 or cue.lower() not in section_text.lower():
-                    errors.append(f"Section {index}, shot {shot_index} needs an exact 4-12 word narration cue.")
             if shots and (not isinstance(shots[0], dict) or shots[0].get("type") != "map"):
                 errors.append(f"Section {index} must start with a map shot.")
         return errors
@@ -407,8 +403,8 @@ DRAFT:
 REQUIREMENTS:
 - Return one complete JSON object with title, thumb_words, thumb_map, description, tags, and exactly 8 sections.
 - Preserve each section heading and narration text. If a section is missing, create only the missing section using source-supported facts.
-- Every section must have 5-7 visual shots.
-- Every shot must be an object with a cue copied exactly from its own section narration, 4-12 words long.
+- Every section must have exactly 5 visual shots.
+- Every shot must be an object. Include a cue if possible; the program will synchronize cues locally.
 - The first shot of every section must be a map with valid countries, focus (lat, lon, span), and labels.
 - Other shots may be a map or a specific relevant archival image query.
 - Do not return markdown fences or commentary. Return valid JSON only.
@@ -429,11 +425,24 @@ Return JSON {{"sections":["..."]}}""")
         raise RuntimeError("Fact check did not return every section")
     for item, value in zip(sections, fixed):
         item["text"] = str(value).strip()
+    # Rebuild exact narration cues locally after fact-check editing. This
+    # prevents imperfect model-generated cues from discarding a good script.
+    def synchronize_visual_cues(section_item):
+        narration = str(section_item.get("text", "")).strip()
+        tokens = list(re.finditer(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)?", narration))
+        shots = section_item.get("shots", [])
+        if len(tokens) < 5 or not isinstance(shots, list) or len(shots) != 5:
+            raise RuntimeError("Cannot synchronize visual cues: narration or five-shot plan is incomplete.")
+        max_start = max(0, len(tokens) - 6)
+        for index, shot in enumerate(shots):
+            start = round(index * max_start / max(len(shots) - 1, 1))
+            end = min(start + 6, len(tokens))
+            if end - start < 4:
+                start = max(0, end - 4)
+            shot["cue"] = narration[tokens[start].start():tokens[end - 1].end()]
+
     for section_item in sections:
-        text_lower = str(section_item.get("text", "")).lower()
-        for shot in section_item.get("shots", []):
-            if str(shot.get("cue", "")).lower() not in text_lower:
-                raise RuntimeError("Editor changed a visual cue; regenerate for safe synchronization")
+        synchronize_visual_cues(section_item)
     section_counts = [len(str(s.get("text", "")).split()) for s in sections]
     if any(words < 40 for words in section_counts):
         raise RuntimeError(f"Section is too short to be meaningful: {section_counts}")
