@@ -13,7 +13,272 @@
    "date": "2026-12-25"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Tannu Tuva: The Country That Vanished",
+   "thumb_words": "VANISHED COUNTRY",
+   "text": "How did Tannu Tuva vanish after gaining independence? This remote territory in Central Asia spent centuries ruled by Mongol regimes and China's Qing dynasty. Slow Russian colonization during the nineteenth century shifted the balance entirely. By the twentieth century, the region was controlled by the Russian Empire and the Soviet Union, before finally joining the Russian Federation in 1992. Today, its borders remain unchanged. Want more lost borders? Like this map mystery and subscribe for more.",
+   "description": "Explore the fascinating history of Tannu Tuva, a territory that transitioned through Mongol suzerainty, Qing dynasty rule, and Russian influence before joining the Russian Federation in 1992. Discover how centuries of shifting control shaped this remote Central Asian region and left its borders virtually unmodified. What other hidden border changes shaped modern Asia? Dive into the surprising history of vanished nations and forgotten frontiers.",
+   "tags": [
+    "Tannu Tuva",
+    "Tuva",
+    "vanished countries",
+    "geography",
+    "history",
+    "Russia",
+    "Soviet Union",
+    "Qing dynasty",
+    "Mongol rule",
+    "Central Asia",
+    "borders",
+    "map history",
+    "strange borders",
+    "lost nations",
+    "Siberia"
+   ],
+   "scenes": [
+    {
+     "cue": "How did Tannu Tuva vanish",
+     "countries": [
+      "Russia",
+      "Mongolia",
+      "China"
+     ],
+     "focus": {
+      "lat": 51.7,
+      "lon": 94.4,
+      "span": 25
+     },
+     "labels": [
+      {
+       "name": "Tuva",
+       "lat": 51.7,
+       "lon": 94.4
+      }
+     ]
+    },
+    {
+     "cue": "This remote territory in Central Asia",
+     "countries": [
+      "Russia",
+      "Mongolia"
+     ],
+     "focus": {
+      "lat": 51.7,
+      "lon": 94.4,
+      "span": 8
+     },
+     "labels": [
+      {
+       "name": "Tannu Uriankhai",
+       "lat": 51.0,
+       "lon": 93.0
+      }
+     ]
+    },
+    {
+     "cue": "Slow Russian colonization during the nineteenth century",
+     "countries": [
+      "Russia"
+     ],
+     "focus": {
+      "lat": 53.0,
+      "lon": 95.0,
+      "span": 12
+     },
+     "labels": [
+      {
+       "name": "Sayan Mountains",
+       "lat": 52.0,
+       "lon": 96.0
+      }
+     ]
+    },
+    {
+     "cue": "joining the Russian Federation in 1992",
+     "countries": [
+      "Russia"
+     ],
+     "focus": {
+      "lat": 51.7,
+      "lon": 94.4,
+      "span": 10
+     },
+     "labels": [
+      {
+       "name": "Kyzyl",
+       "lat": 51.7,
+       "lon": 94.4
+      }
+     ]
+    }
+   ],
+   "topic": "Tannu Tuva: a country that vanished",
+   "map": {
+    "cue": "How did Tannu Tuva vanish",
+    "countries": [
+     "Russia",
+     "Mongolia",
+     "China"
+    ],
+    "focus": {
+     "lat": 51.7,
+     "lon": 94.4,
+     "span": 25
+    },
+    "labels": [
+     {
+      "name": "Tuva",
+      "lat": 51.7,
+      "lon": 94.4
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/1911_Revolution",
+    "https://en.wikipedia.org/wiki/History_of_Tuva"
+   ]
+  },
+  {
+   "title": "The Forgotten Delaware Wedge Boundary Mystery",
+   "thumb_words": "The Delaware Wedge",
+   "text": "How did a surveying blunder leave a tiny 1-square-mile tract belonging to nobody? This mysterious sliver called the Wedge sits right where Delaware, Maryland, and Pennsylvania meet. Eighteenth-century surveying flaws caused the confusion, leaving the land claimed by multiple colonies. Pennsylvania wanted it because it fell outside the twelve-mile circle, while Delaware argued it belonged south of the compromise line. Jurisdiction was finally resolved in 1921 when the states agreed. Like this border mystery and subscribe for more!",
+   "description": "Discover the fascinating history of the Delaware Wedge, a tiny 1.068-square-mile tract of land caught in a decades-long border dispute between Delaware, Pennsylvania, and Maryland.\n\nCreated by shortcomings in 18th-century surveying techniques, this patch of land became a jurisdictional puzzle. William Penn's charter and early colonial grants relied on poorly-charted geography, specifically miscalculating the distance from New Castle to the 40th parallel. For generations, both Pennsylvania and Delaware laid claim to the territory based on competing interpretations of the Mason-Dixon line and the Twelve-Mile Circle.\n\nIt wasn't until 1921 that the border dispute was officially settled, granting full ownership to Delaware. Today, roads like Route 896 cross right through this quirky tripoint area.\n\nWhy do you think colonial surveyors struggled so much with accurate mapping?",
+   "tags": [
+    "Delaware Wedge",
+    "Strange Borders",
+    "Mason Dixon Line",
+    "Delaware history",
+    "Pennsylvania borders",
+    "Maryland history",
+    "geography facts",
+    "border disputes",
+    "historical anomalies",
+    "surveying errors",
+    "tripoint",
+    "Mechanicsville Delaware",
+    "colonial history",
+    "map oddities"
+   ],
+   "scenes": [
+    {
+     "cue": "This mysterious sliver called the Wedge",
+     "countries": [
+      "United States"
+     ],
+     "focus": {
+      "lat": 39.8,
+      "lon": -75.7,
+      "span": 4
+     },
+     "labels": [
+      {
+       "name": "The Wedge",
+       "lat": 39.82,
+       "lon": -75.72
+      }
+     ]
+    },
+    {
+     "cue": "leaving the land claimed by multiple colonies",
+     "countries": [
+      "United States"
+     ],
+     "focus": {
+      "lat": 39.75,
+      "lon": -75.6,
+      "span": 1.5
+     },
+     "labels": [
+      {
+       "name": "Delaware",
+       "lat": 39.6,
+       "lon": -75.5
+      },
+      {
+       "name": "Pennsylvania",
+       "lat": 39.9,
+       "lon": -75.5
+      },
+      {
+       "name": "Maryland",
+       "lat": 39.5,
+       "lon": -76.0
+      }
+     ]
+    },
+    {
+     "cue": "Pennsylvania wanted it because it fell outside",
+     "countries": [
+      "United States"
+     ],
+     "focus": {
+      "lat": 39.83,
+      "lon": -75.71,
+      "span": 0.5
+     },
+     "labels": [
+      {
+       "name": "Top of The Wedge Line",
+       "lat": 39.83,
+       "lon": -75.72
+      },
+      {
+       "name": "Arc Line",
+       "lat": 39.8,
+       "lon": -75.71
+      }
+     ]
+    },
+    {
+     "cue": "",
+     "countries": [
+      "United States"
+     ],
+     "focus": {
+      "lat": 39.82,
+      "lon": -75.72,
+      "span": 0.2
+     },
+     "labels": [
+      {
+       "name": "The Wedge",
+       "lat": 39.82,
+       "lon": -75.72
+      },
+      {
+       "name": "Mechanicsville",
+       "lat": 39.81,
+       "lon": -75.73
+      }
+     ]
+    }
+   ],
+   "topic": "Neutral Moresnet",
+   "map": {
+    "cue": "This mysterious sliver called the Wedge",
+    "countries": [
+     "United States"
+    ],
+    "focus": {
+     "lat": 39.8,
+     "lon": -75.7,
+     "span": 4
+    },
+    "labels": [
+     {
+      "name": "The Wedge",
+      "lat": 39.82,
+      "lon": -75.72
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arnold_Timoth%C3%A9e_de_Lasaulx",
+    "https://en.wikipedia.org/wiki/Delaware_Wedge"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands"
  ],
@@ -182,6 +447,11 @@
    "topic": "Vennbahn: a railway that moved a border",
    "date": "2026-12-28",
    "video_id": "IQIHy-rnV2M"
+  },
+  {
+   "topic": "Sealand",
+   "date": "2026-12-28",
+   "video_id": "0zbaVdrHLSY"
   }
  ]
 }
