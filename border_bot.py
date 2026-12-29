@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import random
 import shutil
 import subprocess
 import sys
@@ -572,12 +573,42 @@ def gemini_with_retry(prompt, topic, attempts=3):
 
 def make_independent_shorts(state):
     """Create three standalone Shorts independently of the long-video pipeline."""
-    used = {str(x.get("topic", "")).strip() for x in state.get("short_history", [])}
-    used.update(str(x.get("topic", "")).strip() for x in state.get("queue", []))
-    used.update(str(x.get("topic", "")).strip() for x in state.get("history", []))
-    topics = [topic for topic in TOPICS if topic not in used]
+    short_history = [
+        str(x.get("topic", "")).strip()
+        for x in state.get("short_history", [])
+        if str(x.get("topic", "")).strip()
+    ]
+    queued = {
+        str(x.get("topic", "")).strip()
+        for x in state.get("queue", [])
+        if str(x.get("topic", "")).strip()
+    }
+    used_shorts = set(short_history) | queued
+
+    # Long-video history must not consume the independent Shorts topic pool.
+    topics = [topic for topic in TOPICS if topic not in used_shorts]
     if len(topics) < 3:
-        raise RuntimeError("Not enough unused independent Shorts topics")
+        # The finite topic list is reusable: recycle older Shorts subjects,
+        # while protecting the most recent 12 and anything already queued.
+        recent = set(short_history[-12:])
+        recycled = [
+            topic for topic in TOPICS
+            if topic not in queued and topic not in recent and topic not in topics
+        ]
+        topics.extend(recycled)
+        print(
+            f"Shorts topic pool low; recycling older topics. "
+            f"Fresh={len([t for t in TOPICS if t not in used_shorts])}, "
+            f"available={len(topics)}",
+            flush=True,
+        )
+
+    if len(topics) < 3:
+        # Final safety net: do not crash because the topic catalog is finite.
+        topics = [topic for topic in TOPICS if topic not in queued]
+    random.shuffle(topics)
+    if not topics:
+        raise RuntimeError("Shorts topic catalog is empty; add entries to TOPICS.")
 
     output = []
     for topic in topics:
