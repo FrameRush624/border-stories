@@ -19,7 +19,224 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Why Nuclear Energy Isn't Renewable",
+   "thumb_words": "Not Renewable",
+   "text": "Nuclear power provides massive electricity capacity worldwide, yet it is never classified as renewable energy. That is because nuclear power relies entirely on nonrenewable fuel sources. By strict definition, true renewable energy requires an endless natural resource replenished on a human timescale, like solar and wind power. While nuclear plants generate clean electricity efficiently, their finite fuel prevents them from joining solar panels and wind turbines in the renewable category. Like this map mystery and subscribe for more.",
+   "description": "Discover why nuclear energy is excluded from renewable energy classifications despite its clean generation. This short explores the strict definitions distinguishing endless natural resources like solar, wind, and geothermal power from finite nuclear fuel dependencies. Learn how modern energy systems operate and why technological efficiency shapes global electricity capacity today.\n\nStrange Borders brings you the fascinating physical geography, infrastructure, and technical facts behind our modern world. From renewable energy grids to geological wonders, we uncover the precise details that shape countries and resources globally. Subscribe for more surprising stories hidden across the map.",
+   "tags": [
+    "renewable energy",
+    "nuclear power",
+    "solar energy",
+    "wind power",
+    "green energy",
+    "geothermal power",
+    "bioenergy",
+    "electricity capacity",
+    "energy infrastructure",
+    "natural resources",
+    "global energy",
+    "energy sources",
+    "power generation",
+    "science history",
+    "geography stories"
+   ],
+   "scenes": [
+    {
+     "cue": "Nuclear power provides massive",
+     "countries": [],
+     "focus": {
+      "lat": 46.2276,
+      "lon": 2.2137,
+      "span": 25
+     },
+     "labels": [
+      {
+       "name": "Nuclear Plant",
+       "lat": 46.2276,
+       "lon": 2.2137
+      }
+     ]
+    },
+    {
+     "cue": "relies entirely on nonrenewable",
+     "countries": [],
+     "focus": {
+      "lat": 51.1657,
+      "lon": 10.4515,
+      "span": 20
+     },
+     "labels": [
+      {
+       "name": "Uranium Depository",
+       "lat": 51.1657,
+       "lon": 10.4515
+      }
+     ]
+    },
+    {
+     "cue": "true renewable energy requires",
+     "countries": [],
+     "focus": {
+      "lat": 9.145,
+      "lon": 40.4897,
+      "span": 30
+     },
+     "labels": [
+      {
+       "name": "Solar Farm",
+       "lat": 9.145,
+       "lon": 40.4897
+      }
+     ]
+    },
+    {
+     "cue": "Subscribe to Strange Borders",
+     "countries": [],
+     "focus": {
+      "lat": 0.0,
+      "lon": 0.0,
+      "span": 80
+     },
+     "labels": [
+      {
+       "name": "Global Energy Grid",
+       "lat": 0.0,
+       "lon": 0.0
+      }
+     ]
+    }
+   ],
+   "topic": "How the Great Rift Valley is splitting Africa into a brand new ocean basin",
+   "map": {
+    "cue": "Nuclear power provides massive",
+    "countries": [],
+    "focus": {
+     "lat": 46.2276,
+     "lon": 2.2137,
+     "span": 25
+    },
+    "labels": [
+     {
+      "name": "Nuclear Plant",
+      "lat": 46.2276,
+      "lon": 2.2137
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Renewable_energy"
+   ]
+  },
+  {
+   "title": "Antarctica's Ice-Free Dry Valleys",
+   "thumb_words": "Dry Valleys Antarctica",
+   "text": "Antarctica holds the McMurdo Dry Valleys, where zero ice sits on the ground despite freezing polar temperatures. Glaciers originally carved these depressions through ice erosion. Now, katabatic winds blast down the mountains at extreme speeds, evaporating all moisture before it can form snow or liquid water. These winds strip the landscape completely bare. Like this map mystery and subscribe for more.",
+   "description": "Discover the McMurdo Dry Valleys in Antarctica, an extraordinary polar landscape that defies normal climate expectations. Despite the freezing temperatures of the Antarctic continent, these valleys remain entirely ice-free. Glaciers originally carved these depressions into the landscape through long-term erosion. Today, ferocious katabatic winds rush down the mountain slopes, evaporating all moisture instantly and preventing any accumulation of snow or ice.\n\nStrange Borders explores the fascinating physical geography, historical maps, and lesser-known stories hidden across the globe. Join us as we examine how natural forces shape our world in unexpected ways, from polar deserts to hidden geographic anomalies. Subscribe for more expert breakdowns of earth's most unique locations.",
+   "tags": [
+    "Antarctica",
+    "Dry Valleys",
+    "McMurdo Dry Valleys",
+    "polar climate",
+    "geography",
+    "physical geography",
+    "glaciers",
+    "erosion",
+    "katabatic winds",
+    "extreme geography",
+    "earth science",
+    "natural wonders",
+    "Strange Borders"
+   ],
+   "scenes": [
+    {
+     "cue": "Antarctica holds the McMurdo Dry Valleys",
+     "countries": [],
+     "focus": {
+      "lat": -77.5,
+      "lon": 162.5,
+      "span": 10
+     },
+     "labels": [
+      {
+       "name": "McMurdo Dry Valleys",
+       "lat": -77.5,
+       "lon": 162.5
+      }
+     ]
+    },
+    {
+     "cue": "Glaciers originally carved these depressions",
+     "countries": [],
+     "focus": {
+      "lat": -77.6,
+      "lon": 161.8,
+      "span": 5
+     },
+     "labels": [
+      {
+       "name": "Glacial Valleys",
+       "lat": -77.6,
+       "lon": 161.8
+      }
+     ]
+    },
+    {
+     "cue": "katabatic winds blast down the mountains",
+     "countries": [],
+     "focus": {
+      "lat": -77.4,
+      "lon": 162.0,
+      "span": 6
+     },
+     "labels": [
+      {
+       "name": "Katabatic Winds",
+       "lat": -77.4,
+       "lon": 162.0
+      }
+     ]
+    },
+    {
+     "cue": "strip the landscape completely bare",
+     "countries": [],
+     "focus": {
+      "lat": -77.5,
+      "lon": 162.5,
+      "span": 8
+     },
+     "labels": [
+      {
+       "name": "Ice-Free Terrain",
+       "lat": -77.5,
+       "lon": 162.5
+      }
+     ]
+    }
+   ],
+   "topic": "How the dry valleys of Antarctica defy every rule of polar climate geography",
+   "map": {
+    "cue": "Antarctica holds the McMurdo Dry Valleys",
+    "countries": [],
+    "focus": {
+     "lat": -77.5,
+     "lon": 162.5,
+     "span": 10
+    },
+    "labels": [
+     {
+      "name": "McMurdo Dry Valleys",
+      "lat": -77.5,
+      "lon": 162.5
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Valley"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -230,6 +447,11 @@
    "topic": "The Danakil Depression: Why this volcanic landscape is the closest thing to an alien planet",
    "date": "2026-12-29",
    "video_id": "0a5_v0gdpYk"
+  },
+  {
+   "topic": "How Lake Victoria creates its own daily weather system and giant thunderstorms",
+   "date": "2026-12-29",
+   "video_id": "S11BD--PO5M"
   }
  ]
 }
