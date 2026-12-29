@@ -1,0 +1,50 @@
+{
+  "project_id": "guantanamo_special_2026",
+  "title": "The American Base Cuba Wants Back",
+  "subtitle": "Why the United States Still Controls Guantanamo Bay",
+  "target_runtime_seconds": {
+    "min": 600,
+    "max": 720
+  },
+  "long_video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "short": {
+    "width": 1080,
+    "height": 1920,
+    "target_seconds": 55
+  },
+  "voice": {
+    "provider": "edge-tts",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+5%",
+    "fallback_allowed": false
+  },
+  "palette": {
+    "ocean": "#0D1B30",
+    "land": "#364458",
+    "lease_boundary": "#FFDE28"
+  },
+  "rules": {
+    "upload_only_after_both_renders_pass": true,
+    "do_not_touch_daily_queue_or_history": true,
+    "no_news_or_war_footage": true,
+    "all_assets_require_source_and_license": true,
+    "use_word_boundary_timestamps": true,
+    "guantanamo_is_not_the_dec_28_2026_strike_target": true
+  },
+  "chapters": [
+    "A Piece of America Inside Cuba",
+    "The War That Opened the Door",
+    "The Platt Amendment and the Price of Independence",
+    "The Agreement That Never Really Ended",
+    "1934: The Clause That Kept Guantanamo Alive",
+    "Fidel Castro, the Revolution and the Uncollected Rent",
+    "The Cold War Comes to the Bay",
+    "From Naval Station to Detention Controversy",
+    "Obama, Trump and the Unfinished Future",
+    "Who Really Controls Guantanamo?"
+  ]
+}
