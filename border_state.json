@@ -19,115 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "Antarctica's Ice-Free Dry Valleys",
-   "thumb_words": "Dry Valleys Antarctica",
-   "text": "Antarctica holds the McMurdo Dry Valleys, where zero ice sits on the ground despite freezing polar temperatures. Glaciers originally carved these depressions through ice erosion. Now, katabatic winds blast down the mountains at extreme speeds, evaporating all moisture before it can form snow or liquid water. These winds strip the landscape completely bare. Like this map mystery and subscribe for more.",
-   "description": "Discover the McMurdo Dry Valleys in Antarctica, an extraordinary polar landscape that defies normal climate expectations. Despite the freezing temperatures of the Antarctic continent, these valleys remain entirely ice-free. Glaciers originally carved these depressions into the landscape through long-term erosion. Today, ferocious katabatic winds rush down the mountain slopes, evaporating all moisture instantly and preventing any accumulation of snow or ice.\n\nStrange Borders explores the fascinating physical geography, historical maps, and lesser-known stories hidden across the globe. Join us as we examine how natural forces shape our world in unexpected ways, from polar deserts to hidden geographic anomalies. Subscribe for more expert breakdowns of earth's most unique locations.",
-   "tags": [
-    "Antarctica",
-    "Dry Valleys",
-    "McMurdo Dry Valleys",
-    "polar climate",
-    "geography",
-    "physical geography",
-    "glaciers",
-    "erosion",
-    "katabatic winds",
-    "extreme geography",
-    "earth science",
-    "natural wonders",
-    "Strange Borders"
-   ],
-   "scenes": [
-    {
-     "cue": "Antarctica holds the McMurdo Dry Valleys",
-     "countries": [],
-     "focus": {
-      "lat": -77.5,
-      "lon": 162.5,
-      "span": 10
-     },
-     "labels": [
-      {
-       "name": "McMurdo Dry Valleys",
-       "lat": -77.5,
-       "lon": 162.5
-      }
-     ]
-    },
-    {
-     "cue": "Glaciers originally carved these depressions",
-     "countries": [],
-     "focus": {
-      "lat": -77.6,
-      "lon": 161.8,
-      "span": 5
-     },
-     "labels": [
-      {
-       "name": "Glacial Valleys",
-       "lat": -77.6,
-       "lon": 161.8
-      }
-     ]
-    },
-    {
-     "cue": "katabatic winds blast down the mountains",
-     "countries": [],
-     "focus": {
-      "lat": -77.4,
-      "lon": 162.0,
-      "span": 6
-     },
-     "labels": [
-      {
-       "name": "Katabatic Winds",
-       "lat": -77.4,
-       "lon": 162.0
-      }
-     ]
-    },
-    {
-     "cue": "strip the landscape completely bare",
-     "countries": [],
-     "focus": {
-      "lat": -77.5,
-      "lon": 162.5,
-      "span": 8
-     },
-     "labels": [
-      {
-       "name": "Ice-Free Terrain",
-       "lat": -77.5,
-       "lon": 162.5
-      }
-     ]
-    }
-   ],
-   "topic": "How the dry valleys of Antarctica defy every rule of polar climate geography",
-   "map": {
-    "cue": "Antarctica holds the McMurdo Dry Valleys",
-    "countries": [],
-    "focus": {
-     "lat": -77.5,
-     "lon": 162.5,
-     "span": 10
-    },
-    "labels": [
-     {
-      "name": "McMurdo Dry Valleys",
-      "lat": -77.5,
-      "lon": 162.5
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Valley"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -348,6 +240,11 @@
    "topic": "How the Great Rift Valley is splitting Africa into a brand new ocean basin",
    "date": "2026-12-29",
    "video_id": "Ghh3nQqWz7s"
+  },
+  {
+   "topic": "How the dry valleys of Antarctica defy every rule of polar climate geography",
+   "date": "2026-12-29",
+   "video_id": "oSffE_L915k"
   }
  ]
 }
