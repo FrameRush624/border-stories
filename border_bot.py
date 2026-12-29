@@ -557,64 +557,64 @@ Return JSON:
 "text":"75-85 word narration","description":"3-4 useful English paragraphs, 500-1000 characters, factual context and a natural question; no links and no keyword stuffing",
 "tags":["12-18 specific English tags"],
 "scenes":[{{"cue":"exact 3-7 word narration phrase","countries":["..."],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"...","lat":0,"lon":0}}]}}]}}""")
-        narration = str(item.get("text", "")).strip()
-        scenes = item.get("scenes", [])
-        if not item.get("title") or not narration:
-            raise RuntimeError(f"Gemini returned an incomplete Short (missing title or narration): {topic}")
-
-        # Quality targets are advisory, not fatal: one imperfect hook must never
-        # cancel the whole Shorts batch.
-        words = len(narration.split())
-        if not 75 <= words <= 95:
-            print(f"Short length warning for {topic}: {words} words (target 75-85); continuing.", flush=True)
-
-        sentences = re.split(r"(?<=[.!?])\s+", narration)
-        opening = sentences[0] if sentences else narration
-        if len(opening.split()) > 12:
-            print(f"Hook warning for {topic}: {len(opening.split())} words (target <=12); continuing.", flush=True)
-
-        # Enforce a short like+subscribe CTA by repairing it, rather than failing.
-        final_line = sentences[-1].strip() if sentences else ""
-        has_cta = re.search(r"\blike\b", final_line, re.I) and re.search(r"\bsubscribe\b", final_line, re.I)
-        if not has_cta or not 6 <= len(final_line.split()) <= 10:
-            cta = "Like this map mystery and subscribe for more."
-            narration = " ".join(sentences[:-1]).strip()
-            item["text"] = (narration + " " + cta).strip() if narration else cta
-            print(f"CTA repaired automatically for {topic}.", flush=True)
-        else:
-            item["text"] = narration
-
-        # Keep four visual beats. If Gemini returns fewer, safely reuse the
-        # available map plans with varied zoom instead of aborting generation.
-        scenes = [scene for scene in scenes if isinstance(scene, dict)]
-        if not scenes:
-            fallback_scene = item.get("map") if isinstance(item.get("map"), dict) else {}
-            scenes = [fallback_scene]
-        if len(scenes) < 4:
-            print(f"Scene warning for {topic}: received {len(scenes)}; filling to four.", flush=True)
-            base_scenes = list(scenes)
-            while len(scenes) < 4:
-                clone = dict(base_scenes[len(scenes) % len(base_scenes)])
-                focus = dict(clone.get("focus") or {})
-                if focus:
-                    focus["span"] = float(focus.get("span", 20) or 20) * (1.0 + 0.18 * len(scenes))
-                    clone["focus"] = focus
-                clone["cue"] = ""
-                scenes.append(clone)
-        if len(scenes) > 4:
-            scenes = scenes[:4]
-        for scene in scenes:
-            cue = str(scene.get("cue", "")).strip()
-            if cue and (not 3 <= len(cue.split()) <= 7 or cue.lower() not in item["text"].lower()):
-                print(f"Scene cue warning for {topic}: cue not found in narration; using even timing.", flush=True)
-                scene["cue"] = ""
-        item["scenes"] = scenes
-        item["topic"] = topic
-        item["map"] = scenes[0]
-        item["sources"] = links
-        output.append(item)
-        if len(output) >= 3:
-            break
+            narration = str(item.get("text", "")).strip()
+            scenes = item.get("scenes", [])
+            if not item.get("title") or not narration:
+                raise RuntimeError(f"Gemini returned an incomplete Short (missing title or narration): {topic}")
+    
+            # Quality targets are advisory, not fatal: one imperfect hook must never
+            # cancel the whole Shorts batch.
+            words = len(narration.split())
+            if not 75 <= words <= 95:
+                print(f"Short length warning for {topic}: {words} words (target 75-85); continuing.", flush=True)
+    
+            sentences = re.split(r"(?<=[.!?])\s+", narration)
+            opening = sentences[0] if sentences else narration
+            if len(opening.split()) > 12:
+                print(f"Hook warning for {topic}: {len(opening.split())} words (target <=12); continuing.", flush=True)
+    
+            # Enforce a short like+subscribe CTA by repairing it, rather than failing.
+            final_line = sentences[-1].strip() if sentences else ""
+            has_cta = re.search(r"\blike\b", final_line, re.I) and re.search(r"\bsubscribe\b", final_line, re.I)
+            if not has_cta or not 6 <= len(final_line.split()) <= 10:
+                cta = "Like this map mystery and subscribe for more."
+                narration = " ".join(sentences[:-1]).strip()
+                item["text"] = (narration + " " + cta).strip() if narration else cta
+                print(f"CTA repaired automatically for {topic}.", flush=True)
+            else:
+                item["text"] = narration
+    
+            # Keep four visual beats. If Gemini returns fewer, safely reuse the
+            # available map plans with varied zoom instead of aborting generation.
+            scenes = [scene for scene in scenes if isinstance(scene, dict)]
+            if not scenes:
+                fallback_scene = item.get("map") if isinstance(item.get("map"), dict) else {}
+                scenes = [fallback_scene]
+            if len(scenes) < 4:
+                print(f"Scene warning for {topic}: received {len(scenes)}; filling to four.", flush=True)
+                base_scenes = list(scenes)
+                while len(scenes) < 4:
+                    clone = dict(base_scenes[len(scenes) % len(base_scenes)])
+                    focus = dict(clone.get("focus") or {})
+                    if focus:
+                        focus["span"] = float(focus.get("span", 20) or 20) * (1.0 + 0.18 * len(scenes))
+                        clone["focus"] = focus
+                    clone["cue"] = ""
+                    scenes.append(clone)
+            if len(scenes) > 4:
+                scenes = scenes[:4]
+            for scene in scenes:
+                cue = str(scene.get("cue", "")).strip()
+                if cue and (not 3 <= len(cue.split()) <= 7 or cue.lower() not in item["text"].lower()):
+                    print(f"Scene cue warning for {topic}: cue not found in narration; using even timing.", flush=True)
+                    scene["cue"] = ""
+            item["scenes"] = scenes
+            item["topic"] = topic
+            item["map"] = scenes[0]
+            item["sources"] = links
+            output.append(item)
+            if len(output) >= 3:
+                break
         except Exception as exc:
             print(f"Short generation failed for {topic}; moving to the next topic: {type(exc).__name__}: {exc}", flush=True)
             continue
