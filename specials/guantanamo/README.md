@@ -34,3 +34,12 @@ Files are written to `work_guantanamo/`:
 
 ## Editorial note
 The current renderer uses Wikimedia Commons image search with a generated map fallback. Review the actual image choices and map labels before publication. The Guantanamo lease perimeter is not represented as a surveyed legal boundary: the map marks the bay's location only. The December 2026 Havana strikes are not represented as strikes on Guantanamo.
+
+## Run from GitHub on a phone
+
+1. Open the repository's **Actions** tab.
+2. Select **Guantanamo Documentary Preview**.
+3. Tap **Run workflow**, keep the `main` branch selected, then confirm.
+4. Open the completed run and download the `guantanamo-documentary-preview` artifact.
+
+This workflow is preview-only: it never uploads either video to YouTube. The artifact contains the long video, its thumbnail, the companion Short and its cover. GitHub keeps the artifact for 7 days.
