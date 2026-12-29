@@ -19,136 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "The Free City That Belonged to No One",
-   "thumb_words": "The Free City",
-   "text": "Between 1920 and 1939, the Free City of Danzig was a sovereign city-state that belonged to neither Germany nor Poland. Created by the Treaty of Versailles, this Baltic Sea port was governed by the League of Nations while bound to an imposed union with Poland. Because the local population was predominantly German, tensions ran high. To secure its economic access, Poland built a brand new port nearby at Gdynia. Like this forgotten border story? Like this map mystery and subscribe for more.",
-   "description": "The Free City of Danzig stands as one of the most unusual geopolitical anomalies of the interwar period. Established on November 15, 1920, under Article 100 of the Treaty of Versailles, the territory separated the Baltic Sea port of Danzig from both the Weimar Republic and the newly independent Polish Republic.\n\nWhile the League of Nations provided oversight and protection, Poland maintained control over the city-state's foreign policy, defense, customs, railways, and postal services. This forced administrative marriage created deep economic and political frictions, leading Poland to develop its own independent port at Gdynia starting in 1921.\n\nWhat other strange historical borders hidden on modern maps fascinate you the most?",
-   "tags": [
-    "Free City of Danzig",
-    "Gdansk history",
-    "Treaty of Versailles",
-    "League of Nations",
-    "Polish history",
-    "German history",
-    "interwar Europe",
-    "historical borders",
-    "Baltic ports",
-    "Gdynia port",
-    "Weimar Republic",
-    "geopolitical anomalies",
-    "European history",
-    "strange borders"
-   ],
-   "scenes": [
-    {
-     "cue": "Between 1920 and 1939",
-     "countries": [
-      "Poland",
-      "Germany"
-     ],
-     "focus": {
-      "lat": 54.352,
-      "lon": 18.646,
-      "span": 8
-     },
-     "labels": [
-      {
-       "name": "Danzig",
-       "lat": 54.352,
-       "lon": 18.646
-      }
-     ]
-    },
-    {
-     "cue": "Created by the Treaty of Versailles",
-     "countries": [
-      "Poland",
-      "Germany",
-      "France"
-     ],
-     "focus": {
-      "lat": 52.0,
-      "lon": 19.0,
-      "span": 15
-     },
-     "labels": [
-      {
-       "name": "Free City of Danzig",
-       "lat": 54.352,
-       "lon": 18.646
-      }
-     ]
-    },
-    {
-     "cue": "To secure its economic access",
-     "countries": [
-      "Poland"
-     ],
-     "focus": {
-      "lat": 54.518,
-      "lon": 18.53,
-      "span": 2
-     },
-     "labels": [
-      {
-       "name": "Gdynia",
-       "lat": 54.518,
-       "lon": 18.53
-      },
-      {
-       "name": "Danzig",
-       "lat": 54.352,
-       "lon": 18.646
-      }
-     ]
-    },
-    {
-     "cue": "Like this forgotten border story",
-     "countries": [
-      "Poland",
-      "Germany"
-     ],
-     "focus": {
-      "lat": 54.352,
-      "lon": 18.646,
-      "span": 10
-     },
-     "labels": [
-      {
-       "name": "Gdansk",
-       "lat": 54.352,
-       "lon": 18.646
-      }
-     ]
-    }
-   ],
-   "topic": "The Free City of Danzig",
-   "map": {
-    "cue": "Between 1920 and 1939",
-    "countries": [
-     "Poland",
-     "Germany"
-    ],
-    "focus": {
-     "lat": 54.352,
-     "lon": 18.646,
-     "span": 8
-    },
-    "labels": [
-     {
-      "name": "Danzig",
-      "lat": 54.352,
-      "lon": 18.646
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Free_City_of_Danzig"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -339,6 +210,11 @@
    "topic": "Cyprus and the Green Line",
    "date": "2026-12-29",
    "video_id": "lTtbZ3d5E2I"
+  },
+  {
+   "topic": "The Free City of Danzig",
+   "date": "2026-12-29",
+   "video_id": "vPCgAxYJy9Y"
   }
  ]
 }
