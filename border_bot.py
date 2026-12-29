@@ -737,6 +737,57 @@ def speak(value, path):
     )
 
 
+def build_short_tags(item):
+    """Build a relevant 15-20 tag set; never trust a sparse model tag list."""
+    raw = item.get("tags") or []
+    if isinstance(raw, str):
+        raw = re.split(r"[,;|]", raw)
+    if not isinstance(raw, list):
+        raw = []
+
+    topic = str(item.get("topic", ""))
+    title = str(item.get("title", ""))
+    candidates = list(raw)
+    candidates.extend([
+        title, topic,
+        "geography", "world geography", "geography facts",
+        "world borders", "border facts", "weird borders",
+        "strange borders", "map facts", "countries explained",
+        "geography explained", "history facts", "world history",
+        "country borders", "geopolitics", "educational shorts",
+        "YouTube Shorts",
+    ])
+
+    result = []
+    seen = set()
+    for value in candidates:
+        tag = re.sub(r"\s+", " ", str(value)).strip(" #,;|")
+        if not tag:
+            continue
+        key = tag.casefold()
+        if key in seen or len(tag) < 3:
+            continue
+        if sum(len(x) + 1 for x in result) + len(tag) > 480:
+            continue
+        seen.add(key)
+        result.append(tag[:100])
+        if len(result) >= 20:
+            break
+
+    for tag in [
+        "geography", "world geography", "geography facts", "world borders",
+        "border facts", "weird borders", "map facts", "geography explained",
+        "country borders", "world history", "educational shorts",
+        "YouTube Shorts", "Strange Borders", "geopolitics", "history facts",
+    ]:
+        if len(result) >= 15:
+            break
+        if tag.casefold() not in seen and sum(len(x) + 1 for x in result) + len(tag) <= 480:
+            seen.add(tag.casefold())
+            result.append(tag)
+    return result[:20]
+
+
 def upload(path, title, description, tags, cover):
     from googleapiclient.http import MediaFileUpload
 
@@ -1077,7 +1128,8 @@ def run_short(state):
     # Shorts are standalone uploads: never append a long-video link.
     description = description.replace("Full story:", "").strip()
     description += "\n\n#Shorts #geography #borders #maps"
-    tags = item.get("tags") or ["geography", "borders", "world borders", "maps", "history", "geography facts", "shorts"]
+    tags = build_short_tags(item)
+    print(f"Short SEO tags ({len(tags)}): {', '.join(tags)}", flush=True)
     video_id, _ = upload(final, item["title"], description, tags, cover)
     state["queue"].pop(0)
     state.setdefault("short_history", []).append({
