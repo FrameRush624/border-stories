@@ -519,6 +519,25 @@ Return JSON {{"sections":["..."]}}""")
 
 
 # ---------------------------------------------------------------- INDEPENDENT SHORTS
+def gemini_with_retry(prompt, topic, attempts=3):
+    """Retry temporary Gemini failures without losing the rest of a Shorts batch."""
+    delays = (5, 12)
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            return bot.gemini(prompt)
+        except Exception as exc:
+            last_error = exc
+            print(
+                f"Gemini Short retry {attempt + 1}/{attempts} for {topic}: "
+                f"{type(exc).__name__}: {exc}",
+                flush=True,
+            )
+            if attempt < attempts - 1:
+                time.sleep(delays[min(attempt, len(delays) - 1)])
+    raise RuntimeError(f"Gemini failed after {attempts} attempts for {topic}: {last_error}")
+
+
 def make_independent_shorts(state):
     """Create three standalone Shorts independently of the long-video pipeline."""
     used = {str(x.get("topic", "")).strip() for x in state.get("short_history", [])}
@@ -541,7 +560,7 @@ def make_independent_shorts(state):
             continue
         source_text = "\n---\n".join(sources)
         try:
-            item = bot.gemini(f"""Create ONE original, standalone YouTube Short for the English geography channel Strange Borders.
+            item = gemini_with_retry(f"""Create ONE original, standalone YouTube Short for the English geography channel Strange Borders.
 TOPIC: {topic}
 SOURCES (use only these facts; qualify disputed claims):
 {source_text}
@@ -618,8 +637,14 @@ Return JSON:
         except Exception as exc:
             print(f"Short generation failed for {topic}; moving to the next topic: {type(exc).__name__}: {exc}", flush=True)
             continue
+    if not output:
+        raise RuntimeError("No source-backed Shorts could be generated. All candidate topics failed; retry the workflow later.")
     if len(output) < 3:
-        raise RuntimeError(f"Only {len(output)} source-backed Shorts could be generated; need 3. Add verified topics or retry later.")
+        print(
+            f"Only {len(output)} Shorts are ready; continuing with the valid items. "
+            "The next run can fill the queue with additional topics.",
+            flush=True,
+        )
     return output
 
 # ---------------------------------------------------------------- AUDIO, UPLOAD
