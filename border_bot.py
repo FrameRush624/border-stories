@@ -1224,7 +1224,7 @@ def parse_guantanamo_sections(markdown):
     for index in range(1, len(chunks), 3):
         heading = chunks[index + 1].strip()
         body = chunks[index + 2].strip()
-        body = re.sub(r"(?m)^---+\\s*$", "", body).strip()
+        body = re.sub(r"(?m)^---+\s*$", "", body).strip()
         if not body:
             continue
         if heading.startswith("A PIECE"):
