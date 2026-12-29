@@ -571,45 +571,89 @@ def gemini_with_retry(prompt, topic, attempts=3):
     raise RuntimeError(f"Gemini failed after {attempts} attempts for {topic}: {last_error}")
 
 
-def make_independent_shorts(state):
-    """Create three standalone Shorts independently of the long-video pipeline."""
-    short_history = [
-        str(x.get("topic", "")).strip()
-        for x in state.get("short_history", [])
-        if str(x.get("topic", "")).strip()
-    ]
-    queued = {
-        str(x.get("topic", "")).strip()
-        for x in state.get("queue", [])
-        if str(x.get("topic", "")).strip()
-    }
-    used_shorts = set(short_history) | queued
+def normalize_topic_key(value):
+    return re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip()
 
-    # Long-video history must not consume the independent Shorts topic pool.
-    topics = [topic for topic in TOPICS if topic not in used_shorts]
+
+def discover_fresh_short_topics(state, needed=12):
+    """Discover genuinely new Shorts subjects and verify each has a source."""
+    used = []
+    for key in ("short_history", "history", "queue", "short_failed"):
+        for entry in state.get(key, []):
+            if isinstance(entry, dict):
+                used.extend(str(entry.get(field, "")).strip()
+                            for field in ("topic", "title") if entry.get(field))
+            elif isinstance(entry, str):
+                used.append(entry)
+    used_keys = {normalize_topic_key(x) for x in used}
+    used_keys.update(normalize_topic_key(x) for x in state.get("skipped", []) if x)
+    prompt = f"""You are the research editor for the English YouTube geography channel Strange Borders.
+Suggest {max(needed * 2, 20)} genuinely NEW and distinct Shorts topics about unusual borders, enclaves, exclaves, disputed boundaries, country shapes, geographic oddities and historical border changes.
+Each topic must have a specific, explainable story and reliable public documentation. Prefer topics with an English Wikipedia article.
+Never repeat or rephrase anything in this excluded list:
+{json.dumps(sorted(used), ensure_ascii=False)}
+Return JSON only: {{"topics":["specific topic 1","specific topic 2"]}}"""
+    result = gemini_with_retry(prompt, "fresh topic discovery", attempts=3)
+    if isinstance(result, str):
+        result = json.loads(result)
+    candidates = result.get("topics", []) if isinstance(result, dict) else []
+    fresh, seen = [], set(used_keys)
+    for candidate in candidates:
+        topic = re.sub(r"\s+", " ", str(candidate)).strip(" -•\t\r\n")
+        key = normalize_topic_key(topic)
+        if len(topic) < 8 or key in seen:
+            continue
+        seen.add(key)
+        source, link = wiki(topic)
+        if not source or not link:
+            print(f"Fresh topic rejected: no reliable source for {topic}", flush=True)
+            continue
+        fresh.append(topic)
+        print(f"Fresh source-backed topic added: {topic}", flush=True)
+        if len(fresh) >= needed:
+            break
+    return fresh
+
+
+def make_independent_shorts(state):
+    """Create three standalone Shorts using never-before-used topics only."""
+    used = []
+    for key in ("short_history", "history", "queue", "short_failed"):
+        for entry in state.get(key, []):
+            if isinstance(entry, dict):
+                used.extend(str(entry.get(field, "")).strip()
+                            for field in ("topic", "title") if entry.get(field))
+            elif isinstance(entry, str):
+                used.append(entry)
+    used_keys = {normalize_topic_key(x) for x in used}
+    used_keys.update(normalize_topic_key(x) for x in state.get("skipped", []) if x)
+
+    topics, seen = [], set(used_keys)
+    for candidate in TOPICS:
+        key = normalize_topic_key(candidate)
+        if key and key not in seen:
+            topics.append(candidate)
+            seen.add(key)
+
     if len(topics) < 3:
-        # The finite topic list is reusable: recycle older Shorts subjects,
-        # while protecting the most recent 12 and anything already queued.
-        recent = set(short_history[-12:])
-        recycled = [
-            topic for topic in TOPICS
-            if topic not in queued and topic not in recent and topic not in topics
-        ]
-        topics.extend(recycled)
         print(
-            f"Shorts topic pool low; recycling older topics. "
-            f"Fresh={len([t for t in TOPICS if t not in used_shorts])}, "
-            f"available={len(topics)}",
+            f"Only {len(topics)} unused built-in topics remain; discovering new topics. "
+            "Previously used topics will NOT be recycled.",
             flush=True,
         )
+        for candidate in discover_fresh_short_topics(state, needed=12):
+            key = normalize_topic_key(candidate)
+            if key not in seen:
+                topics.append(candidate)
+                seen.add(key)
 
     if len(topics) < 3:
-        # Final safety net: do not crash because the topic catalog is finite.
-        topics = [topic for topic in TOPICS if topic not in queued]
-    random.shuffle(topics)
-    if not topics:
-        raise RuntimeError("Shorts topic catalog is empty; add entries to TOPICS.")
+        raise RuntimeError(
+            f"Only {len(topics)} verified unused topics are available. "
+            "No old topics were reused; add fresh research topics or rerun discovery later."
+        )
 
+    random.shuffle(topics)
     output = []
     for topic in topics:
         sources, links = [], []
@@ -628,94 +672,53 @@ TOPIC: {topic}
 {STYLE}
 SOURCE MATERIAL (the ONLY authority for factual claims):
 {source_text}
-ANGLE: Find the single most surprising, clearly supported fact in these sources. Build the entire Short around explaining WHY it is true. If the sources do not support a clear and interesting explanation, do not invent one; return JSON with "reject_topic":true and "reject_reason".
-NARRATION — 75-85 spoken words total, including CTA:
-1) HOOK: first sentence, 6-10 words. Name the actual place/border immediately and state the surprising verified fact. No vague question or setup.
-2) SETUP: orient the viewer with one concrete geographic detail and explain what seems strange or contradictory.
-3) EXPLANATION: reveal the real historical, political or physical-geography cause. Use one or two precise facts from the sources; explain the connection in plain spoken English.
-4) PAYOFF: answer the hook directly with the consequence or detail that makes the story memorable.
-5) CTA: final sentence, 6-9 words, naturally asks viewers to like and subscribe. Example structure only: "Like this border mystery? Subscribe for more." Do not copy mechanically.
-QUALITY RULES:
-- Write for the ear, not the page: short-to-medium sentences, active verbs, natural contractions and clear transitions.
-- Every sentence must add a new verified fact or move the explanation forward. No filler, repeated claims, generic phrases or fake suspense.
-- Never invent a person, date, number, quote, motive, treaty, legal status or causal explanation. Qualify disputed claims.
-- The hook's promise MUST be fully answered before the CTA. Do not tease an answer the Short never gives.
-- It must stand alone. Never refer to a longer video, another episode or "in this video".
-VISUAL STORYBOARD — exactly 4 distinct map scenes in this order:
-1) geographic context; 2) close-up of the relevant border/place; 3) the geographic detail that explains the story; 4) final view that visually answers the hook.
-Each cue must be an exact 3-7 word phrase copied verbatim from the narration and must occur in chronological order. Use different useful map framings, not four copies of the same view. Use accurate coordinates. "countries" may contain only sovereign country names recognized by Natural Earth—never states, provinces, cities or regions. For a historic border, use today's sovereign countries and identify historic places in labels.
+Find the single most surprising supported fact and explain WHY it is true. If sources do not support a clear story, return JSON with "reject_topic":true and "reject_reason".
+Write 75-85 spoken words including CTA: immediate place-specific hook; geographic setup; verified cause; satisfying answer; final natural like-and-subscribe line.
+Use active, natural spoken English. No filler, repeated claims or invented dates, numbers, motives, quotes, legal status or causal links. The hook must be answered before the CTA.
+VISUALS: exactly 4 distinct map scenes in story order. Every cue is an exact 3-7 word phrase copied from narration. "countries" may contain only sovereign country names, never states, provinces, cities or regions.
 Map schema: {MAP_RULES}
-Return one valid JSON object only, no markdown or commentary:
-{{"title":"specific place name plus compelling accurate angle, max 60 characters","thumb_words":"2-4 punchy accurate words","text":"75-85 word finished narration","description":"3-4 useful factual paragraphs, 500-1000 characters, no links or keyword stuffing, end with a natural question","tags":["12-18 specific English tags"],"scenes":[{{"cue":"exact 3-7 word narration phrase","countries":["sovereign country names only"],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"specific place","lat":0,"lon":0}}]}}]}}""", topic)
+Return JSON only:
+{{"title":"specific accurate title, max 60 characters","thumb_words":"2-4 words","text":"75-85 word narration","description":"3-4 factual paragraphs, 500-1000 characters","tags":["12-18 specific tags"],"scenes":[{{"cue":"exact phrase","countries":["sovereign countries"],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"place","lat":0,"lon":0}}]}}]}}""", topic)
+            if not isinstance(item, dict) or item.get("reject_topic"):
+                print(f"Gemini rejected unsupported topic: {topic}", flush=True)
+                continue
             narration = str(item.get("text", "")).strip()
             scenes = item.get("scenes", [])
             if not item.get("title") or not narration:
-                raise RuntimeError(f"Gemini returned an incomplete Short (missing title or narration): {topic}")
-    
-            # Quality targets are advisory, not fatal: one imperfect hook must never
-            # cancel the whole Shorts batch.
-            words = len(narration.split())
-            if not 75 <= words <= 95:
-                print(f"Short length warning for {topic}: {words} words (target 75-85); continuing.", flush=True)
-    
+                raise RuntimeError(f"Gemini returned incomplete Short: {topic}")
             sentences = re.split(r"(?<=[.!?])\s+", narration)
-            opening = sentences[0] if sentences else narration
-            if len(opening.split()) > 12:
-                print(f"Hook warning for {topic}: {len(opening.split())} words (target <=12); continuing.", flush=True)
-    
-            # Enforce a short like+subscribe CTA by repairing it, rather than failing.
             final_line = sentences[-1].strip() if sentences else ""
             has_cta = re.search(r"\blike\b", final_line, re.I) and re.search(r"\bsubscribe\b", final_line, re.I)
             if not has_cta or not 6 <= len(final_line.split()) <= 10:
-                cta = "Like this map mystery and subscribe for more."
                 narration = " ".join(sentences[:-1]).strip()
-                item["text"] = (narration + " " + cta).strip() if narration else cta
-                print(f"CTA repaired automatically for {topic}.", flush=True)
+                item["text"] = (narration + " Like this map mystery and subscribe for more.").strip()
             else:
                 item["text"] = narration
-    
-            # Keep four visual beats. If Gemini returns fewer, safely reuse the
-            # available map plans with varied zoom instead of aborting generation.
-            scenes = [scene for scene in scenes if isinstance(scene, dict)]
+            scenes = [x for x in scenes if isinstance(x, dict)]
             if not scenes:
-                fallback_scene = item.get("map") if isinstance(item.get("map"), dict) else {}
-                scenes = [fallback_scene]
-            if len(scenes) < 4:
-                print(f"Scene warning for {topic}: received {len(scenes)}; filling to four.", flush=True)
-                base_scenes = list(scenes)
-                while len(scenes) < 4:
-                    clone = dict(base_scenes[len(scenes) % len(base_scenes)])
-                    focus = dict(clone.get("focus") or {})
-                    if focus:
-                        focus["span"] = float(focus.get("span", 20) or 20) * (1.0 + 0.18 * len(scenes))
-                        clone["focus"] = focus
-                    clone["cue"] = ""
-                    scenes.append(clone)
-            if len(scenes) > 4:
-                scenes = scenes[:4]
-            for scene in scenes:
-                cue = str(scene.get("cue", "")).strip()
-                if cue and (not 3 <= len(cue.split()) <= 7 or cue.lower() not in item["text"].lower()):
-                    print(f"Scene cue warning for {topic}: cue not found in narration; using even timing.", flush=True)
-                    scene["cue"] = ""
-            item["scenes"] = scenes
+                scenes = [item.get("map", {})]
+            while len(scenes) < 4:
+                clone = dict(scenes[len(scenes) % len(scenes)])
+                clone["cue"] = ""
+                focus = dict(clone.get("focus") or {})
+                if focus:
+                    focus["span"] = float(focus.get("span", 20) or 20) * 1.15
+                    clone["focus"] = focus
+                scenes.append(clone)
+            item["scenes"] = scenes[:4]
             item["topic"] = topic
-            item["map"] = scenes[0]
+            item["map"] = item["scenes"][0]
             item["sources"] = links
             output.append(item)
             if len(output) >= 3:
                 break
         except Exception as exc:
-            print(f"Short generation failed for {topic}; moving to the next topic: {type(exc).__name__}: {exc}", flush=True)
+            print(f"Short generation failed for NEW topic {topic}: {type(exc).__name__}: {exc}", flush=True)
             continue
     if not output:
-        raise RuntimeError("No source-backed Shorts could be generated. All candidate topics failed; retry the workflow later.")
+        raise RuntimeError("No source-backed NEW Shorts could be generated. No previous topics were reused.")
     if len(output) < 3:
-        print(
-            f"Only {len(output)} Shorts are ready; continuing with the valid items. "
-            "The next run can fill the queue with additional topics.",
-            flush=True,
-        )
+        print(f"Only {len(output)} new Shorts are ready; old topics were not reused.", flush=True)
     return output
 
 # ---------------------------------------------------------------- AUDIO, UPLOAD
