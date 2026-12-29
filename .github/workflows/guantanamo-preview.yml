@@ -1,0 +1,64 @@
+name: Guantanamo Documentary Preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guantanamo-preview
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render long documentary and companion Short
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-long.txt
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-long.txt
+
+      - name: Validate source and chapter parser
+        run: |
+          python -m py_compile border_bot.py bot.py long_bot.py
+          python - <<'PY'
+          from pathlib import Path
+          import border_bot
+          script = Path("specials/guantanamo/LONG_SCRIPT.md").read_text(encoding="utf-8")
+          sections = border_bot.parse_guantanamo_sections(script)
+          print(f"Validated {len(sections)} documentary chapters.")
+          assert len(sections) == 10
+          PY
+
+      - name: Render preview pair (no YouTube upload)
+        run: python border_bot.py guantanamo_pair
+
+      - name: Upload rendered video files
+        uses: actions/upload-artifact@v4
+        with:
+          name: guantanamo-documentary-preview
+          path: |
+            work_guantanamo/final.mp4
+            work_guantanamo/guantanamo_thumbnail.jpg
+            work_guantanamo/guantanamo_short.mp4
+            work_guantanamo/guantanamo_short_cover.jpg
+          if-no-files-found: error
+          retention-days: 7
