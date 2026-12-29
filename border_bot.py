@@ -592,22 +592,30 @@ def make_independent_shorts(state):
             continue
         source_text = "\n---\n".join(sources)
         try:
-            item = gemini_with_retry(f"""Create ONE original, standalone YouTube Short for the English geography channel Strange Borders.
+            item = gemini_with_retry(f"""You are the lead writer for Strange Borders. Create ONE excellent, standalone YouTube Short—not a summary or a list of facts.
 TOPIC: {topic}
-SOURCES (use only these facts; qualify disputed claims):
+{STYLE}
+SOURCE MATERIAL (the ONLY authority for factual claims):
 {source_text}
-Write a self-contained 75-85 word spoken narration designed for a 30-35 second YouTube Short.
-HOOK (0-2 seconds): the FIRST sentence must be 8-12 words maximum. Immediately name the actual place/border and reveal a surprising verified fact or sharp contradiction. A question, contradiction or striking fact is welcome; never use a vague question, greeting, title readout or encyclopedia definition.
-STORY (2-28 seconds): tell an active mini-story with a clear setup, mystery/conflict, verified cause and satisfying answer. Use short, natural spoken English, active verbs and concrete details. Every sentence adds a new fact or advances the story. No filler, repeated ideas or passive encyclopedia tone.
-CTA (final 2-2.5 seconds): the final sentence must be 6-10 words and explicitly ask viewers to LIKE and SUBSCRIBE. Make it sound connected to the story, not generic. The full narration remains 75-85 words including CTA.
-It must stand alone and must not refer to a longer video, another episode, or say "in this video".
-Create exactly 4 distinct map scenes in story order: (1) geographic context, (2) close-up, (3) the border/geographic detail that explains the mystery, (4) final view that visually answers the hook. Each scene must have a "cue" field containing an exact 3-7 word phrase copied verbatim from the narration; cue marks when that scene should appear. Use different useful map framings, not repeated zooms of the same view. Use accurate coordinates and current country names.
+ANGLE: Find the single most surprising, clearly supported fact in these sources. Build the entire Short around explaining WHY it is true. If the sources do not support a clear and interesting explanation, do not invent one; return JSON with "reject_topic":true and "reject_reason".
+NARRATION — 75-85 spoken words total, including CTA:
+1) HOOK: first sentence, 6-10 words. Name the actual place/border immediately and state the surprising verified fact. No vague question or setup.
+2) SETUP: orient the viewer with one concrete geographic detail and explain what seems strange or contradictory.
+3) EXPLANATION: reveal the real historical, political or physical-geography cause. Use one or two precise facts from the sources; explain the connection in plain spoken English.
+4) PAYOFF: answer the hook directly with the consequence or detail that makes the story memorable.
+5) CTA: final sentence, 6-9 words, naturally asks viewers to like and subscribe. Example structure only: "Like this border mystery? Subscribe for more." Do not copy mechanically.
+QUALITY RULES:
+- Write for the ear, not the page: short-to-medium sentences, active verbs, natural contractions and clear transitions.
+- Every sentence must add a new verified fact or move the explanation forward. No filler, repeated claims, generic phrases or fake suspense.
+- Never invent a person, date, number, quote, motive, treaty, legal status or causal explanation. Qualify disputed claims.
+- The hook's promise MUST be fully answered before the CTA. Do not tease an answer the Short never gives.
+- It must stand alone. Never refer to a longer video, another episode or "in this video".
+VISUAL STORYBOARD — exactly 4 distinct map scenes in this order:
+1) geographic context; 2) close-up of the relevant border/place; 3) the geographic detail that explains the story; 4) final view that visually answers the hook.
+Each cue must be an exact 3-7 word phrase copied verbatim from the narration and must occur in chronological order. Use different useful map framings, not four copies of the same view. Use accurate coordinates. "countries" may contain only sovereign country names recognized by Natural Earth—never states, provinces, cities or regions. For a historic border, use today's sovereign countries and identify historic places in labels.
 Map schema: {MAP_RULES}
-Return JSON:
-{{"title":"English title, max 60 characters","thumb_words":"2-4 short words",
-"text":"75-85 word narration","description":"3-4 useful English paragraphs, 500-1000 characters, factual context and a natural question; no links and no keyword stuffing",
-"tags":["12-18 specific English tags"],
-"scenes":[{{"cue":"exact 3-7 word narration phrase","countries":["..."],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"...","lat":0,"lon":0}}]}}]}}""")
+Return one valid JSON object only, no markdown or commentary:
+{{"title":"specific place name plus compelling accurate angle, max 60 characters","thumb_words":"2-4 punchy accurate words","text":"75-85 word finished narration","description":"3-4 useful factual paragraphs, 500-1000 characters, no links or keyword stuffing, end with a natural question","tags":["12-18 specific English tags"],"scenes":[{{"cue":"exact 3-7 word narration phrase","countries":["sovereign country names only"],"focus":{{"lat":0,"lon":0,"span":20}},"labels":[{{"name":"specific place","lat":0,"lon":0}}]}}]}}""")
             narration = str(item.get("text", "")).strip()
             scenes = item.get("scenes", [])
             if not item.get("title") or not narration:
