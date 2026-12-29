@@ -1181,11 +1181,168 @@ def run_short(state):
     bot.kapak_yukle(video_id, cover)
 
 
+
+# ---------------------------------------------------------------- ONE-OFF GUANTANAMO PAIR
+SPECIAL_STRICT_TTS = False
+
+def guantanamo_speak(value, path):
+    """Edge-only speech for this special: never silently change narrator."""
+    edge_delays = (8, 15, 30, 45)
+    last_error = None
+    for attempt, delay in enumerate(edge_delays, start=1):
+        try:
+            path.unlink(missing_ok=True)
+            words = asyncio.run(bot._edge(value, path))
+            if path.exists() and path.stat().st_size > 5000:
+                print("Guantanamo voice provider: Edge TTS / en-US-AndrewNeural", flush=True)
+                return words
+            raise RuntimeError("Edge TTS returned an empty or incomplete audio file")
+        except Exception as exc:
+            last_error = exc
+            path.unlink(missing_ok=True)
+            print(f"Guantanamo Edge TTS error ({attempt}/{len(edge_delays)}): {type(exc).__name__}: {exc}", flush=True)
+            if attempt < len(edge_delays):
+                time.sleep(delay)
+    raise RuntimeError(
+        "Guantanamo production stopped: required Edge TTS voice failed; "
+        f"no fallback voice is permitted. Last error: {type(last_error).__name__}: {last_error}"
+    )
+
+def guantanamo_shot(cue, query, focus_span=18):
+    return [
+        {"type": "image", "cue": cue, "query": query},
+        {"type": "map", "cue": cue, "countries": ["Cuba", "United States of America"],
+         "focus": {"lon": -78.7, "lat": 21.8, "span": focus_span},
+         "labels": [{"name": "GUANTANAMO BAY", "lon": -75.15, "lat": 19.9}]}
+    ]
+
+def parse_guantanamo_sections(markdown):
+    chunks = re.split(r"(?m)^## (\\d{2}) — (.+)$", markdown)
+    sections = []
+    for index in range(1, len(chunks), 3):
+        heading = chunks[index + 1].strip()
+        body = chunks[index + 2].strip()
+        body = re.sub(r"(?m)^---+\\s*$", "", body).strip()
+        if not body:
+            continue
+        if heading.startswith("A PIECE"):
+            shots = guantanamo_shot("American military base inside Cuba", "Guantanamo Bay naval station aerial view Cuba", 14)
+        elif heading.startswith("THE WAR"):
+            shots = guantanamo_shot("Spanish-American War in Cuba 1898", "Spanish American War Cuba 1898 historical photograph", 35)
+        elif heading.startswith("THE PLATT"):
+            shots = guantanamo_shot("Platt Amendment 1901", "Orville Platt senator portrait 1901 Platt Amendment document", 30)
+        elif heading.startswith("THE AGREEMENT"):
+            shots = guantanamo_shot("July 2 1903 lease agreement", "Guantanamo Bay 1903 lease treaty historical document", 14)
+        elif heading.startswith("1934"):
+            shots = guantanamo_shot("Article Three 1934 Treaty of Relations", "Franklin D Roosevelt 1934 portrait treaty document", 14)
+        elif heading.startswith("FIDEL"):
+            shots = guantanamo_shot("Fidel Castro Cuban Revolution 1959", "Fidel Castro Havana 1959 historical photograph", 22)
+        elif heading.startswith("THE COLD"):
+            shots = guantanamo_shot("Cuban Missile Crisis 1962", "Cuban Missile Crisis 1962 Cuba archival photograph", 30)
+        elif heading.startswith("FROM NAVAL"):
+            shots = guantanamo_shot("Guantanamo detention facility 2002", "Guantanamo Bay detention camp 2002 official photograph", 14)
+        elif heading.startswith("OBAMA"):
+            shots = guantanamo_shot("Barack Obama Raúl Castro 2016", "Barack Obama Raul Castro Havana 2016 official photograph", 30)
+        else:
+            shots = guantanamo_shot("Who controls Guantanamo Bay today", "Naval Station Guantanamo Bay aerial view", 14)
+        sections.append({"heading": heading.title(), "text": body, "shots": shots})
+    if len(sections) != 10:
+        raise RuntimeError(f"Expected 10 Guantanamo chapters, found {len(sections)}")
+    return sections
+
+def run_guantanamo_pair():
+    global WORK, SPECIAL_STRICT_TTS
+    WORK = Path("work_guantanamo")
+    L.WORK = WORK
+    WORK.mkdir(exist_ok=True)
+    SPECIAL_STRICT_TTS = True
+    bot.VOICE = "en-US-AndrewNeural"
+    bot.VOICE_RATE = "+5%"
+    root = Path("specials/guantanamo")
+    long_text = (root / "LONG_SCRIPT.md").read_text(encoding="utf-8")
+    short_text = (root / "SHORT_SCRIPT.md").read_text(encoding="utf-8")
+    sections = parse_guantanamo_sections(long_text)
+    print(f"Guantanamo: rendering {len(sections)} long-form chapters.", flush=True)
+
+    parts = []
+    for index, part in enumerate(sections):
+        parts.append(section(index, part))
+    final, total = L.birlestir(parts, "mysterious")
+    cover_map = {"countries": ["Cuba", "United States of America"],
+                 "focus": {"lon": -78.7, "lat": 21.8, "span": 14},
+                 "labels": [{"name": "GUANTANAMO BAY", "lon": -75.15, "lat": 19.9}]}
+    cover = WORK / "guantanamo_thumbnail.jpg"
+    thumbnail(cover_map, "CUBA WANTS IT BACK").save(cover, quality=92)
+    quality_check(final, cover)
+    if not 600 <= total <= 720:
+        raise RuntimeError(
+            f"Guantanamo long video is {total/60:.1f} minutes; required 10–12 minutes. "
+            "No upload performed. Shorten or expand the narration and rerun."
+        )
+
+    # Render the companion Short using the same approved narrator and visual language.
+    short_item = {
+        "title": "The American Base Cuba Wants Back",
+        "topic": "Guantanamo Bay",
+        "text": re.sub(r"(?m)^#.*$", "", short_text).strip(),
+        "description": "Why does the United States still operate a military base inside Cuba? The answer goes back to a lease signed in 1903.",
+        "tags": ["Guantanamo Bay", "Cuba", "United States", "history", "geography", "Strange Borders"]
+    }
+    short_voice = WORK / "guantanamo_short.mp3"
+    short_words = guantanamo_speak(short_item["text"], short_voice)
+    short_duration = max(1.0, bot.sure_al(short_voice) + 0.4)
+    short_map = {"countries": ["Cuba", "United States of America"],
+                 "focus": {"lon": -78.7, "lat": 21.8, "span": 14},
+                 "labels": [{"name": "GUANTANAMO BAY", "lon": -75.15, "lat": 19.9}]}
+    short_cover_img = thumbnail(short_map, "BASE INSIDE CUBA", 1080, 1920)
+    short_scene = WORK / "guantanamo_short_scene.mp4"
+    animate(short_map, short_scene, short_duration, 1080, 1920, cover=short_cover_img)
+    short_subs = WORK / "guantanamo_short.ass"
+    bot.altyazi_yaz(short_item["text"], "", short_duration, short_words, short_subs)
+    short_music = WORK / "guantanamo_short_music.mp3"
+    bot.prosedurel_muzik_uret(short_music, short_duration, "mysterious")
+    short_final = WORK / "guantanamo_short.mp4"
+    L.ff("-i", short_scene, "-i", short_voice, "-i", short_music, "-filter_complex",
+         f"[0:v]ass='{short_subs.resolve().as_posix()}'[v];[2:a]volume=0.4[m];"
+         "[1:a]aresample=44100,apad[s];[s][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
+         "-map", "[v]", "-map", "[a]", "-t", f"{short_duration:.2f}", *L.ENC,
+         "-c:a", "aac", "-movflags", "+faststart", short_final)
+    short_cover = WORK / "guantanamo_short_cover.jpg"
+    short_cover_img.save(short_cover, quality=90)
+    short_quality_check(short_final, short_cover)
+
+    print(f"PAIR READY: long={total/60:.2f} min; short={short_duration:.1f}s", flush=True)
+    print(f"Long preview: {final.resolve()}", flush=True)
+    print(f"Short preview: {short_final.resolve()}", flush=True)
+    if "--upload" not in sys.argv:
+        print("Preview-only mode. Add --upload to publish both after successful quality checks.", flush=True)
+        return
+
+    long_description = (
+        "The story of the United States military base at Guantanamo Bay, Cuba — from the 1898 war "
+        "and the Platt Amendment to the 1903 lease, the 1934 treaty and today's dispute.\\n\\n"
+        "Chapters:\\n" + "\\n".join(
+            f"{int(sum(bot.sure_al(p) for p in parts[:i])//60)}:{int(sum(bot.sure_al(p) for p in parts[:i])%60):02} {s['heading']}"
+            for i, s in enumerate(sections)
+        ) + "\\n\\nSources and further reading are listed in the project research dossier."
+    )
+    long_id, _ = upload(final, "The American Base Cuba Wants Back — Why the US Still Controls Guantanamo Bay",
+                        long_description, ["Guantanamo Bay", "Cuba", "United States", "history", "geopolitics", "Strange Borders"], cover)
+    short_description = short_item["description"] + f"\\n\\nWatch the full documentary: https://www.youtube.com/watch?v={long_id}\\n\\n#Shorts #Cuba #history #geography"
+    short_id, _ = upload(short_final, short_item["title"], short_description, build_short_tags(short_item), short_cover)
+    bot.kapak_yukle(long_id, cover)
+    bot.kapak_yukle(short_id, short_cover)
+    print(f"PAIR UPLOADED: long={long_id}; short={short_id}", flush=True)
+    SPECIAL_STRICT_TTS = False
+
 def main():
     WORK.mkdir(exist_ok=True)
     state = L.oku(STATE, {"history": [], "queue": [], "skipped": []})
     mode = sys.argv[1] if len(sys.argv) > 1 else "long"
-    (run_short if mode == "short" else run_long)(state)
+    if mode == "guantanamo_pair":
+        run_guantanamo_pair()
+    else:
+        (run_short if mode == "short" else run_long)(state)
 
 
 if __name__ == "__main__":
