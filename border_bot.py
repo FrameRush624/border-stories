@@ -89,6 +89,28 @@ def find(name, res):
     return []
 
 
+def invalid_job_map_countries(job):
+    """Return non-country/unknown labels in every map saved in a cached job."""
+    invalid = []
+    for section_index, section_item in enumerate(job.get("sections", []), start=1):
+        for shot_index, shot in enumerate(section_item.get("shots", []), start=1):
+            if not isinstance(shot, dict) or shot.get("type") != "map":
+                continue
+            countries = shot.get("countries", [])
+            if not isinstance(countries, list) or not countries:
+                invalid.append(f"section {section_index}, shot {shot_index}: empty country list")
+                continue
+            for name in countries:
+                if not find(name, "50m"):
+                    invalid.append(f"section {section_index}, shot {shot_index}: {name}")
+    thumb = job.get("thumb_map", {})
+    if isinstance(thumb, dict):
+        for name in thumb.get("countries", []):
+            if not find(name, "50m"):
+                invalid.append(f"thumbnail map: {name}")
+    return invalid
+
+
 def default_focus(names):
     boxes = []
     for n in names:
@@ -780,6 +802,26 @@ def run_long(state):
         shutil.rmtree(WORK, ignore_errors=True)
         WORK.mkdir()
         job = {}
+
+    # Revalidate cached jobs created before map checks were added. Never start
+    # rendering from a stale script that contains an invalid country label.
+    if job.get("sections"):
+        bad_maps = invalid_job_map_countries(job)
+        if bad_maps:
+            old_topic = job.get("topic", "unknown topic")
+            print(
+                f"Discarding cached topic '{old_topic}': invalid map country labels: "
+                + "; ".join(bad_maps[:12]),
+                flush=True,
+            )
+            skipped = state.setdefault("skipped", [])
+            if old_topic != "unknown topic" and old_topic not in skipped:
+                skipped.append(old_topic)
+            L.yaz(STATE, state)
+            shutil.rmtree(WORK, ignore_errors=True)
+            WORK.mkdir()
+            job = {}
+
     job["attempts"] = job.get("attempts", 0) + 1
     L.yaz(job_file, job)
     if "sections" not in job:
