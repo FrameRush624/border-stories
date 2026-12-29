@@ -19,7 +19,250 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Egypt's Desert Depression Project",
+   "thumb_words": "Flooding the Desert",
+   "text": "During the Western Desert campaign of World War II, British and Axis armies clashed just sixty-six miles from Alexandria at El Alamein. This rugged terrain anchored a massive natural basin plunging sixty feet below sea level known as the Qattara Depression. Engineers later proposed channeling Mediterranean seawater into this giant sinkhole. Evaporation would spin massive hydroelectric turbines and alter local weather patterns, transforming arid Egyptian sands into fertile microclimates. Like this map mystery and subscribe for more.",
+   "description": "During the Western Desert campaign of World War II, British and Axis armies clashed just sixty-six miles from Alexandria at El Alamein. This rugged terrain anchored a massive natural basin plunging sixty feet below sea level known as the Qattara Depression.\n\nEngineers later proposed channeling Mediterranean seawater into this giant sinkhole. Evaporation would spin massive hydroelectric turbines and alter local weather patterns, transforming arid Egyptian sands into fertile microclimates.\n\nStrange Borders explores the fascinating intersection of physical geography, world history, and ambitious human infrastructure projects that could permanently alter the map.",
+   "tags": [
+    "Qattara Depression",
+    "Egypt geography",
+    "World War II",
+    "El Alamein",
+    "Western Desert",
+    "North Africa",
+    "Mediterranean Sea",
+    "hydroelectric power",
+    "desert engineering",
+    "geography history",
+    "strange borders",
+    "map stories",
+    "Alexandria",
+    "military history"
+   ],
+   "scenes": [
+    {
+     "cue": "at El Alamein",
+     "countries": [
+      "Egypt"
+     ],
+     "focus": {
+      "lat": 30.84,
+      "lon": 28.95,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "El Alamein",
+       "lat": 30.84,
+       "lon": 28.95
+      }
+     ]
+    },
+    {
+     "cue": "Qattara Depression",
+     "countries": [
+      "Egypt"
+     ],
+     "focus": {
+      "lat": 29.58,
+      "lon": 27.38,
+      "span": 6.0
+     },
+     "labels": [
+      {
+       "name": "Qattara Depression",
+       "lat": 29.58,
+       "lon": 27.38
+      }
+     ]
+    },
+    {
+     "cue": "Mediterranean seawater",
+     "countries": [
+      "Egypt"
+     ],
+     "focus": {
+      "lat": 31.2,
+      "lon": 29.9,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Mediterranean Sea",
+       "lat": 31.5,
+       "lon": 29.0
+      }
+     ]
+    },
+    {
+     "cue": "fertile microclimates",
+     "countries": [
+      "Egypt"
+     ],
+     "focus": {
+      "lat": 29.5,
+      "lon": 28.0,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Qattara Basin",
+       "lat": 29.58,
+       "lon": 27.38
+      }
+     ]
+    }
+   ],
+   "topic": "How the Qattara Depression could transform Egypt's climate by flooding a desert with seawater",
+   "map": {
+    "cue": "at El Alamein",
+    "countries": [
+     "Egypt"
+    ],
+    "focus": {
+     "lat": 30.84,
+     "lon": 28.95,
+     "span": 8.0
+    },
+    "labels": [
+     {
+      "name": "El Alamein",
+      "lat": 30.84,
+      "lon": 28.95
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/First_Battle_of_El_Alamein"
+   ]
+  },
+  {
+   "title": "How Justinian's General Conquered North Africa",
+   "thumb_words": "Lost Empire Restored",
+   "text": "When Emperor Justinian sent his general Belisarius to conquer the Vandal Kingdom in North Africa in 533, the swift victory instantly restored Roman control over the western Mediterranean. This crucial military campaign secured vital territory and boosted the empire's annual revenue by over a million solidi. Justinian achieved his ambitious partial restoration of the western empire through brilliant generalship, reshaping Mediterranean geopolitics. Like this map mystery and subscribe for more.",
+   "description": "The reign of Eastern Roman Emperor Justinian I, from 527 to 565, marked one of the most ambitious periods of territorial recovery in imperial history. Known for his policy of renovatio imperii, or restoration of the empire, Justinian sought to reclaim the lost provinces of the Western Roman Empire.\n\nHis military campaigns began with the decisive conquest of the Vandal Kingdom in North Africa by his most trusted general, Belisarius. This swift victory re-established Roman authority across the North African coastline and opened the western Mediterranean to imperial shipping and trade.\n\nFollowing the North African campaign, Justinian's forces defeated the Ostrogoths, returning Italy, Rome, Sicily, and Dalmatia to imperial rule after decades of separation. Simultaneously, the praetorian prefect Liberius reclaimed the southern coast of the Iberian Peninsula, establishing the new province of Spania.\n\nThese coordinated military triumphs dramatically expanded the borders of the empire and generated an increase in annual state revenue of over a million solidi, funding further administrative and architectural projects in Constantinople.",
+   "tags": [
+    "Justinian I",
+    "Roman Empire",
+    "North Africa",
+    "Belisarius",
+    "Vandal Kingdom",
+    "Mediterranean history",
+    "Byzantine history",
+    "ancient Rome",
+    "military history",
+    "world history",
+    "historical geography",
+    "Ostrogoths",
+    "renovatio imperii",
+    "Roman provinces",
+    "strange borders"
+   ],
+   "scenes": [
+    {
+     "cue": "conquer the Vandal Kingdom",
+     "countries": [
+      "Tunisia",
+      "Libya"
+     ],
+     "focus": {
+      "lat": 34.0,
+      "lon": 10.0,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Carthage",
+       "lat": 36.85,
+       "lon": 10.32
+      }
+     ]
+    },
+    {
+     "cue": "western Mediterranean",
+     "countries": [
+      "Italy",
+      "Tunisia",
+      "Spain"
+     ],
+     "focus": {
+      "lat": 38.0,
+      "lon": 12.0,
+      "span": 30.0
+     },
+     "labels": [
+      {
+       "name": "Mediterranean Sea",
+       "lat": 38.0,
+       "lon": 15.0
+      }
+     ]
+    },
+    {
+     "cue": "annual revenue by over a million solidi",
+     "countries": [
+      "Turkey"
+     ],
+     "focus": {
+      "lat": 41.0,
+      "lon": 28.9,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Constantinople",
+       "lat": 41.0,
+       "lon": 28.9
+      }
+     ]
+    },
+    {
+     "cue": "Subscribe to Strange Borders",
+     "countries": [
+      "Italy",
+      "Tunisia"
+     ],
+     "focus": {
+      "lat": 39.0,
+      "lon": 15.0,
+      "span": 35.0
+     },
+     "labels": [
+      {
+       "name": "Rome",
+       "lat": 41.9,
+       "lon": 12.5
+      }
+     ]
+    }
+   ],
+   "topic": "How the Roman Empire's reliance on the Annona grain supply route reshaped North African agriculture",
+   "map": {
+    "cue": "conquer the Vandal Kingdom",
+    "countries": [
+     "Tunisia",
+     "Libya"
+    ],
+    "focus": {
+     "lat": 34.0,
+     "lon": 10.0,
+     "span": 15.0
+    },
+    "labels": [
+     {
+      "name": "Carthage",
+      "lat": 36.85,
+      "lon": 10.32
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Justinian_I"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -245,6 +488,11 @@
    "topic": "How the dry valleys of Antarctica defy every rule of polar climate geography",
    "date": "2026-12-29",
    "video_id": "oSffE_L915k"
+  },
+  {
+   "topic": "Why Madagascar has plant and animal species found nowhere else on the planet",
+   "date": "2026-12-29",
+   "video_id": "5Y69sPs2yBI"
   }
  ]
 }
