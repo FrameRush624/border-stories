@@ -304,13 +304,18 @@ def thumbnail(shot, words, w=1280, h=720):
 
 
 # ---------------------------------------------------------------- SCRIPT
-STYLE = """Narrator: a warm, confident, energetic human documentary host speaking directly to one curious friend. Natural conversational English, contractions, varied sentence lengths, vivid verbs and deliberate pauses. Sound curious, sharp and authoritative, never robotic, passive, theatrical or salesy.
-ACTIVE STORYTELLING IS MANDATORY: tell events as a story unfolding, not as an encyclopedia entry. Put a person, place, decision, conflict, strange rule or surprising consequence into motion. Use active voice and concrete details. Every sentence must reveal a new fact, raise a meaningful question, explain a cause, or move the story forward. No padding, generic setup, repeated rhetorical questions or empty suspense.
-HOOK: the very first spoken sentence must land within the first 1-2 seconds, immediately identify the actual place/border/story and deliver its strangest verified fact or consequence. Do not begin with a vague question, greeting, channel intro or title readout. Make the viewer instantly understand what this story is about and why it is surprising.
-STORY FLOW: establish the place and stakes quickly; reveal the unusual rule, event or conflict; explain how it happened with clear cause and effect; build toward the most surprising implication; then pay off the opening hook with a direct, satisfying answer. Keep curiosity alive with specific unanswered questions, not vague teasing. Add a meaningful new information or visual beat every 3-5 seconds where the narration allows.
-FACTS: use only claims supported by SOURCES. Never invent dates, numbers, motives, quotes, legal status or certainty. Qualify disputed or changing claims and remain neutral. If sources do not establish a detail, omit it.
-ENDING: answer the opening hook before the final line. End with a short, natural spoken call to action that invites viewers to subscribe for more fascinating stories hidden on the map; vary the wording naturally and never sound desperate.
-Avoid: "in this video", "let's dive in", "but here's the thing", "little did they know", passive encyclopedia-style openings, filler and repeated questions."""
+STYLE = """EDITORIAL VOICE — Strange Borders:
+Write like an excellent human documentary storyteller: confident, curious, vivid, precise and conversational. Use natural spoken English, contractions, varied sentence lengths and strong verbs. The narrator sounds like a knowledgeable friend revealing an extraordinary true story—not a textbook, trailer voice or AI.
+NON-NEGOTIABLE STORYTELLING:
+- Build a real story with a subject, a place, a problem or strange fact, a cause, consequences and a clear resolution.
+- Use active voice. Put decisions, people, borders, geography and events into motion. Explain who did what, where, when and why whenever the sources establish it.
+- Every sentence must add a verified fact, clarify geography, explain cause and effect, raise a precise question the story will answer, or deliver the payoff.
+- Never repeat the same fact in different words. Never use empty suspense, generic scene-setting, filler, vague rhetorical questions or inflated claims.
+HOOK: Immediately name the actual place, border or event and state its most surprising VERIFIED fact or consequence. The subject and stakes must be unmistakable. No greeting, title readout or vague question.
+NARRATIVE LOGIC: Move from the surprising fact to geographic context, the origin, decisive events and choices, present-day consequences and a satisfying explanation. Explain cause and effect; do not jump between dates or locations without connecting them.
+FACTUAL DISCIPLINE: Use only SOURCES. Never invent dialogue, motives, dates, numbers, treaties, legal status, quotations or causal links. Distinguish established facts from disputed interpretations. If sources do not support a dramatic claim, choose a less dramatic but accurate angle.
+SPOKEN-QUALITY TEST: Read every sentence aloud mentally. Prefer clear, concrete words and short-to-medium sentences. Explain unfamiliar names and terms at first mention. Avoid robotic transitions, list-like narration and phrases such as “in this video”, “let's dive in”, “but here's the thing” or “little did they know”.
+ENDING: Resolve the opening hook explicitly before the CTA. Leave one memorable real-world or geographic insight, then invite viewers naturally to subscribe for more surprising stories hidden on the map."""
 
 MAP_RULES = """A map object is {"countries":["Natural Earth English country names, max 3"],
 "focus":{"lat":0.0,"lon":0.0,"span":map width in degrees of longitude (enclave 0.3, small region 8, country 25, continent 80)},
@@ -403,15 +408,38 @@ def write_script(topic):
 SOURCES:
 {src}
 {MAP_RULES}
-Write a YouTube documentary in 8 sections using ACTIVE STORYTELLING, not passive encyclopedia narration. The first spoken sentence in section 1 must be a powerful 1-2-second hook: name the actual place or border and immediately reveal its strangest verified fact or consequence. The viewer must understand the subject and the reason to keep watching immediately. Do not read the title or begin with a vague question.
-Build a clear narrative: hook -> context and stakes -> mystery/conflict -> verified history and causes -> escalating revelations -> surprising implication -> direct payoff. Each section must move events or understanding forward; avoid repeating facts. Use active verbs, concrete details and natural spoken rhythm. End sections 1-7 with a specific open question or tension that the next section answers. The final section must explicitly answer the opening hook, explain why the story matters, and finish with a concise natural spoken subscribe CTA about more fascinating stories hidden on the map.
-Let each section be as long as the story naturally requires; do not pad or cut narration to hit a word count or target runtime. Prioritize a complete, engaging story with clear explanations. Every sentence must add information or move the story forward.
-Each of the 8 sections MUST contain exactly 5 shots (40 shots total). Alternate precise border maps, close-up border views, regional context maps, and relevant real archival images. Do not return fewer than 5 or more than 5 shots in any section. Every shot MUST include a "cue" field: an exact 4-12 word phrase copied verbatim from that section narration; it marks when the visual begins. Image queries must name a specific relevant subject (historic photograph, map, document, landmark or landscape), never generic decoration. If a topic has no suitable archival photo, plan a distinct map treatment that explains the border from another angle (overview, close-up, neighboring countries, enclave/exclave, coastline or terrain):
-{{"type":"map", ...map fields}} or {{"type":"image","query":"Wikimedia Commons search, 2-4 words"}}.
-The first shot of every section is a map and its cue occurs near the start. Never use a visual unrelated to the sentence being narrated.
-Return JSON: {{"title":"max 70 chars, curiosity plus searchable place name","thumb_words":"2-4 punchy words",
-"thumb_map":{{map}},"description":"3-4 useful paragraphs, 700-1400 characters, explain the story, key facts and context, end with a natural question; no keyword stuffing","tags":["15-20 specific searchable YouTube tags"],
-"sections":[{{"heading":"...","text":"...","shots":[...]}}]}}""")
+Write a publish-ready 5-8 minute YouTube geography documentary for Strange Borders. Write finished spoken narration, not an outline or encyclopedia summary.
+FIRST, silently identify the strongest source-supported angle: the surprising fact, its real cause, the people/institutions/physical geography involved and the consequence today. If sources do not support a coherent story about this exact topic, return JSON with "reject_topic":true and a concise "reject_reason"; do not invent a story.
+NARRATIVE BLUEPRINT — exactly 8 sections, each with a distinct job:
+1. COLD OPEN: name the place and reveal the strongest verified surprise. Plant the exact question the documentary will answer.
+2. WHERE WE ARE: orient viewers geographically and explain why the location matters; no generic geography lecture.
+3. THE ORIGIN: establish the historical situation and first decisive event or decision, with supported dates and actors.
+4. THE TURNING POINT: explain the decisions, negotiations, conflict or geographic constraints that shaped the border. Make cause and effect explicit.
+5. WHY THE LINE LOOKS THIS WAY: explain the actual geographic, political or historical mechanism with concrete source-backed examples.
+6. THE HUMAN / PRACTICAL CONSEQUENCE: show what this arrangement changes for people, travel, access or administration only where sources support it.
+7. THE MISUNDERSTOOD DETAIL: correct a tempting misconception or reveal the overlooked fact that makes the story click. Do not repeat earlier sections.
+8. THE ANSWER: directly resolve the opening question, connect causes to the present-day result, explain why it matters and finish with one natural subscribe CTA.
+These are narrative functions, not permission to fabricate. Adapt any unsupported section honestly to the strongest available evidence.
+PACING AND PROSE:
+- Each section should contain 2-4 substantial paragraphs of spoken narration. Use enough detail to make the story understandable; never pad to hit a word count.
+- Start each section with a forward-moving sentence, not a recap. End sections 1-7 with a specific unresolved point that the next section actually answers; never force cliffhangers.
+- Explain causes before consequences. Keep names, dates and geography consistent.
+- Include concrete details, not strings of abstract claims. Define unfamiliar terms naturally at first mention.
+- Avoid repeating the hook, restating facts, generic transitions and unsupported superlatives.
+- The opening must work with audio alone; the ending must deliver a clear answer.
+FACT CHECK:
+- Use only SOURCES. No invented dialogue, motives, statistics, dates, treaty terms, legal conclusions or causal links.
+- Do not turn correlation into causation or present disputed claims as settled.
+- If a detail is missing, omit it or state the uncertainty plainly.
+VISUAL PLAN:
+- Exactly 8 sections and 5 shots per section (40 total).
+- First shot of each section must be a map establishing that section's location.
+- Every shot must match its narration moment. Its cue must be 4-12 words copied verbatim from that section's narration.
+- Use varied purposeful visuals: regional orientation, border close-up, terrain/coastline, enclave geometry, city/landmark, historical map, document or archival photo.
+- Never use generic image queries or invent archival subjects. If no suitable archival image is supported, use a distinct informative map view.
+- Map country names must be sovereign countries in the map dataset, never states, provinces, cities or regions. Use current country names; show historic borders using present-day countries and place labels.
+Return one valid JSON object only, without markdown or commentary:
+{{"title":"max 70 characters; specific place name plus a compelling accurate angle","thumb_words":"2-4 concise words","thumb_map":{{map}},"description":"3-4 informative paragraphs, 700-1400 characters, accurate context and a natural question; no keyword stuffing","tags":["15-20 specific searchable tags"],"sections":[{{"heading":"specific heading","text":"finished spoken narration","shots":[...]}}]}}""")
     sections = job.get("sections", [])
     # Gemini sometimes returns narration with an incomplete visual plan.
     # Repair the plan once rather than restarting the whole research process.
@@ -482,11 +510,15 @@ REQUIREMENTS:
         if errors:
             raise RuntimeError("Visual-plan repair failed: " + "; ".join(errors[:6]))
     reject_non_country_map_labels(sections, job.get("thumb_map"))
-    edit = bot.gemini(f"""You are a strict fact checker and editor. {STYLE}
-Remove or fix every claim not supported by SOURCES. Make stiff sentences sound spoken. Keep counts and lengths.
-SOURCES: {src}
-SECTIONS: {json.dumps([s['text'] for s in sections])}
-Return JSON {{"sections":["..."]}}""")
+    edit = bot.gemini(f"""You are the final documentary story editor and fact checker. {STYLE}
+Review every section against SOURCES. Preserve the 8-section narrative arc and meaning while improving clarity, rhythm, transitions and spoken naturalness.
+Remove unsupported claims. Correct factual errors only when SOURCES clearly establish the correction. Never invent replacement dates, numbers, motives, quotes, legal status or causal explanations. If a claim cannot be verified, remove it or qualify it.
+Do not reduce the documentary to a summary. Do not repeat points. Keep section order and return exactly 8 complete narration strings, one per input section.
+SOURCES:
+{src}
+SECTION NARRATIONS:
+{json.dumps([s['text'] for s in sections], ensure_ascii=False)}
+Return valid JSON only: {{"sections":["complete narration for section 1", "... exactly 8 strings total"]}}""")
     fixed = edit.get("sections", [])
     if len(fixed) != len(sections):
         raise RuntimeError("Fact check did not return every section")
