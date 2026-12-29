@@ -19,134 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "The Hottest Place On Earth: The Danakil Depression",
-   "thumb_words": "Alien Planet Earth",
-   "text": "The Danakil Depression in East Africa records the highest year-round average temperatures on Earth. This scorching lowland exists because tectonic plates are actively pulling apart at the Afar triple junction. Trapped heat, severe drought, and minimal air circulation turn the basin into a harsh expanse of sulfur springs and salt flats. Despite this extreme environment, the surrounding Afar Triangle holds ancient hominin fossils, marking it as a crucial cradle of human evolution. Like this map mystery and subscribe for more.",
-   "description": "Discover the extreme geology of the Danakil Depression, the northern part of the Afar Depression in East Africa. Bordered by Eritrea, Djibouti, and Ethiopia, this geological depression is formed by the Afar triple junction within the Great Rift Valley. It contains Lake Assal, the lowest point in Africa at 155 meters below sea level. Powered by tectonic rifting and intense heat, the region features the highest year-round average temperatures on the planet.\n\nBeyond its harsh climate, the Afar Triangle is globally significant for paleontology. The region has yielded vital fossil specimens of the earliest hominins, leading many scientists to identify the depression as a key cradle of human evolution. The Awash River flows into the area during wet periods before drying into saline lakes.\n\nExplore how plate tectonics, extreme geography, and human history intersect in one of the most hostile yet fascinating landscapes on Earth. Join Strange Borders for more fascinating geography, history, and map-driven stories.",
-   "tags": [
-    "Danakil Depression",
-    "Afar Triangle",
-    "Ethiopia",
-    "Djibouti",
-    "Eritrea",
-    "Great Rift Valley",
-    "East Africa",
-    "geology",
-    "volcanoes",
-    "human evolution",
-    "paleontology",
-    "tectonic plates",
-    "Lake Assal",
-    "world geography",
-    "strange borders"
-   ],
-   "scenes": [
-    {
-     "cue": "The Danakil Depression in",
-     "countries": [
-      "Ethiopia",
-      "Djibouti",
-      "Eritrea"
-     ],
-     "focus": {
-      "lat": 13.5,
-      "lon": 40.5,
-      "span": 6
-     },
-     "labels": [
-      {
-       "name": "Danakil Depression",
-       "lat": 14.2,
-       "lon": 40.3
-      }
-     ]
-    },
-    {
-     "cue": "tectonic plates are actively",
-     "countries": [
-      "Ethiopia",
-      "Djibouti"
-     ],
-     "focus": {
-      "lat": 11.5,
-      "lon": 41.5,
-      "span": 10
-     },
-     "labels": [
-      {
-       "name": "Afar Triple Junction",
-       "lat": 11.8,
-       "lon": 41.0
-      }
-     ]
-    },
-    {
-     "cue": "sundry sulfur springs and",
-     "countries": [
-      "Ethiopia",
-      "Djibouti",
-      "Eritrea"
-     ],
-     "focus": {
-      "lat": 14.2,
-      "lon": 40.3,
-      "span": 3
-     },
-     "labels": [
-      {
-       "name": "Danakil Depression",
-       "lat": 14.2,
-       "lon": 40.3
-      }
-     ]
-    },
-    {
-     "cue": "cradle of human evolution",
-     "countries": [
-      "Ethiopia"
-     ],
-     "focus": {
-      "lat": 11.0,
-      "lon": 40.5,
-      "span": 8
-     },
-     "labels": [
-      {
-       "name": "Afar Triangle",
-       "lat": 11.0,
-       "lon": 40.5
-      }
-     ]
-    }
-   ],
-   "topic": "The Danakil Depression: Why this volcanic landscape is the closest thing to an alien planet",
-   "map": {
-    "cue": "The Danakil Depression in",
-    "countries": [
-     "Ethiopia",
-     "Djibouti",
-     "Eritrea"
-    ],
-    "focus": {
-     "lat": 13.5,
-     "lon": 40.5,
-     "span": 6
-    },
-    "labels": [
-     {
-      "name": "Danakil Depression",
-      "lat": 14.2,
-      "lon": 40.3
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Afar_Triangle"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -352,6 +225,11 @@
    "topic": "The Sudd: How a massive swamp effectively blocked Nile exploration for centuries",
    "date": "2026-12-29",
    "video_id": "Mx1YSIxLYL8"
+  },
+  {
+   "topic": "The Danakil Depression: Why this volcanic landscape is the closest thing to an alien planet",
+   "date": "2026-12-29",
+   "video_id": "0a5_v0gdpYk"
   }
  ]
 }
