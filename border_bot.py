@@ -731,6 +731,8 @@ Return JSON only:
 
 # ---------------------------------------------------------------- AUDIO, UPLOAD
 def speak(value, path):
+    if globals().get("SPECIAL_STRICT_TTS", False):
+        return guantanamo_speak(value, path)
     """Try Edge TTS first, then use free gTTS as a resilient English fallback.
 
     Edge word timings are preserved when available. gTTS has no word-boundary
