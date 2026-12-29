@@ -1219,7 +1219,7 @@ def guantanamo_shot(cue, query, focus_span=18):
     ]
 
 def parse_guantanamo_sections(markdown):
-    chunks = re.split(r"(?m)^## (\\d{2}) — (.+)$", markdown)
+    chunks = re.split(r"(?m)^## (\d{2}) — (.+)$", markdown)
     sections = []
     for index in range(1, len(chunks), 3):
         heading = chunks[index + 1].strip()
