@@ -319,38 +319,62 @@ Borders are modern ones: for vanished states list today's countries and mark pla
 
 
 def wiki(query):
-    """Find a relevant English Wikipedia page; tolerate imperfect search ranking."""
-    try:
-        r = bot.SESSION.get("https://en.wikipedia.org/w/api.php", headers=L.UA, timeout=30, params={
-            "action": "query", "format": "json", "generator": "search", "gsrsearch": query,
-            "gsrlimit": 5, "prop": "extracts|info", "explaintext": 1, "inprop": "url"})
-        r.raise_for_status()
-        pages = list(r.json().get("query", {}).get("pages", {}).values())
-        if not pages:
-            return "", ""
-        stop = {"the", "and", "for", "why", "border", "geography", "history", "line", "green"}
-        tokens = [t for t in re.findall(r"[a-z0-9]+", query.lower()) if len(t) > 2 and t not in stop]
-        ranked = []
-        for page in pages:
-            title = re.sub(r"[^a-z0-9]+", " ", str(page.get("title", "")).lower())
-            extract = str(page.get("extract", "")).lower()
-            title_hits = sum(1 for token in tokens if token in title)
-            body_hits = sum(1 for token in tokens if token in extract)
-            ranked.append((title_hits * 3 + body_hits, title_hits, page))
-        ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
-        for score, title_hits, page in ranked:
-            extract = str(page.get("extract", "")).strip()
-            # Prefer a title match; allow a strong body match when Wikipedia's
-            # page title uses a different but relevant name.
-            if tokens and title_hits == 0 and score < 2:
+    """Find a source-backed English Wikipedia article using progressively broader searches."""
+    stop = {"the", "and", "for", "why", "border", "geography", "history", "line", "green",
+            "between", "inside", "belongs", "follows"}
+    raw_tokens = [t for t in re.findall(r"[a-z0-9]+", query.lower()) if len(t) > 2]
+    meaningful = [t for t in raw_tokens if t not in stop]
+    base = query.split(":")[0].strip()
+    searches = []
+    for candidate in (query, base, " ".join(meaningful), " ".join(meaningful[:4])):
+        candidate = candidate.strip()
+        if candidate and candidate.lower() not in {x.lower() for x in searches}:
+            searches.append(candidate)
+
+    best = None
+    best_score = -1
+    for search_query in searches:
+        try:
+            search_response = bot.SESSION.get(
+                "https://en.wikipedia.org/w/api.php", headers=L.UA, timeout=30,
+                params={"action": "query", "format": "json", "list": "search",
+                        "srsearch": search_query, "srlimit": 8, "srnamespace": 0}
+            )
+            search_response.raise_for_status()
+            results = search_response.json().get("query", {}).get("search", [])
+            pageids = [str(item.get("pageid")) for item in results if item.get("pageid")]
+            if not pageids:
                 continue
-            if len(extract) < 300:
-                continue
-            print(f"Wikipedia source selected: {page.get('title', '')}", flush=True)
-            return extract[:9000], page.get("fullurl", "")
-        print(f"No relevant Wikipedia result for query: {query}", flush=True)
-    except Exception as exc:
-        print("Wikipedia error:", exc)
+            page_response = bot.SESSION.get(
+                "https://en.wikipedia.org/w/api.php", headers=L.UA, timeout=30,
+                params={"action": "query", "format": "json", "pageids": "|".join(pageids),
+                        "prop": "extracts|info", "explaintext": 1, "exchars": 9000,
+                        "inprop": "url"}
+            )
+            page_response.raise_for_status()
+            pages = list(page_response.json().get("query", {}).get("pages", {}).values())
+            for page in pages:
+                extract = str(page.get("extract", "")).strip()
+                title = re.sub(r"[^a-z0-9]+", " ", str(page.get("title", "")).lower())
+                title_hits = sum(1 for token in meaningful if token in title)
+                body_hits = sum(1 for token in meaningful if token in extract.lower())
+                # Require a real connection to the topic, but do not demand
+                # every word in a long topic title to appear in the article.
+                if len(extract) < 250 or (meaningful and title_hits == 0 and body_hits < 2):
+                    continue
+                score = title_hits * 5 + body_hits
+                if score > best_score:
+                    best_score = score
+                    best = (extract[:9000], page.get("fullurl", ""), page.get("title", ""))
+            if best and best_score >= 5:
+                break
+        except Exception as exc:
+            print(f"Wikipedia search error for '{search_query}': {type(exc).__name__}: {exc}", flush=True)
+
+    if best:
+        print(f"Wikipedia source selected: {best[2]}", flush=True)
+        return best[0], best[1]
+    print(f"No relevant Wikipedia result for query: {query}", flush=True)
     return "", ""
 
 
@@ -516,7 +540,8 @@ def make_independent_shorts(state):
             print(f"Skipping topic with no reliable Wikipedia source: {topic}", flush=True)
             continue
         source_text = "\n---\n".join(sources)
-        item = bot.gemini(f"""Create ONE original, standalone YouTube Short for the English geography channel Strange Borders.
+        try:
+            item = bot.gemini(f"""Create ONE original, standalone YouTube Short for the English geography channel Strange Borders.
 TOPIC: {topic}
 SOURCES (use only these facts; qualify disputed claims):
 {source_text}
@@ -590,6 +615,9 @@ Return JSON:
         output.append(item)
         if len(output) >= 3:
             break
+        except Exception as exc:
+            print(f"Short generation failed for {topic}; moving to the next topic: {type(exc).__name__}: {exc}", flush=True)
+            continue
     if len(output) < 3:
         raise RuntimeError(f"Only {len(output)} source-backed Shorts could be generated; need 3. Add verified topics or retry later.")
     return output
