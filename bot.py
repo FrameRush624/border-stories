@@ -16,7 +16,7 @@ import requests
 # API anahtarları GitHub Secrets üzerinden okunur; dosyaya yazılmaz.
 # Bu sürüm videoları herkese açık yükler.
 # -----------------------------------------------------------------------------
-GEMINI_KEY = os.environ["GEMINI_API_KEY"]
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 PIXABAY_KEY = os.environ["PIXABAY_API_KEY"]
 YOUTUBE_PRIVACY = "public"
 UPLOAD = os.environ.get("UPLOAD", "1").strip() == "1"
