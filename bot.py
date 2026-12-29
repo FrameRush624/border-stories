@@ -17,7 +17,7 @@ import requests
 # Bu sürüm videoları herkese açık yükler.
 # -----------------------------------------------------------------------------
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
-PIXABAY_KEY = os.environ["PIXABAY_API_KEY"]
+PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "")
 YOUTUBE_PRIVACY = "public"
 UPLOAD = os.environ.get("UPLOAD", "1").strip() == "1"
 
