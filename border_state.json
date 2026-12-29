@@ -21,130 +21,6 @@
  ],
  "queue": [
   {
-   "title": "Why the Nile's Source Remained a Mystery",
-   "thumb_words": "Nile River Swamp",
-   "text": "For centuries, explorers tracing the Nile north from Egypt could not find its source because a massive floating swamp called the Sudd choked the White Nile. Millions of tons of dense papyrus and vegetation formed natural dams hundreds of miles long, blocking all boat travel. This impenetrable wetland trapped expeditions in a labyrinth of shifting channels. Explorers finally bypassed the obstacle only by hacking through the dense masses, solving one of geography's greatest ancient puzzles. Like this map mystery and subscribe for more.",
-   "description": "The Nile is the longest river in the world at 7,088 kilometers, yet exploring its length posed a monumental geographic challenge for ancient and medieval travelers. While the Blue Nile carries over twice the water volume, the White Nile forms the longer headwaters originating near Lake Victoria. As the White Nile flows northward through South Sudan and Uganda, it encounters a vast and nearly impassable wetland known as the Sudd. \n\nThis massive swamp system effectively blocked Nile exploration for centuries. Thick mats of vegetation and papyrus choked the river channel, creating natural barriers that prevented ships from pushing further upstream. Explorers attempting to map the river's entire course were forced to navigate treacherous, shifting labyrinths of water and dense plant matter.\n\nStrange Borders explores the physical geography, environmental history, and geopolitical shifts that shaped our world maps. From massive river systems to forgotten trade routes, uncover the true stories behind the geography we see today.",
-   "tags": [
-    "Nile river",
-    "The Sudd",
-    "White Nile",
-    "Blue Nile",
-    "Africa geography",
-    "South Sudan",
-    "Uganda",
-    "Egypt history",
-    "river exploration",
-    "African geography",
-    "geography facts",
-    "world history",
-    "strange borders",
-    "map history"
-   ],
-   "scenes": [
-    {
-     "cue": "tracing the Nile north",
-     "countries": [
-      "Egypt",
-      "Sudan"
-     ],
-     "focus": {
-      "lat": 20.0,
-      "lon": 31.0,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "Nile River",
-       "lat": 25.0,
-       "lon": 32.0
-      }
-     ]
-    },
-    {
-     "cue": "swamp called the Sudd",
-     "countries": [
-      "South Sudan",
-      "Sudan"
-     ],
-     "focus": {
-      "lat": 8.0,
-      "lon": 31.0,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "The Sudd",
-       "lat": 8.0,
-       "lon": 31.0
-      }
-     ]
-    },
-    {
-     "cue": "White Nile",
-     "countries": [
-      "Uganda",
-      "South Sudan"
-     ],
-     "focus": {
-      "lat": 2.0,
-      "lon": 32.5,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Lake Victoria",
-       "lat": -1.0,
-       "lon": 33.0
-      }
-     ]
-    },
-    {
-     "cue": "solving one of geography's greatest ancient puzzles",
-     "countries": [
-      "Egypt",
-      "Sudan",
-      "South Sudan"
-     ],
-     "focus": {
-      "lat": 15.0,
-      "lon": 32.0,
-      "span": 40.0
-     },
-     "labels": [
-      {
-       "name": "Khartoum",
-       "lat": 15.5,
-       "lon": 32.5
-      }
-     ]
-    }
-   ],
-   "topic": "The Sudd: How a massive swamp effectively blocked Nile exploration for centuries",
-   "map": {
-    "cue": "tracing the Nile north",
-    "countries": [
-     "Egypt",
-     "Sudan"
-    ],
-    "focus": {
-     "lat": 20.0,
-     "lon": 31.0,
-     "span": 25.0
-    },
-    "labels": [
-     {
-      "name": "Nile River",
-      "lat": 25.0,
-      "lon": 32.0
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Nile"
-   ]
-  },
-  {
    "title": "The Hottest Place On Earth: The Danakil Depression",
    "thumb_words": "Alien Planet Earth",
    "text": "The Danakil Depression in East Africa records the highest year-round average temperatures on Earth. This scorching lowland exists because tectonic plates are actively pulling apart at the Afar triple junction. Trapped heat, severe drought, and minimal air circulation turn the basin into a harsh expanse of sulfur springs and salt flats. Despite this extreme environment, the surrounding Afar Triangle holds ancient hominin fossils, marking it as a crucial cradle of human evolution. Like this map mystery and subscribe for more.",
@@ -471,6 +347,11 @@
    "topic": "The Zanskar River: How a river carved the deepest gorge in the Himalayas",
    "date": "2026-12-29",
    "video_id": "XsZ1oZPgotg"
+  },
+  {
+   "topic": "The Sudd: How a massive swamp effectively blocked Nile exploration for centuries",
+   "date": "2026-12-29",
+   "video_id": "Mx1YSIxLYL8"
   }
  ]
 }
