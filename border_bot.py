@@ -587,12 +587,20 @@ def discover_fresh_short_topics(state, needed=12):
                 used.append(entry)
     used_keys = {normalize_topic_key(x) for x in used}
     used_keys.update(normalize_topic_key(x) for x in state.get("skipped", []) if x)
-    prompt = f"""You are the research editor for the English YouTube geography channel Strange Borders.
-Suggest {max(needed * 2, 20)} genuinely NEW and distinct Shorts topics about unusual borders, enclaves, exclaves, disputed boundaries, country shapes, geographic oddities and historical border changes.
-Each topic must have a specific, explainable story and reliable public documentation. Prefer topics with an English Wikipedia article.
-Never repeat or rephrase anything in this excluded list:
+    prompt = f"""You are the senior topic editor for Strange Borders, an English-language WORLD GEOGRAPHY, MAPS AND HISTORY channel.
+The channel is NOT limited to borders. Do not keep suggesting border disputes, enclaves or tiny territorial oddities. Border stories are at most 1 in every 8 suggestions.
+Suggest {max(needed * 4, 40)} genuinely NEW, highly clickable, fact-based video topics with broad variety across these pillars:
+A) PHYSICAL GEOGRAPHY: deserts, mountains, rivers, lakes, islands, volcanoes, tectonic plates, unusual landforms, climate zones and natural wonders.
+B) COUNTRIES & PEOPLE: why countries look the way they do, population patterns, capitals, migration, languages, city growth and unusual settlement patterns.
+C) MAP MYSTERIES: strange place locations, remote inhabited places, geographic isolation, road/rail connections, islands and archipelagos.
+D) WORLD HISTORY THROUGH MAPS: empires rising/falling, ancient trade routes, exploration, colonization, historical geography and how past events reshaped regions.
+E) INFRASTRUCTURE & GEOPOLITICS: canals, straits, chokepoints, dams, tunnels, major shipping routes, strategic geography and international connections.
+F) BORDERS: only occasional genuinely exceptional border stories, never repeat the same familiar border/enclave format.
+Choose specific story angles, not generic subjects. Examples of the desired breadth (do not copy these exact examples): why the Nile flows north; how the Sahara became a desert; why Nepal has this shape; the city built across two continents; how a canal changed global trade; why some islands have unique wildlife; how mountains redirect monsoons; why a capital was moved.
+Each suggestion must have a clear map-friendly visual story, a surprising central question, a satisfying evidence-based explanation, and reliable public documentation. Prefer topics with a dedicated English Wikipedia article or authoritative sources. Do not invent facts.
+Never repeat, paraphrase or create a near-duplicate of anything in this excluded list (published, queued, failed or previously used):
 {json.dumps(sorted(used), ensure_ascii=False)}
-Return JSON only: {{"topics":["specific topic 1","specific topic 2"]}}"""
+Return JSON only: {{"topics":["specific story angle 1","specific story angle 2"]}}"""
     result = gemini_with_retry(prompt, "fresh topic discovery", attempts=3)
     if isinstance(result, str):
         result = json.loads(result)
@@ -657,7 +665,7 @@ def make_independent_shorts(state):
     output = []
     for topic in topics:
         sources, links = [], []
-        for query in (topic, topic.split(":")[0] + " border geography history"):
+        for query in (topic, topic.split(":")[0] + " geography history"):
             content, link = wiki(query)
             if content and link not in links:
                 sources.append(content)
@@ -667,12 +675,12 @@ def make_independent_shorts(state):
             continue
         source_text = "\n---\n".join(sources)
         try:
-            item = gemini_with_retry(f"""You are the lead writer for Strange Borders. Create ONE excellent, standalone YouTube Short—not a summary or a list of facts.
+            item = gemini_with_retry(f"""You are the lead writer for Strange Borders, a WORLD GEOGRAPHY, MAPS AND HISTORY channel—not a borders-only channel. Create ONE excellent standalone YouTube Short that tells a compelling, factual mini-story.
 TOPIC: {topic}
 {STYLE}
 SOURCE MATERIAL (the ONLY authority for factual claims):
 {source_text}
-Find the single most surprising supported fact and explain WHY it is true. If sources do not support a clear story, return JSON with "reject_topic":true and "reject_reason".
+Find the single most surprising supported fact and explain WHY it is true. Topics may concern physical geography, natural wonders, countries, cities, population, historical maps, empires, trade routes, infrastructure or geopolitics—not just borders. Build a clear story with a map-friendly visual explanation. If sources do not support a clear story, return JSON with "reject_topic":true and "reject_reason".
 Write 75-85 spoken words including CTA: immediate place-specific hook; geographic setup; verified cause; satisfying answer; final natural like-and-subscribe line.
 Use active, natural spoken English. No filler, repeated claims or invented dates, numbers, motives, quotes, legal status or causal links. The hook must be answered before the CTA.
 VISUALS: exactly 4 distinct map scenes in story order. Every cue is an exact 3-7 word phrase copied from narration. "countries" may contain only sovereign country names, never states, provinces, cities or regions.
