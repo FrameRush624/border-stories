@@ -1,0 +1,85 @@
+name: HyperFrames Integration Test
+
+on:
+  push:
+    branches:
+      - hyperframes-border-demo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hyperframes-integration-test
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: hyperframes-border-demo
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install HyperFrames and GSAP
+        run: npm install --no-save hyperframes gsap
+
+      - name: Validate Python syntax
+        run: python -m py_compile border_bot.py
+
+      - name: Download Natural Earth boundary data
+        run: |
+          mkdir -p work_hyperframes_test
+          curl -fsSL "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson" -o work_hyperframes_test/countries.json
+
+      - name: Create real-border test scene
+        run: |
+          cat > work_hyperframes_test/scene.json <<'JSON'
+          {
+            "countries": ["Portugal", "Spain"],
+            "focus": {"lon": -6.5, "lat": 39.4, "span": 6.5},
+            "labels": [{"name": "BADAJOZ", "lon": -6.9707, "lat": 38.8794}]
+          }
+          JSON
+
+      - name: Render HyperFrames MP4 from Natural Earth data
+        run: |
+          node hyperframes-render.mjs \
+            --scene work_hyperframes_test/scene.json \
+            --geojson work_hyperframes_test/countries.json \
+            --output work_hyperframes_test/hyperframes-integration.mp4 \
+            --duration 5 \
+            --width 1080 \
+            --height 1920
+
+      - name: Verify MP4 dimensions and duration
+        run: |
+          ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json work_hyperframes_test/hyperframes-integration.mp4 > work_hyperframes_test/probe.json
+          cat work_hyperframes_test/probe.json
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const data = JSON.parse(fs.readFileSync("work_hyperframes_test/probe.json", "utf8"));
+          const video = data.streams.find(s => s.codec_type === "video");
+          const duration = Number(data.format.duration);
+          if (video.width !== 1080 || video.height !== 1920) throw new Error("Expected 1080x1920 output.");
+          if (Math.abs(duration - 5) > 0.05) throw new Error("Expected a 5-second output; got " + duration);
+          console.log("Verified: 1080x1920, 5 seconds.");
+          NODE
+
+      - name: Upload test MP4 artifact (no YouTube upload)
+        uses: actions/upload-artifact@v4
+        with:
+          name: strange-borders-hyperframes-integration
+          path: work_hyperframes_test/hyperframes-integration.mp4
+          if-no-files-found: error
+          retention-days: 7
