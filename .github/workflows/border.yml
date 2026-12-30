@@ -20,8 +20,8 @@ on:
       hyperframes:
         description: "1 = render map scenes with HyperFrames; 0 = existing renderer"
         type: choice
-        options: ["0", "1"]
-        default: "0"
+        options: ["1", "0"]
+        default: "1"
 permissions:
   contents: write
 concurrency:
@@ -40,13 +40,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: Set up Node.js 22 for optional HyperFrames rendering
-        if: github.event_name == 'workflow_dispatch' && inputs.hyperframes == '1'
+      - name: Set up Node.js 22 for HyperFrames rendering
         uses: actions/setup-node@v4
         with:
           node-version: "22.19.0"
       - name: Install HyperFrames and GSAP
-        if: github.event_name == 'workflow_dispatch' && inputs.hyperframes == '1'
         run: npm install --no-save hyperframes gsap
       - run: pip install -r requirements-long.txt
       - uses: actions/cache/restore@v4
@@ -64,7 +62,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           UPLOAD: ${{ github.event_name == 'schedule' && '1' || inputs.upload }}
-          USE_HYPERFRAMES: ${{ github.event_name == 'workflow_dispatch' && inputs.hyperframes == '1' && '1' || '0' }}
+          USE_HYPERFRAMES: ${{ github.event_name == 'schedule' && '1' || (inputs.hyperframes == '0' && '0' || '1') }}
       - uses: actions/cache/save@v4
         if: always()
         with:
@@ -102,4 +100,3 @@ jobs:
           done
           echo "State push failed after three attempts" >&2
           exit 1
-          
