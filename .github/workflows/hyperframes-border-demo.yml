@@ -1,0 +1,89 @@
+name: HyperFrames Border Demo
+
+on:
+  push:
+    branches:
+      - hyperframes-border-demo
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hyperframes-border-demo
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out demo branch
+        uses: actions/checkout@v4
+        with:
+          ref: hyperframes-border-demo
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install HyperFrames and GSAP
+        run: npm install --no-save hyperframes gsap
+
+      - name: Prepare local GSAP runtime
+        run: |
+          mkdir -p hyperframes-border-demo/vendor
+          cp node_modules/gsap/dist/gsap.min.js hyperframes-border-demo/vendor/gsap.min.js
+
+      - name: Build map from Natural Earth boundary data
+        run: node hyperframes-border-demo/build-scene.mjs
+
+      - name: Check HyperFrames composition
+        run: |
+          npx hyperframes lint hyperframes-border-demo
+          npx hyperframes check hyperframes-border-demo
+
+      - name: Render five-second portrait MP4
+        run: |
+          npx hyperframes render hyperframes-border-demo --output hyperframes-border-demo/border-demo.mp4
+
+      - name: Verify rendered video dimensions and duration
+        run: |
+          node --input-type=module <<'NODE'
+          import { spawnSync } from "node:child_process";
+          const file = "hyperframes-border-demo/border-demo.mp4";
+          const result = spawnSync("ffprobe", [
+            "-v", "error",
+            "-show_entries", "stream=codec_type,width,height",
+            "-show_entries", "format=duration",
+            "-of", "json",
+            file
+          ], { encoding: "utf8" });
+          if (result.status !== 0) {
+            process.stderr.write(result.stderr || "ffprobe failed\n");
+            process.exit(result.status || 1);
+          }
+          const data = JSON.parse(result.stdout);
+          const video = data.streams?.find((stream) => stream.codec_type === "video");
+          const duration = Number(data.format?.duration);
+          console.log(JSON.stringify({ width: video?.width, height: video?.height, duration }, null, 2));
+          if (video?.width !== 1080 || video?.height !== 1920) {
+            throw new Error("Unexpected output dimensions; expected 1080x1920.");
+          }
+          if (!Number.isFinite(duration) || duration < 4.95 || duration > 5.05) {
+            throw new Error(`Unexpected output duration: ${duration}; expected 5 seconds.`);
+          }
+          NODE
+
+      - name: Upload MP4 artifact (no YouTube upload)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-border-demo
+          path: hyperframes-border-demo/border-demo.mp4
+          if-no-files-found: error
+          retention-days: 7
