@@ -29,7 +29,8 @@ if(selected.length>=2){const seen=new Map();selected.forEach((f,idx)=>{for(const
 if(!borderParts.length)for(const f of selected)for(const poly of polygons(f)){const p=pathFor(poly[0]);if(p)borderParts.push(p);}
 const labels=(scene.labels??[]).slice(0,5).map(item=>{const p=project(Number(item.lon),Number(item.lat));return{name:String(item.name??"").slice(0,28),x:p.x,y:p.y};}).filter(x=>x.name&&Number.isFinite(x.x)&&Number.isFinite(x.y));
 const borderPath=borderParts.join("");
-const labelMarkup=labels.map((item,i)=>{const x=Math.max(80,Math.min(width-360,item.x+22)),y=Math.max(90,Math.min(height-70,item.y-28)),safe=item.name.replace(/[&<>"]/g,"");return'<circle class="marker" cx="'+item.x.toFixed(2)+'" cy="'+item.y.toFixed(2)+'" r="10" data-delay="'+(3.2+i*.15).toFixed(2)+'"/><text class="place-label" x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" data-delay="'+(3.35+i*.15).toFixed(2)+'">'+safe+'</text>';}).join("\n");
+const labelMarkup=labels.map((item,i)=>{const x=Math.max(80,Math.min(width-360,item.x+22)),y=Math.max(90,Math.min(height-70,item.y-28)),safe=item.name.replace(/[&<>"]/g,"");const labelDelay=Math.min(3.2,duration*.72)+i*.12;
+  return'<circle class="marker" cx="'+item.x.toFixed(2)+'" cy="'+item.y.toFixed(2)+'" r="10" data-delay="'+labelDelay.toFixed(2)+'"/><text class="place-label" x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" data-delay="'+(labelDelay+.12).toFixed(2)+'">'+safe+'</text>';}).join("\n");
 const gsap=await readFile(resolve("node_modules/gsap/dist/gsap.min.js"),"utf8"),cid="strange-borders-hyperframes";
 const countryLabels=selected.map((f,i)=>'<text class="country-label" x="'+(width*.07).toFixed(1)+'" y="'+(height*(.12+i*.045)).toFixed(1)+'">'+String(f.properties?.ADMIN??names[i]).toUpperCase().replace(/[&<>"]/g,"")+'</text>').join("");
 const html=[
