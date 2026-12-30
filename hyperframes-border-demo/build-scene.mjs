@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const DATA_URL =
   "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson";
-const TEMPLATE_PATH = new URL("./index.template.html", import.meta.url);
+const TEMPLATE_PATH = new URL("./index.template", import.meta.url);
 const OUTPUT_PATH = new URL("./index.html", import.meta.url);
 
 const WIDTH = 1080;
