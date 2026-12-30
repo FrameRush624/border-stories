@@ -19,126 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "Lagos: Africa's Fastest-Growing Coastal Megacity",
-   "thumb_words": "Lagos Sinking Fast",
-   "text": "Home to over twenty million people, Lagos handles eighty-eight percent of Nigeria's exports. This massive West African port sits on low-lying barrier islands and sand spits fringing the Lagos Lagoon. Rapid population growth drives intense urban expansion across these fragile coastal defenses. Consequently, rising sea levels and Atlantic erosion now threaten the entire metropolitan area. Engineering projects like the Lekki deep-sea port push further into the ocean as the city races the rising tide. Like this map mystery and subscribe for more.",
-   "description": "Lagos, Nigeria, stands as Africa's most populous urban area and one of the fastest-growing megacities in the world, with an estimated population between 17 and 21 million residents. Spanning southwest Nigeria, the city's unique geography is shaped by creeks, the Lagos Lagoon, and protective Atlantic barrier islands and sand spits like Bar Beach stretching up to one hundred kilometers.\n\nAs a vital economic engine, Lagos serves as the leading financial centre of West and Central Africa, managing three major ports—Apapa, Tin Can Island, and Lekki—alongside four expressways and a modern urban rail transit system that handles 88% of Nigeria's exports.\n\nHowever, this rapid urbanization and geographic positioning place the sprawling port city on the frontline of climate change. The combination of intense population pressure, fragile barrier island geography, rising sea levels, and fierce Atlantic erosion creates severe environmental vulnerabilities for the entire metropolitan landscape.",
-   "tags": [
-    "Lagos",
-    "Nigeria",
-    "West Africa",
-    "Megacity",
-    "Urban Geography",
-    "Sea Level Rise",
-    "Atlantic Ocean",
-    "Coastal Erosion",
-    "Lekki Port",
-    "African Cities",
-    "Population Growth",
-    "Infrastructure",
-    "Strange Borders",
-    "World Geography"
-   ],
-   "scenes": [
-    {
-     "cue": "Home to over twenty million people",
-     "countries": [
-      "Nigeria"
-     ],
-     "focus": {
-      "lat": 6.5244,
-      "lon": 3.3792,
-      "span": 4.0
-     },
-     "labels": [
-      {
-       "name": "Lagos",
-       "lat": 6.5244,
-       "lon": 3.3792
-      }
-     ]
-    },
-    {
-     "cue": "fringing the Lagos Lagoon",
-     "countries": [
-      "Nigeria"
-     ],
-     "focus": {
-      "lat": 6.4531,
-      "lon": 3.4258,
-      "span": 1.5
-     },
-     "labels": [
-      {
-       "name": "Lagos Lagoon",
-       "lat": 6.5,
-       "lon": 3.6
-      }
-     ]
-    },
-    {
-     "cue": "threaten the entire metropolitan area",
-     "countries": [
-      "Nigeria"
-     ],
-     "focus": {
-      "lat": 6.4281,
-      "lon": 3.4219,
-      "span": 1.0
-     },
-     "labels": [
-      {
-       "name": "Atlantic Ocean",
-       "lat": 6.35,
-       "lon": 3.45
-      }
-     ]
-    },
-    {
-     "cue": "push further into the ocean",
-     "countries": [
-      "Nigeria"
-     ],
-     "focus": {
-      "lat": 6.45,
-      "lon": 3.62,
-      "span": 0.8
-     },
-     "labels": [
-      {
-       "name": "Lekki Port",
-       "lat": 6.0389,
-       "lon": 4.2389
-      }
-     ]
-    }
-   ],
-   "topic": "How the rapid expansion of Lagos is creating a sprawling coastal megacity threatened by rising sea levels and Atlantic erosion",
-   "map": {
-    "cue": "Home to over twenty million people",
-    "countries": [
-     "Nigeria"
-    ],
-    "focus": {
-     "lat": 6.5244,
-     "lon": 3.3792,
-     "span": 4.0
-    },
-    "labels": [
-     {
-      "name": "Lagos",
-      "lat": 6.5244,
-      "lon": 3.3792
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Lagos"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -389,6 +270,11 @@
    "topic": "How the East African Rift is creating the Afar Depression, where three tectonic plates are actively tearing a continent apart",
    "date": "2026-12-30",
    "video_id": "qjH6HFiBTVM"
+  },
+  {
+   "topic": "How the rapid expansion of Lagos is creating a sprawling coastal megacity threatened by rising sea levels and Atlantic erosion",
+   "date": "2026-12-30",
+   "video_id": "9ero9V58HpQ"
   }
  ]
 }
