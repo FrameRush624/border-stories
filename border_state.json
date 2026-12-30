@@ -19,7 +19,257 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Africa's Giant Freshwater Vault",
+   "thumb_words": "Africa's Giant Lakes",
+   "text": "The African Great Lakes hold a staggering twenty-five percent of Earth's unfrozen surface freshwater. Shared by ten nations including Kenya, Tanzania, and Uganda, these massive water bodies formed inside the deep fractures of the East African Rift. This ancient tectonic trench traps immense volumes of rain, creating aquatic habitats that support ten percent of all global fish species. This vital liquid vault exists because splitting continental crust accidentally carved the planet's most prolific freshwater basins. Like this map mystery and subscribe for more.",
+   "description": "Discover how the African Great Lakes hold twenty-five percent of the planet's unfrozen surface freshwater. Spanning ten countries including Kenya, Tanzania, Uganda, and the Democratic Republic of the Congo, these massive water bodies formed inside the deep fractures of the East African Rift.\n\nThis tectonic trench traps vast amounts of rain, creating unique aquatic habitats that sustain ten percent of the world's fish species. Learn how continental rifting accidentally carved out the planet's most prolific freshwater basins, sustaining millions across East Africa.\n\nJoin us at Strange Borders as we explore the physical geography, hidden histories, and surprising facts behind the world's most fascinating landscapes and maps.",
+   "tags": [
+    "African Great Lakes",
+    "East African Rift",
+    "Lake Victoria",
+    "Lake Tanganyika",
+    "Lake Malawi",
+    "Lake Turkana",
+    "geography",
+    "tectonic plates",
+    "freshwater",
+    "Africa geography",
+    "Uganda",
+    "Kenya",
+    "Tanzania",
+    "Democratic Republic of the Congo",
+    "Ethiopia",
+    "geology",
+    "Strange Borders",
+    "map stories"
+   ],
+   "scenes": [
+    {
+     "cue": "The African Great Lakes hold",
+     "countries": [
+      "Tanzania",
+      "Uganda",
+      "Kenya"
+     ],
+     "focus": {
+      "lat": -2.0,
+      "lon": 33.0,
+      "span": 12.0
+     },
+     "labels": [
+      {
+       "name": "Lake Victoria",
+       "lat": -1.0,
+       "lon": 33.0
+      }
+     ]
+    },
+    {
+     "cue": "Shared by ten nations including",
+     "countries": [
+      "Democratic Republic of the Congo",
+      "Rwanda",
+      "Burundi"
+     ],
+     "focus": {
+      "lat": -4.5,
+      "lon": 29.5,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Lake Tanganyika",
+       "lat": -6.5,
+       "lon": 29.5
+      }
+     ]
+    },
+    {
+     "cue": "These massive water bodies formed",
+     "countries": [
+      "Malawi",
+      "Mozambique",
+      "Zambia"
+     ],
+     "focus": {
+      "lat": -12.0,
+      "lon": 34.5,
+      "span": 12.0
+     },
+     "labels": [
+      {
+       "name": "Lake Malawi",
+       "lat": -13.5,
+       "lon": 34.5
+      }
+     ]
+    },
+    {
+     "cue": "This vital liquid vault",
+     "countries": [
+      "Ethiopia",
+      "Kenya"
+     ],
+     "focus": {
+      "lat": 3.0,
+      "lon": 36.0,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Lake Turkana",
+       "lat": 3.5,
+       "lon": 36.0
+      }
+     ]
+    }
+   ],
+   "topic": "How the East African Rift is creating the Afar Depression, where three tectonic plates are actively tearing a continent apart",
+   "map": {
+    "cue": "The African Great Lakes hold",
+    "countries": [
+     "Tanzania",
+     "Uganda",
+     "Kenya"
+    ],
+    "focus": {
+     "lat": -2.0,
+     "lon": 33.0,
+     "span": 12.0
+    },
+    "labels": [
+     {
+      "name": "Lake Victoria",
+      "lat": -1.0,
+      "lon": 33.0
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/African_Great_Lakes"
+   ]
+  },
+  {
+   "title": "Lagos: Africa's Fastest-Growing Coastal Megacity",
+   "thumb_words": "Lagos Sinking Fast",
+   "text": "Home to over twenty million people, Lagos handles eighty-eight percent of Nigeria's exports. This massive West African port sits on low-lying barrier islands and sand spits fringing the Lagos Lagoon. Rapid population growth drives intense urban expansion across these fragile coastal defenses. Consequently, rising sea levels and Atlantic erosion now threaten the entire metropolitan area. Engineering projects like the Lekki deep-sea port push further into the ocean as the city races the rising tide. Like this map mystery and subscribe for more.",
+   "description": "Lagos, Nigeria, stands as Africa's most populous urban area and one of the fastest-growing megacities in the world, with an estimated population between 17 and 21 million residents. Spanning southwest Nigeria, the city's unique geography is shaped by creeks, the Lagos Lagoon, and protective Atlantic barrier islands and sand spits like Bar Beach stretching up to one hundred kilometers.\n\nAs a vital economic engine, Lagos serves as the leading financial centre of West and Central Africa, managing three major ports—Apapa, Tin Can Island, and Lekki—alongside four expressways and a modern urban rail transit system that handles 88% of Nigeria's exports.\n\nHowever, this rapid urbanization and geographic positioning place the sprawling port city on the frontline of climate change. The combination of intense population pressure, fragile barrier island geography, rising sea levels, and fierce Atlantic erosion creates severe environmental vulnerabilities for the entire metropolitan landscape.",
+   "tags": [
+    "Lagos",
+    "Nigeria",
+    "West Africa",
+    "Megacity",
+    "Urban Geography",
+    "Sea Level Rise",
+    "Atlantic Ocean",
+    "Coastal Erosion",
+    "Lekki Port",
+    "African Cities",
+    "Population Growth",
+    "Infrastructure",
+    "Strange Borders",
+    "World Geography"
+   ],
+   "scenes": [
+    {
+     "cue": "Home to over twenty million people",
+     "countries": [
+      "Nigeria"
+     ],
+     "focus": {
+      "lat": 6.5244,
+      "lon": 3.3792,
+      "span": 4.0
+     },
+     "labels": [
+      {
+       "name": "Lagos",
+       "lat": 6.5244,
+       "lon": 3.3792
+      }
+     ]
+    },
+    {
+     "cue": "fringing the Lagos Lagoon",
+     "countries": [
+      "Nigeria"
+     ],
+     "focus": {
+      "lat": 6.4531,
+      "lon": 3.4258,
+      "span": 1.5
+     },
+     "labels": [
+      {
+       "name": "Lagos Lagoon",
+       "lat": 6.5,
+       "lon": 3.6
+      }
+     ]
+    },
+    {
+     "cue": "threaten the entire metropolitan area",
+     "countries": [
+      "Nigeria"
+     ],
+     "focus": {
+      "lat": 6.4281,
+      "lon": 3.4219,
+      "span": 1.0
+     },
+     "labels": [
+      {
+       "name": "Atlantic Ocean",
+       "lat": 6.35,
+       "lon": 3.45
+      }
+     ]
+    },
+    {
+     "cue": "push further into the ocean",
+     "countries": [
+      "Nigeria"
+     ],
+     "focus": {
+      "lat": 6.45,
+      "lon": 3.62,
+      "span": 0.8
+     },
+     "labels": [
+      {
+       "name": "Lekki Port",
+       "lat": 6.0389,
+       "lon": 4.2389
+      }
+     ]
+    }
+   ],
+   "topic": "How the rapid expansion of Lagos is creating a sprawling coastal megacity threatened by rising sea levels and Atlantic erosion",
+   "map": {
+    "cue": "Home to over twenty million people",
+    "countries": [
+     "Nigeria"
+    ],
+    "focus": {
+     "lat": 6.5244,
+     "lon": 3.3792,
+     "span": 4.0
+    },
+    "labels": [
+     {
+      "name": "Lagos",
+      "lat": 6.5244,
+      "lon": 3.3792
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lagos"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -260,6 +510,11 @@
    "topic": "How the Roman Empire's reliance on the Annona grain supply route reshaped North African agriculture",
    "date": "2026-12-30",
    "video_id": "2JE509VEtqU"
+  },
+  {
+   "topic": "Why the Nile flows north through Egypt while defying the gravitational slope of the African continent",
+   "date": "2026-12-30",
+   "video_id": "06fh_RH0wnI"
   }
  ]
 }
