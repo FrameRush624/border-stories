@@ -21,124 +21,6 @@
  ],
  "queue": [
   {
-   "title": "Egypt's Desert Depression Project",
-   "thumb_words": "Flooding the Desert",
-   "text": "During the Western Desert campaign of World War II, British and Axis armies clashed just sixty-six miles from Alexandria at El Alamein. This rugged terrain anchored a massive natural basin plunging sixty feet below sea level known as the Qattara Depression. Engineers later proposed channeling Mediterranean seawater into this giant sinkhole. Evaporation would spin massive hydroelectric turbines and alter local weather patterns, transforming arid Egyptian sands into fertile microclimates. Like this map mystery and subscribe for more.",
-   "description": "During the Western Desert campaign of World War II, British and Axis armies clashed just sixty-six miles from Alexandria at El Alamein. This rugged terrain anchored a massive natural basin plunging sixty feet below sea level known as the Qattara Depression.\n\nEngineers later proposed channeling Mediterranean seawater into this giant sinkhole. Evaporation would spin massive hydroelectric turbines and alter local weather patterns, transforming arid Egyptian sands into fertile microclimates.\n\nStrange Borders explores the fascinating intersection of physical geography, world history, and ambitious human infrastructure projects that could permanently alter the map.",
-   "tags": [
-    "Qattara Depression",
-    "Egypt geography",
-    "World War II",
-    "El Alamein",
-    "Western Desert",
-    "North Africa",
-    "Mediterranean Sea",
-    "hydroelectric power",
-    "desert engineering",
-    "geography history",
-    "strange borders",
-    "map stories",
-    "Alexandria",
-    "military history"
-   ],
-   "scenes": [
-    {
-     "cue": "at El Alamein",
-     "countries": [
-      "Egypt"
-     ],
-     "focus": {
-      "lat": 30.84,
-      "lon": 28.95,
-      "span": 8.0
-     },
-     "labels": [
-      {
-       "name": "El Alamein",
-       "lat": 30.84,
-       "lon": 28.95
-      }
-     ]
-    },
-    {
-     "cue": "Qattara Depression",
-     "countries": [
-      "Egypt"
-     ],
-     "focus": {
-      "lat": 29.58,
-      "lon": 27.38,
-      "span": 6.0
-     },
-     "labels": [
-      {
-       "name": "Qattara Depression",
-       "lat": 29.58,
-       "lon": 27.38
-      }
-     ]
-    },
-    {
-     "cue": "Mediterranean seawater",
-     "countries": [
-      "Egypt"
-     ],
-     "focus": {
-      "lat": 31.2,
-      "lon": 29.9,
-      "span": 8.0
-     },
-     "labels": [
-      {
-       "name": "Mediterranean Sea",
-       "lat": 31.5,
-       "lon": 29.0
-      }
-     ]
-    },
-    {
-     "cue": "fertile microclimates",
-     "countries": [
-      "Egypt"
-     ],
-     "focus": {
-      "lat": 29.5,
-      "lon": 28.0,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Qattara Basin",
-       "lat": 29.58,
-       "lon": 27.38
-      }
-     ]
-    }
-   ],
-   "topic": "How the Qattara Depression could transform Egypt's climate by flooding a desert with seawater",
-   "map": {
-    "cue": "at El Alamein",
-    "countries": [
-     "Egypt"
-    ],
-    "focus": {
-     "lat": 30.84,
-     "lon": 28.95,
-     "span": 8.0
-    },
-    "labels": [
-     {
-      "name": "El Alamein",
-      "lat": 30.84,
-      "lon": 28.95
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/First_Battle_of_El_Alamein"
-   ]
-  },
-  {
    "title": "How Justinian's General Conquered North Africa",
    "thumb_words": "Lost Empire Restored",
    "text": "When Emperor Justinian sent his general Belisarius to conquer the Vandal Kingdom in North Africa in 533, the swift victory instantly restored Roman control over the western Mediterranean. This crucial military campaign secured vital territory and boosted the empire's annual revenue by over a million solidi. Justinian achieved his ambitious partial restoration of the western empire through brilliant generalship, reshaping Mediterranean geopolitics. Like this map mystery and subscribe for more.",
@@ -493,6 +375,11 @@
    "topic": "Why Madagascar has plant and animal species found nowhere else on the planet",
    "date": "2026-12-29",
    "video_id": "5Y69sPs2yBI"
+  },
+  {
+   "topic": "How the Qattara Depression could transform Egypt's climate by flooding a desert with seawater",
+   "date": "2026-12-30",
+   "video_id": "ZRWjeewAdG0"
   }
  ]
 }
