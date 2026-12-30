@@ -34,6 +34,9 @@ jobs:
       - name: Install HyperFrames and GSAP
         run: npm install --no-save hyperframes gsap
 
+      - name: Install bot Python dependencies
+        run: python -m pip install -r requirements-long.txt
+
       - name: Validate Python syntax
         run: python -m py_compile border_bot.py
 
@@ -41,26 +44,36 @@ jobs:
         run: |
           mkdir -p work_hyperframes_test
           curl -fsSL "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson" -o work_hyperframes_test/countries.json
+          cp work_hyperframes_test/countries.json work_hyperframes_test/ne_50m.json
 
       - name: Create real-border test scene
         run: |
           cat > work_hyperframes_test/scene.json <<'JSON'
           {
             "countries": ["Portugal", "Spain"],
-            "focus": {"lon": -6.5, "lat": 39.4, "span": 6.5},
+            "focus": {"lon": -6.5, "lat": 39.4, "span": 35},
             "labels": [{"name": "BADAJOZ", "lon": -6.9707, "lat": 38.8794}]
           }
           JSON
 
-      - name: Render HyperFrames MP4 from Natural Earth data
+      - name: Render through border_bot.py HyperFrames integration
+        env:
+          USE_HYPERFRAMES: "1"
         run: |
-          node hyperframes-render.mjs \
-            --scene work_hyperframes_test/scene.json \
-            --geojson work_hyperframes_test/countries.json \
-            --output work_hyperframes_test/hyperframes-integration.mp4 \
-            --duration 5 \
-            --width 1080 \
-            --height 1920
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import border_bot
+          import long_bot
+
+          work = Path("work_hyperframes_test")
+          border_bot.WORK = work
+          long_bot.WORK = work
+          scene = json.loads((work / "scene.json").read_text(encoding="utf-8"))
+          output = work / "hyperframes-integration.mp4"
+          border_bot.animate(scene, output, 5, 1080, 1920)
+          print(f"Bot integration rendered: {output} ({output.stat().st_size} bytes)")
+          PY
 
       - name: Verify MP4 dimensions and duration
         run: |
