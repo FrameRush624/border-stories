@@ -21,137 +21,6 @@
  ],
  "queue": [
   {
-   "title": "Africa's Giant Freshwater Vault",
-   "thumb_words": "Africa's Giant Lakes",
-   "text": "The African Great Lakes hold a staggering twenty-five percent of Earth's unfrozen surface freshwater. Shared by ten nations including Kenya, Tanzania, and Uganda, these massive water bodies formed inside the deep fractures of the East African Rift. This ancient tectonic trench traps immense volumes of rain, creating aquatic habitats that support ten percent of all global fish species. This vital liquid vault exists because splitting continental crust accidentally carved the planet's most prolific freshwater basins. Like this map mystery and subscribe for more.",
-   "description": "Discover how the African Great Lakes hold twenty-five percent of the planet's unfrozen surface freshwater. Spanning ten countries including Kenya, Tanzania, Uganda, and the Democratic Republic of the Congo, these massive water bodies formed inside the deep fractures of the East African Rift.\n\nThis tectonic trench traps vast amounts of rain, creating unique aquatic habitats that sustain ten percent of the world's fish species. Learn how continental rifting accidentally carved out the planet's most prolific freshwater basins, sustaining millions across East Africa.\n\nJoin us at Strange Borders as we explore the physical geography, hidden histories, and surprising facts behind the world's most fascinating landscapes and maps.",
-   "tags": [
-    "African Great Lakes",
-    "East African Rift",
-    "Lake Victoria",
-    "Lake Tanganyika",
-    "Lake Malawi",
-    "Lake Turkana",
-    "geography",
-    "tectonic plates",
-    "freshwater",
-    "Africa geography",
-    "Uganda",
-    "Kenya",
-    "Tanzania",
-    "Democratic Republic of the Congo",
-    "Ethiopia",
-    "geology",
-    "Strange Borders",
-    "map stories"
-   ],
-   "scenes": [
-    {
-     "cue": "The African Great Lakes hold",
-     "countries": [
-      "Tanzania",
-      "Uganda",
-      "Kenya"
-     ],
-     "focus": {
-      "lat": -2.0,
-      "lon": 33.0,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Lake Victoria",
-       "lat": -1.0,
-       "lon": 33.0
-      }
-     ]
-    },
-    {
-     "cue": "Shared by ten nations including",
-     "countries": [
-      "Democratic Republic of the Congo",
-      "Rwanda",
-      "Burundi"
-     ],
-     "focus": {
-      "lat": -4.5,
-      "lon": 29.5,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Lake Tanganyika",
-       "lat": -6.5,
-       "lon": 29.5
-      }
-     ]
-    },
-    {
-     "cue": "These massive water bodies formed",
-     "countries": [
-      "Malawi",
-      "Mozambique",
-      "Zambia"
-     ],
-     "focus": {
-      "lat": -12.0,
-      "lon": 34.5,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Lake Malawi",
-       "lat": -13.5,
-       "lon": 34.5
-      }
-     ]
-    },
-    {
-     "cue": "This vital liquid vault",
-     "countries": [
-      "Ethiopia",
-      "Kenya"
-     ],
-     "focus": {
-      "lat": 3.0,
-      "lon": 36.0,
-      "span": 8.0
-     },
-     "labels": [
-      {
-       "name": "Lake Turkana",
-       "lat": 3.5,
-       "lon": 36.0
-      }
-     ]
-    }
-   ],
-   "topic": "How the East African Rift is creating the Afar Depression, where three tectonic plates are actively tearing a continent apart",
-   "map": {
-    "cue": "The African Great Lakes hold",
-    "countries": [
-     "Tanzania",
-     "Uganda",
-     "Kenya"
-    ],
-    "focus": {
-     "lat": -2.0,
-     "lon": 33.0,
-     "span": 12.0
-    },
-    "labels": [
-     {
-      "name": "Lake Victoria",
-      "lat": -1.0,
-      "lon": 33.0
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/African_Great_Lakes"
-   ]
-  },
-  {
    "title": "Lagos: Africa's Fastest-Growing Coastal Megacity",
    "thumb_words": "Lagos Sinking Fast",
    "text": "Home to over twenty million people, Lagos handles eighty-eight percent of Nigeria's exports. This massive West African port sits on low-lying barrier islands and sand spits fringing the Lagos Lagoon. Rapid population growth drives intense urban expansion across these fragile coastal defenses. Consequently, rising sea levels and Atlantic erosion now threaten the entire metropolitan area. Engineering projects like the Lekki deep-sea port push further into the ocean as the city races the rising tide. Like this map mystery and subscribe for more.",
@@ -515,6 +384,11 @@
    "topic": "Why the Nile flows north through Egypt while defying the gravitational slope of the African continent",
    "date": "2026-12-30",
    "video_id": "06fh_RH0wnI"
+  },
+  {
+   "topic": "How the East African Rift is creating the Afar Depression, where three tectonic plates are actively tearing a continent apart",
+   "date": "2026-12-30",
+   "video_id": "qjH6HFiBTVM"
   }
  ]
 }
