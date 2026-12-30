@@ -1303,12 +1303,45 @@ def run_guantanamo_pair():
     short_voice = WORK / "guantanamo_short.mp3"
     short_words = guantanamo_speak(short_item["text"], short_voice)
     short_duration = max(1.0, bot.sure_al(short_voice) + 0.4)
-    short_map = {"countries": ["Cuba", "United States of America"],
-                 "focus": {"lon": -78.7, "lat": 21.8, "span": 14},
-                 "labels": [{"name": "GUANTANAMO BAY", "lon": -75.15, "lat": 19.9}]}
-    short_cover_img = thumbnail(short_map, "BASE INSIDE CUBA", 1080, 1920)
+    short_focus = {"lon": -77.6, "lat": 20.5}
+    short_beats = [
+        ("There's a US military base inside Cuba", 42),
+        ("The story began in 1903", 30),
+        ("Then, in 1934", 23),
+        ("When Fidel Castro took power", 17),
+        ("Today, the United States still operates the base", 13),
+    ]
+    short_timeline = []
+    for index, (cue, span) in enumerate(short_beats):
+        fallback = short_duration * index / len(short_beats)
+        start_at = cue_time(short_item["text"], short_words, cue, short_duration, fallback)
+        short_timeline.append((start_at, span, cue))
+    short_timeline.sort(key=lambda item: item[0])
+    short_scenes = []
+    for index, (start_at, span, cue) in enumerate(short_timeline):
+        end_at = short_timeline[index + 1][0] if index + 1 < len(short_timeline) else short_duration
+        scene_duration = max(1.0, end_at - start_at)
+        short_map = {
+            "countries": ["Cuba", "United States of America"],
+            "focus": {**short_focus, "span": span},
+            "labels": [{"name": "GUANTANAMO BAY", "lon": -75.15, "lat": 19.9}],
+        }
+        scene_file = WORK / f"guantanamo_short_scene_{index}.mp4"
+        animate(short_map, scene_file, scene_duration, 1080, 1920)
+        short_scenes.append(scene_file)
+        print(f"Short visual beat {index + 1}/{len(short_timeline)}: {cue} ({scene_duration:.1f}s)", flush=True)
+    short_scene_list = WORK / "guantanamo_short_scene_list.txt"
+    short_scene_list.write_text(
+        "\\n".join(f"file '{p.resolve().as_posix()}'" for p in short_scenes),
+        encoding="utf-8",
+    )
     short_scene = WORK / "guantanamo_short_scene.mp4"
-    animate(short_map, short_scene, short_duration, 1080, 1920, cover=short_cover_img)
+    L.ff("-f", "concat", "-safe", "0", "-i", short_scene_list, "-c", "copy", short_scene)
+    short_cover_img = thumbnail({
+        "countries": ["Cuba", "United States of America"],
+        "focus": {**short_focus, "span": 20},
+        "labels": [{"name": "GUANTANAMO BAY", "lon": -75.15, "lat": 19.9}],
+    }, "BASE INSIDE CUBA", 1080, 1920)
     short_subs = WORK / "guantanamo_short.ass"
     bot.altyazi_yaz(short_item["text"], "", short_duration, short_words, short_subs)
     short_music = WORK / "guantanamo_short_music.mp3"
