@@ -1332,7 +1332,7 @@ def run_guantanamo_pair():
         print(f"Short visual beat {index + 1}/{len(short_timeline)}: {cue} ({scene_duration:.1f}s)", flush=True)
     short_scene_list = WORK / "guantanamo_short_scene_list.txt"
     short_scene_list.write_text(
-        "\\n".join(f"file '{p.resolve().as_posix()}'" for p in short_scenes),
+        "\n".join(f"file '{p.resolve().as_posix()}'" for p in short_scenes),
         encoding="utf-8",
     )
     short_scene = WORK / "guantanamo_short_scene.mp4"
