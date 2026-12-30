@@ -1330,13 +1330,18 @@ def run_guantanamo_pair():
         animate(short_map, scene_file, scene_duration, 1080, 1920)
         short_scenes.append(scene_file)
         print(f"Short visual beat {index + 1}/{len(short_timeline)}: {cue} ({scene_duration:.1f}s)", flush=True)
-    short_scene_list = WORK / "guantanamo_short_scene_list.txt"
-    short_scene_list.write_text(
-        "\n".join(f"file '{p.resolve().as_posix()}'" for p in short_scenes),
-        encoding="utf-8",
-    )
+    missing_scenes = [str(p) for p in short_scenes if not p.exists() or p.stat().st_size == 0]
+    if missing_scenes:
+        raise RuntimeError("Short scene render missing or empty: " + ", ".join(missing_scenes))
     short_scene = WORK / "guantanamo_short_scene.mp4"
-    L.ff("-f", "concat", "-safe", "0", "-i", short_scene_list, "-c", "copy", short_scene)
+    concat_inputs = []
+    concat_labels = []
+    for index, scene_file in enumerate(short_scenes):
+        concat_inputs.extend(["-i", str(scene_file.resolve())])
+        concat_labels.append(f"[{index}:v]")
+    concat_filter = "".join(concat_labels) + f"concat=n={len(short_scenes)}:v=1:a=0[v]"
+    L.ff(*concat_inputs, "-filter_complex", concat_filter, "-map", "[v]",
+         "-an", *L.ENC, "-movflags", "+faststart", short_scene)
     short_cover_img = thumbnail({
         "countries": ["Cuba", "United States of America"],
         "focus": {**short_focus, "span": 20},
