@@ -211,7 +211,30 @@ def final_map(names, focus, labels, w, h, ss=2):
 
 
 def animate(shot, out, duration, w, h, cover=None):
-    """World view, zoom in, border draws itself, slow push-in."""
+    """Use HyperFrames only when explicitly enabled; retain the existing renderer by default."""
+    if os.environ.get("USE_HYPERFRAMES", "0").strip() == "1" and cover is None:
+        geo_res = "50m" if float((shot.get("focus") or {}).get("span", 25)) > 25 else "10m"
+        geo_path = WORK / f"ne_{geo_res}.json"
+        if not geo_path.exists():
+            geo(geo_res)
+        scene_path = Path(out).with_suffix(".hyperframes.json")
+        scene_path.write_text(json.dumps(shot, ensure_ascii=False), encoding="utf-8")
+        cmd = [
+            "node", "hyperframes-render.mjs",
+            "--scene", str(scene_path.resolve()),
+            "--geojson", str(geo_path.resolve()),
+            "--output", str(Path(out).resolve()),
+            "--duration", f"{float(duration):.3f}",
+            "--width", str(w),
+            "--height", str(h),
+        ]
+        print("HyperFrames map render:", " ".join(cmd), flush=True)
+        result = subprocess.run(cmd, check=False)
+        if result.returncode != 0:
+            raise RuntimeError(f"HyperFrames render failed with exit code {result.returncode}")
+        if not Path(out).exists() or Path(out).stat().st_size < 1000:
+            raise RuntimeError("HyperFrames did not produce a valid MP4 output")
+        return
     names, focus, labels = scene(shot)
     lon, lat, span = focus
     still, px1 = final_map(names, focus, labels, w, h)
