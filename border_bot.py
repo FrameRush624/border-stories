@@ -201,7 +201,12 @@ def final_map(names, focus, labels, w, h, ss=2):
             label_size = 56 * ss
             while label_size > 28 * ss and d.textlength(label_text, font=ImageFont.truetype(FONT, label_size)) > w * ss * 0.42:
                 label_size -= 2 * ss
-            text(d, (x, y - 40 * ss), label_text, label_size, stroke=4 * ss)
+            label_font = ImageFont.truetype(FONT, label_size)
+            label_width = d.textlength(label_text, font=label_font)
+            half_label = label_width / 2
+            label_x = min(max(x, half_label + 12 * ss), img.width - half_label - 12 * ss)
+            label_y = min(max(y - 40 * ss, label_size / 2 + 12 * ss), img.height - label_size / 2 - 12 * ss)
+            text(d, (label_x, label_y), label_text, label_size, stroke=4 * ss)
     return img.resize((w, h), Image.LANCZOS), px
 
 
@@ -272,9 +277,12 @@ def thumbnail(shot, words, w=1280, h=720):
         sd.line([(0, y), (w, y)], fill=int(235 * (1 - (y / top) ** 2)))
     img = Image.composite(Image.new("RGB", (w, h), "black"), img, shade)
     d = ImageDraw.Draw(img)
-    r = int(min(w, h) * 0.17)
-    cy = h * 0.62
-    d.ellipse([w / 2 - r, cy - r, w / 2 + r, cy + r], outline=(255, 40, 40), width=max(10, w // 100))
+    r = int(min(w, h) * 0.085)
+    # Place the marker on the real Guantanamo Bay coordinates, not at frame center.
+    target_x, target_y = px(-75.15, 19.9)
+    marker_x, marker_y = target_x / 2, target_y / 2
+    d.ellipse([marker_x - r, marker_y - r, marker_x + r, marker_y + r],
+              outline=(255, 40, 40), width=max(8, min(w, h) // 140))
     half_x = span * 1.05 / 2
     half_y = half_x * h / w * math.cos(math.radians(lat))
     for n in names[:2]:
@@ -1213,7 +1221,7 @@ def guantanamo_speak(value, path):
 def guantanamo_shot(cue, query, focus_span=18):
     return [
         {"type": "image", "cue": cue, "query": query},
-        {"type": "map", "cue": cue, "countries": ["Cuba", "United States of America"],
+        {"type": "map", "cue": "", "countries": ["Cuba", "United States of America"],
          "focus": {"lon": -78.7, "lat": 21.8, "span": focus_span},
          "labels": [{"name": "GUANTANAMO BAY", "lon": -75.15, "lat": 19.9}]}
     ]
@@ -1256,6 +1264,8 @@ def run_guantanamo_pair():
     global WORK, SPECIAL_STRICT_TTS
     WORK = Path("work_guantanamo")
     L.WORK = WORK
+    # Special preview reruns must never reuse stale shots from a previous render.
+    shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(exist_ok=True)
     SPECIAL_STRICT_TTS = True
     bot.VOICE = "en-US-AndrewNeural"
