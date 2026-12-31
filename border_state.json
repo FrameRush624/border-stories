@@ -19,7 +19,252 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Surtsey: Earth's Newest Botanical Laboratory",
+   "thumb_words": "Birth of Surtsey",
+   "text": "Off Iceland's southern coast, a volcanic eruption birthed the island of Surtsey in 1963, creating a totally sterile patch of land. Because scientists strictly control access, this newborn island became a pristine natural laboratory for primary botanical succession. Wind and ocean currents carried the first seeds across the Atlantic, while nesting seabirds fertilized the volcanic ash with nitrogen. Today, lush mosses and vascular plants carpet the once-barren rock, revealing how life colonizes the earth. Like this map mystery and subscribe for more.",
+   "description": "Discover how the volcanic island of Surtsey off the coast of Iceland became one of the world's most unique natural laboratories for primary botanical succession. Formed by an undersea eruption in 1963, the completely sterile island offered scientists a rare blank slate to study how plant and animal life naturally colonize barren land.\n\nStrict quarantine regulations protect Surtsey from human interference, allowing researchers to track every stage of ecological development in real time. Wind-borne seeds, drifting organic matter, and migratory seabirds all play vital roles in transforming raw volcanic ash into a thriving ecosystem.\n\nJoin Strange Borders as we explore the fascinating geography, geology, and biology of Iceland's youngest island. Subscribe for more untold stories of our planet's most remarkable landscapes and borders.",
+   "tags": [
+    "Surtsey",
+    "Iceland",
+    "volcano",
+    "botanical succession",
+    "ecology",
+    "island formation",
+    "Mid-Atlantic Ridge",
+    "geology",
+    "biology",
+    "science",
+    "nature",
+    "North Atlantic",
+    "natural laboratory",
+    "volcanic ash",
+    "ecosystems"
+   ],
+   "scenes": [
+    {
+     "cue": "Off Iceland's southern coast",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 63.3,
+      "lon": -20.6,
+      "span": 5.0
+     },
+     "labels": [
+      {
+       "name": "Surtsey",
+       "lat": 63.3,
+       "lon": -20.6
+      }
+     ]
+    },
+    {
+     "cue": "strictly control access",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 63.3,
+      "lon": -20.6,
+      "span": 1.0
+     },
+     "labels": [
+      {
+       "name": "Surtsey Island",
+       "lat": 63.3,
+       "lon": -20.6
+      }
+     ]
+    },
+    {
+     "cue": "carried the first seeds",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 64.1,
+      "lon": -21.9,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Iceland",
+       "lat": 64.1,
+       "lon": -21.9
+      },
+      {
+       "name": "Surtsey",
+       "lat": 63.3,
+       "lon": -20.6
+      }
+     ]
+    },
+    {
+     "cue": "once-barren rock",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 63.3,
+      "lon": -20.6,
+      "span": 1.0
+     },
+     "labels": [
+      {
+       "name": "Surtsey",
+       "lat": 63.3,
+       "lon": -20.6
+      }
+     ]
+    }
+   ],
+   "reject_topic": false,
+   "topic": "Why the volcanic island of Surtsey off Iceland serves as a pristine natural laboratory for primary botanical succession",
+   "map": {
+    "cue": "Off Iceland's southern coast",
+    "countries": [
+     "Iceland"
+    ],
+    "focus": {
+     "lat": 63.3,
+     "lon": -20.6,
+     "span": 5.0
+    },
+    "labels": [
+     {
+      "name": "Surtsey",
+      "lat": 63.3,
+      "lon": -20.6
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Iceland"
+   ]
+  },
+  {
+   "title": "Where Two Oceans Meet and Create Monster Waves",
+   "thumb_words": "Agulhas Current Danger",
+   "text": "Off South Africa's southern tip, container ships face sudden monster waves generated where the warm Agulhas Current meets the cold Benguela Current. While many assume the Cape of Good Hope is Africa's southern extreme, Cape Agulhas sits one hundred fifty kilometers further east. Here, converging ocean waters clash and turn back on themselves, creating violent seas that once challenged Portuguese explorer Bartolomeu Dias in fourteen eighty-seven. Like this map mystery and subscribe for more.",
+   "description": "The waters off South Africa's southern coast are among the most treacherous in maritime history, largely due to the unique convergence of major ocean currents. A common misconception places the Cape of Good Hope at the southern tip of the African continent and marks it as the dividing line between the Atlantic and Indian Oceans. In reality, Cape Agulhas sits approximately one hundred fifty kilometers to the east-southeast, marking the true geographic southern extreme of the continent.\n\nAt this dynamic marine crossroads, the warm-water Agulhas Current flowing down the east coast collides with the cold-water Benguela Current surging up from the Atlantic. This volatile thermal meeting point fluctuates dynamically between Cape Agulhas and Cape Point, creating massive, unpredictable rogue waves that pose severe hazards to modern container shipping.\n\nHistorically, this geographic hurdle shaped global trade routes. When Portuguese explorer Bartolomeu Dias first rounded the nearby Cape of Good Hope in fourteen eighty-seven, he opened a crucial maritime passage that allowed European traders to bypass overland routes and establish direct commercial links with the Far East. Today, massive cargo vessels navigating these same waters must contend with the formidable physical forces generated where two mighty oceans clash.",
+   "tags": [
+    "Agulhas Current",
+    "Cape of Good Hope",
+    "Cape Agulhas",
+    "South Africa geography",
+    "ocean currents",
+    "rogue waves",
+    "maritime history",
+    "Bartolomeu Dias",
+    "container shipping",
+    "Benguela Current",
+    "African coastline",
+    "world geography",
+    "trade routes",
+    "strange borders"
+   ],
+   "scenes": [
+    {
+     "cue": "Off South Africa's southern tip",
+     "countries": [
+      "South Africa"
+     ],
+     "focus": {
+      "lat": -34.8,
+      "lon": 20.0,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Cape Agulhas",
+       "lat": -34.829,
+       "lon": 20.004
+      }
+     ]
+    },
+    {
+     "cue": "Cape Agulhas sits one hundred fifty kilometers further east",
+     "countries": [
+      "South Africa"
+     ],
+     "focus": {
+      "lat": -34.35,
+      "lon": 18.47,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Cape of Good Hope",
+       "lat": -34.357,
+       "lon": 18.472
+      }
+     ]
+    },
+    {
+     "cue": "creating violent seas that once challenged Portuguese explorer",
+     "countries": [
+      "Portugal",
+      "South Africa"
+     ],
+     "focus": {
+      "lat": 15.0,
+      "lon": -10.0,
+      "span": 70.0
+     },
+     "labels": [
+      {
+       "name": "Lisbon",
+       "lat": 38.722,
+       "lon": -9.139
+      }
+     ]
+    },
+    {
+     "cue": "Subscribe to Strange Borders",
+     "countries": [
+      "South Africa"
+     ],
+     "focus": {
+      "lat": -30.0,
+      "lon": 25.0,
+      "span": 40.0
+     },
+     "labels": [
+      {
+       "name": "South Africa",
+       "lat": -30.559,
+       "lon": 22.937
+      }
+     ]
+    }
+   ],
+   "topic": "How the Agulhas Current off the coast of South Africa generates rogue waves that threaten modern container shipping",
+   "map": {
+    "cue": "Off South Africa's southern tip",
+    "countries": [
+     "South Africa"
+    ],
+    "focus": {
+     "lat": -34.8,
+     "lon": 20.0,
+     "span": 15.0
+    },
+    "labels": [
+     {
+      "name": "Cape Agulhas",
+      "lat": -34.829,
+      "lon": 20.004
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -313,6 +558,11 @@
    "topic": "Why the Amazon River's mouth features a colossal tidal bore known as the Pororoca that travels miles inland",
    "date": "2026-12-31",
    "video_id": "ktY2STaTBiM"
+  },
+  {
+   "topic": "How the ancient Kingdom of Aksum used the Red Sea trade network to mint a currency that dominated late antiquity",
+   "date": "2026-12-31",
+   "video_id": "AFWMoJ852gY"
   }
  ]
 }
