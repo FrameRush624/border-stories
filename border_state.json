@@ -19,135 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "Moving Mountains to Split a Continent",
-   "thumb_words": "Panama Canal Mountains",
-   "text": "The United States Army Corps of Engineers carved the Panama Canal through Central America by literally moving entire mountains. Workers excavated the treacherous continental divide between 1904 and 1914, while simultaneous mosquito eradication campaigns permanently altered the disease map of the Americas. This massive infrastructure triumph successfully connected the Atlantic and Pacific oceans for global maritime trade. Like this map mystery and subscribe for more.",
-   "description": "Discover how the creation of the Panama Canal required moving entire mountains and altering the disease map of the Americas. Before the United States Army Corps of Engineers completed construction between 1904 and 1914, Panama seceded from Colombia with American backing in 1903. This narrow isthmus between North and South America transformed global maritime trade by linking the Caribbean Sea and the Pacific Ocean.\n\nBuilt across the sovereign nation of Panama, the canal project required massive excavation through the continental divide alongside rigorous sanitation efforts that conquered tropical diseases. Decades later, the 1977 Torrijos-Carter Treaties transferred control of the waterway back to Panama.\n\nJoin Strange Borders for deep dives into world geography, historical maps, and incredible infrastructure feats that reshaped our planet.",
-   "tags": [
-    "Panama Canal",
-    "Panama",
-    "world geography",
-    "map history",
-    "infrastructure",
-    "US Army Corps of Engineers",
-    "Central America",
-    "maritime trade",
-    "geopolitics",
-    "history shorts",
-    "strange borders",
-    "engineering history"
-   ],
-   "scenes": [
-    {
-     "cue": "carved the Panama Canal through Central America",
-     "countries": [
-      "Panama",
-      "Colombia",
-      "Costa Rica"
-     ],
-     "focus": {
-      "lat": 8.537988,
-      "lon": -80.782127,
-      "span": 8.0
-     },
-     "labels": [
-      {
-       "name": "Panama Canal",
-       "lat": 9.15,
-       "lon": -79.9
-      }
-     ]
-    },
-    {
-     "cue": "treacherous continental divide between 1904 and 1914",
-     "countries": [
-      "Panama"
-     ],
-     "focus": {
-      "lat": 9.083333,
-      "lon": -79.683333,
-      "span": 1.5
-     },
-     "labels": [
-      {
-       "name": "Culebra Cut",
-       "lat": 9.08,
-       "lon": -79.65
-      }
-     ]
-    },
-    {
-     "cue": "disease map of the Americas",
-     "countries": [
-      "Panama",
-      "Colombia",
-      "Costa Rica"
-     ],
-     "focus": {
-      "lat": 9.0,
-      "lon": -80.0,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Panama City",
-       "lat": 8.9824,
-       "lon": -79.5199
-      }
-     ]
-    },
-    {
-     "cue": "Atlantic and Pacific oceans for global maritime trade",
-     "countries": [
-      "Panama"
-     ],
-     "focus": {
-      "lat": 9.0,
-      "lon": -79.5,
-      "span": 3.0
-     },
-     "labels": [
-      {
-       "name": "Pacific Ocean",
-       "lat": 8.7,
-       "lon": -79.4
-      },
-      {
-       "name": "Caribbean Sea",
-       "lat": 9.5,
-       "lon": -79.8
-      }
-     ]
-    }
-   ],
-   "topic": "How the creation of the Panama Canal required moving entire mountains and altering the disease map of the Americas",
-   "map": {
-    "cue": "carved the Panama Canal through Central America",
-    "countries": [
-     "Panama",
-     "Colombia",
-     "Costa Rica"
-    ],
-    "focus": {
-     "lat": 8.537988,
-     "lon": -80.782127,
-     "span": 8.0
-    },
-    "labels": [
-     {
-      "name": "Panama Canal",
-      "lat": 9.15,
-      "lon": -79.9
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Panama"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -421,6 +293,11 @@
    "topic": "How the shifting course of the Yellow River over four thousand years repeatedly altered China's agricultural heartland",
    "date": "2026-12-30",
    "video_id": "tKnK1trsRR8"
+  },
+  {
+   "topic": "How the creation of the Panama Canal required moving entire mountains and altering the disease map of the Americas",
+   "date": "2026-12-31",
+   "video_id": "NwIR7r3qv6Q"
   }
  ]
 }
