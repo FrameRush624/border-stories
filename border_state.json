@@ -21,131 +21,6 @@
  ],
  "queue": [
   {
-   "title": "Surtsey: Earth's Newest Botanical Laboratory",
-   "thumb_words": "Birth of Surtsey",
-   "text": "Off Iceland's southern coast, a volcanic eruption birthed the island of Surtsey in 1963, creating a totally sterile patch of land. Because scientists strictly control access, this newborn island became a pristine natural laboratory for primary botanical succession. Wind and ocean currents carried the first seeds across the Atlantic, while nesting seabirds fertilized the volcanic ash with nitrogen. Today, lush mosses and vascular plants carpet the once-barren rock, revealing how life colonizes the earth. Like this map mystery and subscribe for more.",
-   "description": "Discover how the volcanic island of Surtsey off the coast of Iceland became one of the world's most unique natural laboratories for primary botanical succession. Formed by an undersea eruption in 1963, the completely sterile island offered scientists a rare blank slate to study how plant and animal life naturally colonize barren land.\n\nStrict quarantine regulations protect Surtsey from human interference, allowing researchers to track every stage of ecological development in real time. Wind-borne seeds, drifting organic matter, and migratory seabirds all play vital roles in transforming raw volcanic ash into a thriving ecosystem.\n\nJoin Strange Borders as we explore the fascinating geography, geology, and biology of Iceland's youngest island. Subscribe for more untold stories of our planet's most remarkable landscapes and borders.",
-   "tags": [
-    "Surtsey",
-    "Iceland",
-    "volcano",
-    "botanical succession",
-    "ecology",
-    "island formation",
-    "Mid-Atlantic Ridge",
-    "geology",
-    "biology",
-    "science",
-    "nature",
-    "North Atlantic",
-    "natural laboratory",
-    "volcanic ash",
-    "ecosystems"
-   ],
-   "scenes": [
-    {
-     "cue": "Off Iceland's southern coast",
-     "countries": [
-      "Iceland"
-     ],
-     "focus": {
-      "lat": 63.3,
-      "lon": -20.6,
-      "span": 5.0
-     },
-     "labels": [
-      {
-       "name": "Surtsey",
-       "lat": 63.3,
-       "lon": -20.6
-      }
-     ]
-    },
-    {
-     "cue": "strictly control access",
-     "countries": [
-      "Iceland"
-     ],
-     "focus": {
-      "lat": 63.3,
-      "lon": -20.6,
-      "span": 1.0
-     },
-     "labels": [
-      {
-       "name": "Surtsey Island",
-       "lat": 63.3,
-       "lon": -20.6
-      }
-     ]
-    },
-    {
-     "cue": "carried the first seeds",
-     "countries": [
-      "Iceland"
-     ],
-     "focus": {
-      "lat": 64.1,
-      "lon": -21.9,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Iceland",
-       "lat": 64.1,
-       "lon": -21.9
-      },
-      {
-       "name": "Surtsey",
-       "lat": 63.3,
-       "lon": -20.6
-      }
-     ]
-    },
-    {
-     "cue": "once-barren rock",
-     "countries": [
-      "Iceland"
-     ],
-     "focus": {
-      "lat": 63.3,
-      "lon": -20.6,
-      "span": 1.0
-     },
-     "labels": [
-      {
-       "name": "Surtsey",
-       "lat": 63.3,
-       "lon": -20.6
-      }
-     ]
-    }
-   ],
-   "reject_topic": false,
-   "topic": "Why the volcanic island of Surtsey off Iceland serves as a pristine natural laboratory for primary botanical succession",
-   "map": {
-    "cue": "Off Iceland's southern coast",
-    "countries": [
-     "Iceland"
-    ],
-    "focus": {
-     "lat": 63.3,
-     "lon": -20.6,
-     "span": 5.0
-    },
-    "labels": [
-     {
-      "name": "Surtsey",
-      "lat": 63.3,
-      "lon": -20.6
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Iceland"
-   ]
-  },
-  {
    "title": "Where Two Oceans Meet and Create Monster Waves",
    "thumb_words": "Agulhas Current Danger",
    "text": "Off South Africa's southern tip, container ships face sudden monster waves generated where the warm Agulhas Current meets the cold Benguela Current. While many assume the Cape of Good Hope is Africa's southern extreme, Cape Agulhas sits one hundred fifty kilometers further east. Here, converging ocean waters clash and turn back on themselves, creating violent seas that once challenged Portuguese explorer Bartolomeu Dias in fourteen eighty-seven. Like this map mystery and subscribe for more.",
@@ -563,6 +438,11 @@
    "topic": "How the ancient Kingdom of Aksum used the Red Sea trade network to mint a currency that dominated late antiquity",
    "date": "2026-12-31",
    "video_id": "AFWMoJ852gY"
+  },
+  {
+   "topic": "Why the volcanic island of Surtsey off Iceland serves as a pristine natural laboratory for primary botanical succession",
+   "date": "2026-12-31",
+   "video_id": "JXJhG8EikkM"
   }
  ]
 }
