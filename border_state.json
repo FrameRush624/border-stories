@@ -19,129 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "The Amazon's Roaring Tidal Bore",
-   "thumb_words": "Amazon Pororoca Wave",
-   "text": "The Amazon River discharges more water than the next seven largest independent rivers combined. This colossal outflow meets the incoming Atlantic tide, triggering a massive tidal bore called the Pororoca. Ocean waters surge miles inland against the river's massive current, generating deafening waves that snap ancient trees and alter coastlines. This intense hydraulic collision happens because the river's immense volume collides head-on with ocean tides. Like this map mystery and subscribe for more.",
-   "description": "Discover the incredible power of the Amazon River, the largest river in the world by discharge volume, carrying an average of over 200,000 cubic meters of water per second into the Atlantic Ocean. This episode explores the fascinating physics behind the Pororoca, a colossal tidal bore that travels miles inland against the river's current.\n\nLearn how the immense volume of South America's greatest river system collides with incoming ocean tides to generate destructive waves that snap trees and reshape shores. From the headwaters in Peru to the massive discharge at the Atlantic mouth, explore the physical geography that makes this natural phenomenon possible.\n\nStrange Borders brings you surprising true stories from world geography, maps, and history. If you love exploring the physical wonders and hidden realities of our planet, subscribe for more micro-documentaries.",
-   "tags": [
-    "Amazon River",
-    "Pororoca",
-    "tidal bore",
-    "South America geography",
-    "natural wonders",
-    "river discharge",
-    "Atlantic Ocean",
-    "physical geography",
-    "world geography",
-    "Peru rivers",
-    "Brazil geography",
-    "strange geography",
-    "river currents",
-    "map history"
-   ],
-   "scenes": [
-    {
-     "cue": "The Amazon River discharges more water",
-     "countries": [
-      "Brazil",
-      "Peru"
-     ],
-     "focus": {
-      "lat": -3.4653,
-      "lon": -62.2159,
-      "span": 40
-     },
-     "labels": [
-      {
-       "name": "Amazon River",
-       "lat": -3.4653,
-       "lon": -62.2159
-      }
-     ]
-    },
-    {
-     "cue": "triggering a massive tidal bore called the Pororoca",
-     "countries": [
-      "Brazil"
-     ],
-     "focus": {
-      "lat": -0.1557,
-      "lon": -51.1595,
-      "span": 10
-     },
-     "labels": [
-      {
-       "name": "Pororoca",
-       "lat": -0.1557,
-       "lon": -51.1595
-      }
-     ]
-    },
-    {
-     "cue": "Ocean waters surge miles inland",
-     "countries": [
-      "Brazil"
-     ],
-     "focus": {
-      "lat": -0.05,
-      "lon": -50.5,
-      "span": 8
-     },
-     "labels": [
-      {
-       "name": "Atlantic Ocean",
-       "lat": 0.0,
-       "lon": -49.0
-      }
-     ]
-    },
-    {
-     "cue": "Subscribe to Strange Borders",
-     "countries": [
-      "Brazil",
-      "Peru"
-     ],
-     "focus": {
-      "lat": -3.4653,
-      "lon": -62.2159,
-      "span": 60
-     },
-     "labels": [
-      {
-       "name": "South America",
-       "lat": -8.7832,
-       "lon": -55.4915
-      }
-     ]
-    }
-   ],
-   "topic": "Why the Amazon River's mouth features a colossal tidal bore known as the Pororoca that travels miles inland",
-   "map": {
-    "cue": "The Amazon River discharges more water",
-    "countries": [
-     "Brazil",
-     "Peru"
-    ],
-    "focus": {
-     "lat": -3.4653,
-     "lon": -62.2159,
-     "span": 40
-    },
-    "labels": [
-     {
-      "name": "Amazon River",
-      "lat": -3.4653,
-      "lon": -62.2159
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Amazon_River"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -430,6 +308,11 @@
    "topic": "How Kinshasa and Brazzaville became the world's closest capital cities separated only by the rushing Congo River",
    "date": "2026-12-31",
    "video_id": "FpNwQ9ZSd-4"
+  },
+  {
+   "topic": "Why the Amazon River's mouth features a colossal tidal bore known as the Pororoca that travels miles inland",
+   "date": "2026-12-31",
+   "video_id": "ktY2STaTBiM"
   }
  ]
 }
