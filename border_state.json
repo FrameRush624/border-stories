@@ -21,144 +21,6 @@
  ],
  "queue": [
   {
-   "title": "World's Closest Capitals Across the Congo",
-   "thumb_words": "Closest Capital Cities",
-   "text": "Kinshasa and Brazzaville are the world's closest capital cities, sitting just miles apart across the rushing Congo River. Centuries ago, Teke and Humbu people inhabited this commercial hub. In eighteen eighty-one, European powers founded Léopoldville on the southern bank, which later became Kinshasa, the massive capital of the Democratic Republic of the Congo. Today, these two thriving metropolitan centers face each other directly across the water. Like this map mystery and subscribe for more.",
-   "description": "Discover how Kinshasa and Brazzaville became the world's closest capital cities, separated only by the powerful Congo River.\n\nOriginally inhabited for centuries by the Teke and Humbu people, the region transformed into a vital commercial hub during the nineteenth century. In 1881, the site on the southern bank was established as Léopoldville, which eventually grew into Kinshasa—now the bustling capital and economic heart of the Democratic Republic of the Congo, housing nearly eighteen point five million people by 2026.\n\nDirectly across the river sits Brazzaville, creating a unique geographic phenomenon where two national capitals face each other across a shared waterway. Explore the fascinating history, geography, and human stories behind the world's most surprising urban neighbors.\n\nSubscribe to Strange Borders for more fascinating geography, maps, and historical mini-stories from around the world.",
-   "tags": [
-    "Kinshasa",
-    "Brazzaville",
-    "Congo River",
-    "Democratic Republic of the Congo",
-    "world capitals",
-    "African geography",
-    "megacities",
-    "world maps",
-    "human history",
-    "geography facts",
-    "Strange Borders",
-    "urban geography",
-    "Teke people",
-    "Humbu people",
-    "African capitals"
-   ],
-   "scenes": [
-    {
-     "cue": "closest capital cities",
-     "countries": [
-      "Democratic Republic of the Congo",
-      "Republic of the Congo"
-     ],
-     "focus": {
-      "lat": -4.325,
-      "lon": 15.322,
-      "span": 2.5
-     },
-     "labels": [
-      {
-       "name": "Kinshasa",
-       "lat": -4.4419,
-       "lon": 15.2663
-      },
-      {
-       "name": "Brazzaville",
-       "lat": -4.2634,
-       "lon": 15.2429
-      }
-     ]
-    },
-    {
-     "cue": "Teke and Humbu people",
-     "countries": [
-      "Democratic Republic of the Congo",
-      "Republic of the Congo"
-     ],
-     "focus": {
-      "lat": -4.325,
-      "lon": 15.322,
-      "span": 3.0
-     },
-     "labels": [
-      {
-       "name": "Congo River",
-       "lat": -4.3,
-       "lon": 15.5
-      }
-     ]
-    },
-    {
-     "cue": "founded Léopoldville on the southern bank",
-     "countries": [
-      "Democratic Republic of the Congo"
-     ],
-     "focus": {
-      "lat": -4.4419,
-      "lon": 15.2663,
-      "span": 1.0
-     },
-     "labels": [
-      {
-       "name": "Kinshasa",
-       "lat": -4.4419,
-       "lon": 15.2663
-      }
-     ]
-    },
-    {
-     "cue": "Subscribe to Strange Borders",
-     "countries": [
-      "Democratic Republic of the Congo",
-      "Republic of the Congo"
-     ],
-     "focus": {
-      "lat": -4.325,
-      "lon": 15.322,
-      "span": 5.0
-     },
-     "labels": [
-      {
-       "name": "Kinshasa",
-       "lat": -4.4419,
-       "lon": 15.2663
-      },
-      {
-       "name": "Brazzaville",
-       "lat": -4.2634,
-       "lon": 15.2429
-      }
-     ]
-    }
-   ],
-   "topic": "How Kinshasa and Brazzaville became the world's closest capital cities separated only by the rushing Congo River",
-   "map": {
-    "cue": "closest capital cities",
-    "countries": [
-     "Democratic Republic of the Congo",
-     "Republic of the Congo"
-    ],
-    "focus": {
-     "lat": -4.325,
-     "lon": 15.322,
-     "span": 2.5
-    },
-    "labels": [
-     {
-      "name": "Kinshasa",
-      "lat": -4.4419,
-      "lon": 15.2663
-     },
-     {
-      "name": "Brazzaville",
-      "lat": -4.2634,
-      "lon": 15.2429
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Kinshasa"
-   ]
-  },
-  {
    "title": "The Amazon's Roaring Tidal Bore",
    "thumb_words": "Amazon Pororoca Wave",
    "text": "The Amazon River discharges more water than the next seven largest independent rivers combined. This colossal outflow meets the incoming Atlantic tide, triggering a massive tidal bore called the Pororoca. Ocean waters surge miles inland against the river's massive current, generating deafening waves that snap ancient trees and alter coastlines. This intense hydraulic collision happens because the river's immense volume collides head-on with ocean tides. Like this map mystery and subscribe for more.",
@@ -563,6 +425,11 @@
    "topic": "Why the Skeleton Coast of Namibia remains one of the world's most treacherous marine graveyards due to clashing cold and warm currents",
    "date": "2026-12-31",
    "video_id": "LJbp-BhCaPQ"
+  },
+  {
+   "topic": "How Kinshasa and Brazzaville became the world's closest capital cities separated only by the rushing Congo River",
+   "date": "2026-12-31",
+   "video_id": "FpNwQ9ZSd-4"
   }
  ]
 }
