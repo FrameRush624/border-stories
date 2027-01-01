@@ -19,140 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "The Cartographic Myth of the Bermuda Triangle",
-   "thumb_words": "Bermuda Triangle Myth",
-   "text": "The Bermuda Triangle in the North Atlantic claims no more ships than any other busy ocean zone. This famous cartographic mystery began when writers sensationalized routine maritime losses near the British territory of Bermuda. In reality, heavy commercial traffic and unpredictable recurving tropical cyclones explain the historical disappearances. Lloyd's of London confirms no statistical spike in wrecks here. The map simply highlights human imagination over maritime insurance data. Like this map mystery and subscribe for more.",
-   "description": "The Bermuda Triangle remains one of the world's most enduring cultural myths, yet actual maritime and insurance data reveal a much simpler reality. Located in the North Atlantic Ocean, the British Overseas Territory of Bermuda sits far from the mythical dangers often depicted in popular culture. While the region is indeed prone to severe weather from recurving tropical cyclones, commercial ship traffic moves through these waters constantly without suffering disproportionate losses. This short explores how sensationalized storytelling transformed a routine shipping lane into a legendary cartographic mystery.\n\nBy examining historical records from marine insurers like Lloyd's of London, we see that ship loss rates inside the triangle match those of any other comparable stretch of open ocean. The myth relies heavily on human imagination and media amplification rather than statistical anomalies. Discover how geography, severe weather, and human storytelling combined to map a phantom danger onto the North Atlantic, and join us at Strange Borders for more fascinating stories hidden right on the map.",
-   "tags": [
-    "Bermuda Triangle",
-    "North Atlantic",
-    "Bermuda",
-    "maritime history",
-    "cartography",
-    "geography",
-    "shipwrecks",
-    "tropical cyclones",
-    "British Overseas Territory",
-    "ocean history",
-    "map mysteries",
-    "world geography",
-    "historical myths",
-    "shipping lanes",
-    "navigation"
-   ],
-   "scenes": [
-    {
-     "cue": "The Bermuda Triangle in the North Atlantic",
-     "countries": [
-      "United Kingdom",
-      "United States"
-     ],
-     "focus": {
-      "lat": 28.0,
-      "lon": -66.0,
-      "span": 40.0
-     },
-     "labels": [
-      {
-       "name": "Bermuda Triangle",
-       "lat": 25.0,
-       "lon": -71.0
-      },
-      {
-       "name": "Bermuda",
-       "lat": 32.3,
-       "lon": -64.7
-      }
-     ]
-    },
-    {
-     "cue": "near the British territory of Bermuda",
-     "countries": [
-      "United Kingdom"
-     ],
-     "focus": {
-      "lat": 32.3,
-      "lon": -64.7,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Bermuda",
-       "lat": 32.3,
-       "lon": -64.7
-      }
-     ]
-    },
-    {
-     "cue": "unpredictable recurving tropical cyclones",
-     "countries": [
-      "United States"
-     ],
-     "focus": {
-      "lat": 25.0,
-      "lon": -75.0,
-      "span": 30.0
-     },
-     "labels": [
-      {
-       "name": "Atlantic Ocean",
-       "lat": 28.0,
-       "lon": -65.0
-      }
-     ]
-    },
-    {
-     "cue": "no statistical spike in wrecks here",
-     "countries": [
-      "United Kingdom",
-      "United States"
-     ],
-     "focus": {
-      "lat": 30.0,
-      "lon": -60.0,
-      "span": 50.0
-     },
-     "labels": [
-      {
-       "name": "North Atlantic",
-       "lat": 32.0,
-       "lon": -60.0
-      }
-     ]
-    }
-   ],
-   "topic": "How the Bermuda Triangle gained its enduring cartographic mystery status despite having no statistically higher rate of shipwrecks",
-   "map": {
-    "cue": "The Bermuda Triangle in the North Atlantic",
-    "countries": [
-     "United Kingdom",
-     "United States"
-    ],
-    "focus": {
-     "lat": 28.0,
-     "lon": -66.0,
-     "span": 40.0
-    },
-    "labels": [
-     {
-      "name": "Bermuda Triangle",
-      "lat": 25.0,
-      "lon": -71.0
-     },
-     {
-      "name": "Bermuda",
-      "lat": 32.3,
-      "lon": -64.7
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Bermuda"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -486,6 +353,11 @@
    "topic": "How the Atacama Desert's extreme aridity preserves ancient wooden mines and prehistoric mummies for thousands of years",
    "date": "2027-01-01",
    "video_id": "kUW2Zvo_EnY"
+  },
+  {
+   "topic": "How the Bermuda Triangle gained its enduring cartographic mystery status despite having no statistically higher rate of shipwrecks",
+   "date": "2027-01-01",
+   "video_id": "in09uadV47s"
   }
  ]
 }
