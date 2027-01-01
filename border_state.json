@@ -19,132 +19,7 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [
-  {
-   "title": "Why Austria-Hungary Was Actually Two States",
-   "thumb_words": "Dual Monarchy Map",
-   "text": "Austria-Hungary was a major European power, but it operated as two largely self-governing states under a single monarch. Following the Austro-Prussian War, the Austro-Hungarian Compromise of 1867 formed this dual monarchy out of the Habsburg lands. This unique union gave Hungary equal status to Austria within Central Europe. The empire lasted until Hungary terminated the union in 1918 at the end of World War I. Like this map mystery and subscribe for more.",
-   "description": "Discover the unique geopolitical structure of Austria-Hungary, a multinational empire in Central Europe that existed as a constitutional dual monarchy between 1867 and 1918.\n\nFormed through the Austro-Hungarian Compromise of 1867 in the aftermath of the Austro-Prussian War, the empire united two largely self-governing states under a single monarch who served as both Emperor of Austria and Apostolic King of Hungary.\n\nAs Europe's second-largest country by area and third-most populous, the empire represented the final constitutional phase of the Habsburg monarchy before its dissolution at the end of World War I in 1918.",
-   "tags": [
-    "Austria-Hungary",
-    "Austro-Hungarian Empire",
-    "Central Europe",
-    "Habsburg Monarchy",
-    "Dual Monarchy",
-    "World War I",
-    "Austro-Prussian War",
-    "Hungarian history",
-    "European history",
-    "geopolitics",
-    "historical maps",
-    "map history",
-    "empires",
-    "Strange Borders"
-   ],
-   "scenes": [
-    {
-     "cue": "Austria-Hungary was a major European power",
-     "countries": [
-      "Austria",
-      "Hungary"
-     ],
-     "focus": {
-      "lat": 47.5,
-      "lon": 16.5,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Austria-Hungary",
-       "lat": 47.5,
-       "lon": 16.5
-      }
-     ]
-    },
-    {
-     "cue": "the Austro-Hungarian Compromise of 1867",
-     "countries": [
-      "Austria",
-      "Hungary",
-      "Germany"
-     ],
-     "focus": {
-      "lat": 49.0,
-      "lon": 14.0,
-      "span": 20.0
-     },
-     "labels": [
-      {
-       "name": "Compromise of 1867",
-       "lat": 48.2,
-       "lon": 16.3
-      }
-     ]
-    },
-    {
-     "cue": "gave Hungary equal status to Austria",
-     "countries": [
-      "Hungary",
-      "Austria"
-     ],
-     "focus": {
-      "lat": 47.49,
-      "lon": 19.04,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Budapest",
-       "lat": 47.49,
-       "lon": 19.04
-      }
-     ]
-    },
-    {
-     "cue": "terminated the union in 1918",
-     "countries": [
-      "Austria",
-      "Hungary"
-     ],
-     "focus": {
-      "lat": 47.0,
-      "lon": 18.0,
-      "span": 25.0
-     },
-     "labels": [
-      {
-       "name": "End of WWI",
-       "lat": 48.0,
-       "lon": 17.0
-      }
-     ]
-    }
-   ],
-   "topic": "Why the flat plains of Hungary's Pannonian Basin created a unique pastoral geography that isolated early Magyar settlers",
-   "map": {
-    "cue": "Austria-Hungary was a major European power",
-    "countries": [
-     "Austria",
-     "Hungary"
-    ],
-    "focus": {
-     "lat": 47.5,
-     "lon": 16.5,
-     "span": 15.0
-    },
-    "labels": [
-     {
-      "name": "Austria-Hungary",
-      "lat": 47.5,
-      "lon": 16.5
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Austria-Hungary"
-   ]
-  }
- ],
+ "queue": [],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -463,6 +338,11 @@
    "topic": "How the volcanic caldera of Santorini preserves the layered geological history of one of antiquity's most violent Bronze Age eruptions",
    "date": "2027-01-01",
    "video_id": "hLrIgerpRqY"
+  },
+  {
+   "topic": "Why the flat plains of Hungary's Pannonian Basin created a unique pastoral geography that isolated early Magyar settlers",
+   "date": "2027-01-01",
+   "video_id": "Ep5w5iLXBds"
   }
  ]
 }
