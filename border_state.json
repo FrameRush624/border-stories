@@ -21,125 +21,6 @@
  ],
  "queue": [
   {
-   "title": "Why the Atacama Desert Preserves Ancient Mummies",
-   "thumb_words": "Atacama Desert Mummies",
-   "text": "The Atacama Desert receives between one and two hundred millimeters of annual rainfall, creating an arid climate where evaporation severely exceeds precipitation. This extreme lack of moisture quickly dries out organic matter, preventing decay. As a result, the dry conditions naturally preserve ancient human and animal remains and wooden mines for thousands of years without chemical embalming. Like this map mystery and subscribe for more.",
-   "description": "The Atacama Desert provides one of the most extreme arid climates on Earth, where severe evaporation outpaces meager rainfall. This intense dryness creates an environment lacking the moisture necessary for organic decay. \n\nWithout bacteria and moisture to break down organic matter, bodies and wooden structures left in the desert undergo natural desiccation. This accidental preservation locks in physical details for millennia.\n\nStrange Borders explores the physical geography and historical wonders hidden across our planet. Subscribe for more factual mini-stories about our world.",
-   "tags": [
-    "Atacama Desert",
-    "desert climate",
-    "natural mummies",
-    "arid climate",
-    "Chile geography",
-    "ancient mines",
-    "mummification",
-    "world geography",
-    "strange borders",
-    "physical geography",
-    "natural preservation",
-    "geography history"
-   ],
-   "scenes": [
-    {
-     "cue": "The Atacama Desert receives",
-     "countries": [
-      "Chile",
-      "Peru"
-     ],
-     "focus": {
-      "lat": -24.5,
-      "lon": -69.2,
-      "span": 12.0
-     },
-     "labels": [
-      {
-       "name": "Atacama Desert",
-       "lat": -24.5,
-       "lon": -69.2
-      }
-     ]
-    },
-    {
-     "cue": "creating an arid climate",
-     "countries": [
-      "Chile"
-     ],
-     "focus": {
-      "lat": -22.0,
-      "lon": -69.0,
-      "span": 10.0
-     },
-     "labels": [
-      {
-       "name": "Arid Zone",
-       "lat": -22.0,
-       "lon": -69.0
-      }
-     ]
-    },
-    {
-     "cue": "preventing decay",
-     "countries": [
-      "Chile"
-     ],
-     "focus": {
-      "lat": -23.0,
-      "lon": -70.0,
-      "span": 8.0
-     },
-     "labels": [
-      {
-       "name": "Dry Basin",
-       "lat": -23.0,
-       "lon": -70.0
-      }
-     ]
-    },
-    {
-     "cue": "Subscribe to Strange Borders",
-     "countries": [
-      "Chile"
-     ],
-     "focus": {
-      "lat": -24.5,
-      "lon": -69.2,
-      "span": 15.0
-     },
-     "labels": [
-      {
-       "name": "Atacama Desert",
-       "lat": -24.5,
-       "lon": -69.2
-      }
-     ]
-    }
-   ],
-   "topic": "How the Atacama Desert's extreme aridity preserves ancient wooden mines and prehistoric mummies for thousands of years",
-   "map": {
-    "cue": "The Atacama Desert receives",
-    "countries": [
-     "Chile",
-     "Peru"
-    ],
-    "focus": {
-     "lat": -24.5,
-     "lon": -69.2,
-     "span": 12.0
-    },
-    "labels": [
-     {
-      "name": "Atacama Desert",
-      "lat": -24.5,
-      "lon": -69.2
-     }
-    ]
-   },
-   "sources": [
-    "https://en.wikipedia.org/wiki/Mummy",
-    "https://en.wikipedia.org/wiki/Desert_climate"
-   ]
-  },
-  {
    "title": "The Cartographic Myth of the Bermuda Triangle",
    "thumb_words": "Bermuda Triangle Myth",
    "text": "The Bermuda Triangle in the North Atlantic claims no more ships than any other busy ocean zone. This famous cartographic mystery began when writers sensationalized routine maritime losses near the British territory of Bermuda. In reality, heavy commercial traffic and unpredictable recurving tropical cyclones explain the historical disappearances. Lloyd's of London confirms no statistical spike in wrecks here. The map simply highlights human imagination over maritime insurance data. Like this map mystery and subscribe for more.",
@@ -600,6 +481,11 @@
    "topic": "How the steep terraces of the Philippine Cordilleras carved into mountain slopes allow ancient rice cultivation at high altitudes",
    "date": "2027-01-01",
    "video_id": "srsc-VlE6qs"
+  },
+  {
+   "topic": "How the Atacama Desert's extreme aridity preserves ancient wooden mines and prehistoric mummies for thousands of years",
+   "date": "2027-01-01",
+   "video_id": "kUW2Zvo_EnY"
   }
  ]
 }
