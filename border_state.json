@@ -19,7 +19,259 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Why the Atacama Desert Preserves Ancient Mummies",
+   "thumb_words": "Atacama Desert Mummies",
+   "text": "The Atacama Desert receives between one and two hundred millimeters of annual rainfall, creating an arid climate where evaporation severely exceeds precipitation. This extreme lack of moisture quickly dries out organic matter, preventing decay. As a result, the dry conditions naturally preserve ancient human and animal remains and wooden mines for thousands of years without chemical embalming. Like this map mystery and subscribe for more.",
+   "description": "The Atacama Desert provides one of the most extreme arid climates on Earth, where severe evaporation outpaces meager rainfall. This intense dryness creates an environment lacking the moisture necessary for organic decay. \n\nWithout bacteria and moisture to break down organic matter, bodies and wooden structures left in the desert undergo natural desiccation. This accidental preservation locks in physical details for millennia.\n\nStrange Borders explores the physical geography and historical wonders hidden across our planet. Subscribe for more factual mini-stories about our world.",
+   "tags": [
+    "Atacama Desert",
+    "desert climate",
+    "natural mummies",
+    "arid climate",
+    "Chile geography",
+    "ancient mines",
+    "mummification",
+    "world geography",
+    "strange borders",
+    "physical geography",
+    "natural preservation",
+    "geography history"
+   ],
+   "scenes": [
+    {
+     "cue": "The Atacama Desert receives",
+     "countries": [
+      "Chile",
+      "Peru"
+     ],
+     "focus": {
+      "lat": -24.5,
+      "lon": -69.2,
+      "span": 12.0
+     },
+     "labels": [
+      {
+       "name": "Atacama Desert",
+       "lat": -24.5,
+       "lon": -69.2
+      }
+     ]
+    },
+    {
+     "cue": "creating an arid climate",
+     "countries": [
+      "Chile"
+     ],
+     "focus": {
+      "lat": -22.0,
+      "lon": -69.0,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Arid Zone",
+       "lat": -22.0,
+       "lon": -69.0
+      }
+     ]
+    },
+    {
+     "cue": "preventing decay",
+     "countries": [
+      "Chile"
+     ],
+     "focus": {
+      "lat": -23.0,
+      "lon": -70.0,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Dry Basin",
+       "lat": -23.0,
+       "lon": -70.0
+      }
+     ]
+    },
+    {
+     "cue": "Subscribe to Strange Borders",
+     "countries": [
+      "Chile"
+     ],
+     "focus": {
+      "lat": -24.5,
+      "lon": -69.2,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Atacama Desert",
+       "lat": -24.5,
+       "lon": -69.2
+      }
+     ]
+    }
+   ],
+   "topic": "How the Atacama Desert's extreme aridity preserves ancient wooden mines and prehistoric mummies for thousands of years",
+   "map": {
+    "cue": "The Atacama Desert receives",
+    "countries": [
+     "Chile",
+     "Peru"
+    ],
+    "focus": {
+     "lat": -24.5,
+     "lon": -69.2,
+     "span": 12.0
+    },
+    "labels": [
+     {
+      "name": "Atacama Desert",
+      "lat": -24.5,
+      "lon": -69.2
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mummy",
+    "https://en.wikipedia.org/wiki/Desert_climate"
+   ]
+  },
+  {
+   "title": "The Cartographic Myth of the Bermuda Triangle",
+   "thumb_words": "Bermuda Triangle Myth",
+   "text": "The Bermuda Triangle in the North Atlantic claims no more ships than any other busy ocean zone. This famous cartographic mystery began when writers sensationalized routine maritime losses near the British territory of Bermuda. In reality, heavy commercial traffic and unpredictable recurving tropical cyclones explain the historical disappearances. Lloyd's of London confirms no statistical spike in wrecks here. The map simply highlights human imagination over maritime insurance data. Like this map mystery and subscribe for more.",
+   "description": "The Bermuda Triangle remains one of the world's most enduring cultural myths, yet actual maritime and insurance data reveal a much simpler reality. Located in the North Atlantic Ocean, the British Overseas Territory of Bermuda sits far from the mythical dangers often depicted in popular culture. While the region is indeed prone to severe weather from recurving tropical cyclones, commercial ship traffic moves through these waters constantly without suffering disproportionate losses. This short explores how sensationalized storytelling transformed a routine shipping lane into a legendary cartographic mystery.\n\nBy examining historical records from marine insurers like Lloyd's of London, we see that ship loss rates inside the triangle match those of any other comparable stretch of open ocean. The myth relies heavily on human imagination and media amplification rather than statistical anomalies. Discover how geography, severe weather, and human storytelling combined to map a phantom danger onto the North Atlantic, and join us at Strange Borders for more fascinating stories hidden right on the map.",
+   "tags": [
+    "Bermuda Triangle",
+    "North Atlantic",
+    "Bermuda",
+    "maritime history",
+    "cartography",
+    "geography",
+    "shipwrecks",
+    "tropical cyclones",
+    "British Overseas Territory",
+    "ocean history",
+    "map mysteries",
+    "world geography",
+    "historical myths",
+    "shipping lanes",
+    "navigation"
+   ],
+   "scenes": [
+    {
+     "cue": "The Bermuda Triangle in the North Atlantic",
+     "countries": [
+      "United Kingdom",
+      "United States"
+     ],
+     "focus": {
+      "lat": 28.0,
+      "lon": -66.0,
+      "span": 40.0
+     },
+     "labels": [
+      {
+       "name": "Bermuda Triangle",
+       "lat": 25.0,
+       "lon": -71.0
+      },
+      {
+       "name": "Bermuda",
+       "lat": 32.3,
+       "lon": -64.7
+      }
+     ]
+    },
+    {
+     "cue": "near the British territory of Bermuda",
+     "countries": [
+      "United Kingdom"
+     ],
+     "focus": {
+      "lat": 32.3,
+      "lon": -64.7,
+      "span": 10.0
+     },
+     "labels": [
+      {
+       "name": "Bermuda",
+       "lat": 32.3,
+       "lon": -64.7
+      }
+     ]
+    },
+    {
+     "cue": "unpredictable recurving tropical cyclones",
+     "countries": [
+      "United States"
+     ],
+     "focus": {
+      "lat": 25.0,
+      "lon": -75.0,
+      "span": 30.0
+     },
+     "labels": [
+      {
+       "name": "Atlantic Ocean",
+       "lat": 28.0,
+       "lon": -65.0
+      }
+     ]
+    },
+    {
+     "cue": "no statistical spike in wrecks here",
+     "countries": [
+      "United Kingdom",
+      "United States"
+     ],
+     "focus": {
+      "lat": 30.0,
+      "lon": -60.0,
+      "span": 50.0
+     },
+     "labels": [
+      {
+       "name": "North Atlantic",
+       "lat": 32.0,
+       "lon": -60.0
+      }
+     ]
+    }
+   ],
+   "topic": "How the Bermuda Triangle gained its enduring cartographic mystery status despite having no statistically higher rate of shipwrecks",
+   "map": {
+    "cue": "The Bermuda Triangle in the North Atlantic",
+    "countries": [
+     "United Kingdom",
+     "United States"
+    ],
+    "focus": {
+     "lat": 28.0,
+     "lon": -66.0,
+     "span": 40.0
+    },
+    "labels": [
+     {
+      "name": "Bermuda Triangle",
+      "lat": 25.0,
+      "lon": -71.0
+     },
+     {
+      "name": "Bermuda",
+      "lat": 32.3,
+      "lon": -64.7
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bermuda"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -343,6 +595,11 @@
    "topic": "Why the flat plains of Hungary's Pannonian Basin created a unique pastoral geography that isolated early Magyar settlers",
    "date": "2027-01-01",
    "video_id": "Ep5w5iLXBds"
+  },
+  {
+   "topic": "How the steep terraces of the Philippine Cordilleras carved into mountain slopes allow ancient rice cultivation at high altitudes",
+   "date": "2027-01-01",
+   "video_id": "srsc-VlE6qs"
   }
  ]
 }
