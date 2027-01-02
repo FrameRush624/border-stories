@@ -19,7 +19,254 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Socotra: The Island Isolated For Millions of Years",
+   "thumb_words": "Alien Island Flora",
+   "text": "Socotra sits isolated in the Indian Ocean, holding a bizarre flora found nowhere else on Earth. Tectonic forces split this landmass away from the African supercontinent millions of years ago. Trapped in a harsh, arid climate, surviving plants evolved alien shapes like the iconic dragon's blood tree. Geographic isolation forged a living laboratory of endemic species. Like this map mystery and subscribe for more.",
+   "description": "Discover the incredible evolutionary history of Socotra, an isolated island in the Indian Ocean boasting a bizarre and unique flora found nowhere else on our planet. Through millions of years of geographic separation caused by tectonic plate movement, this landmass developed an ecosystem entirely distinct from mainland Africa and Asia.\n\nLearn how harsh climates and extreme isolation shaped iconic plant species like the umbrella-shaped dragon's blood tree, creating a true living laboratory for botanists and nature enthusiasts alike. Join us as we explore the physical geography and natural wonders that make remote territories so extraordinary.\n\nStrange Borders brings you fascinating, lesser-known geography and history stories from across the globe. Hit subscribe to uncover more hidden marvels mapped out across our world.",
+   "tags": [
+    "Socotra",
+    "Indian Ocean",
+    "island geography",
+    "endemic flora",
+    "dragons blood tree",
+    "tectonic plates",
+    "evolutionary biology",
+    "island biogeography",
+    "natural history",
+    "remote islands",
+    "botany",
+    "world geography",
+    "Strange Borders"
+   ],
+   "scenes": [
+    {
+     "cue": "Socotra sits isolated in the Indian Ocean",
+     "countries": [
+      "Yemen"
+     ],
+     "focus": {
+      "lat": 12.4634,
+      "lon": 53.8237,
+      "span": 8
+     },
+     "labels": [
+      {
+       "name": "Socotra",
+       "lat": 12.4634,
+       "lon": 53.8237
+      }
+     ]
+    },
+    {
+     "cue": "Tectonic forces split this landmass away",
+     "countries": [
+      "Yemen",
+      "Somalia"
+     ],
+     "focus": {
+      "lat": 10.5,
+      "lon": 51.0,
+      "span": 20
+     },
+     "labels": [
+      {
+       "name": "Indian Ocean",
+       "lat": 10.5,
+       "lon": 53.0
+      }
+     ]
+    },
+    {
+     "cue": "surviving plants evolved alien shapes",
+     "countries": [
+      "Yemen"
+     ],
+     "focus": {
+      "lat": 12.4634,
+      "lon": 53.8237,
+      "span": 5
+     },
+     "labels": [
+      {
+       "name": "Socotra Island",
+       "lat": 12.4634,
+       "lon": 53.8237
+      }
+     ]
+    },
+    {
+     "cue": "Subscribe to Strange Borders",
+     "countries": [
+      "Yemen"
+     ],
+     "focus": {
+      "lat": 12.4634,
+      "lon": 53.8237,
+      "span": 10
+     },
+     "labels": [
+      {
+       "name": "Socotra",
+       "lat": 12.4634,
+       "lon": 53.8237
+      }
+     ]
+    }
+   ],
+   "topic": "How the remote island of Socotra developed a bizarre endemic flora isolated for millions of years in the Indian Ocean",
+   "map": {
+    "cue": "Socotra sits isolated in the Indian Ocean",
+    "countries": [
+     "Yemen"
+    ],
+    "focus": {
+     "lat": 12.4634,
+     "lon": 53.8237,
+     "span": 8
+    },
+    "labels": [
+     {
+      "name": "Socotra",
+      "lat": 12.4634,
+      "lon": 53.8237
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   ]
+  },
+  {
+   "title": "The Atlantic Island Without An Airport",
+   "thumb_words": "Most Remote Island",
+   "text": "Tristan da Cunha has no airstrip because sheer volcanic cliffs block every flat inch of land. Settlers rely entirely on a single rocky anchorage and a grueling six-day boat journey to South Africa. Portuguese explorers first discovered the remote island in 1502 as they rounded the African continent. Today, cargo ships remain the only lifeline for residents. Like this map mystery and subscribe for more.",
+   "description": "Discover the extraordinary geographic isolation of Tristan da Cunha, a volcanic island in the South Atlantic Ocean that operates entirely without an airstrip. Lacking any flat terrain suitable for aviation infrastructure due to sheer cliffs, the island relies strictly on maritime transport.\n\nOriginally discovered by Portuguese explorers in 1502 while navigating around the African continent, this remote territory forms part of a British overseas territory alongside Saint Helena and Ascension. Residents depend on a single rocky anchorage and a multi-day boat voyage to South Africa for supplies and travel.\n\nExplore more fascinating geographic anomalies, forgotten historical trade routes, and isolated human settlements by subscribing to Strange Borders, your channel for world geography, maps, and history.",
+   "tags": [
+    "Tristan da Cunha",
+    "South Atlantic",
+    "volcanic island",
+    "remote islands",
+    "geography",
+    "British overseas territory",
+    "African continent",
+    "Portuguese explorers",
+    "maritime transport",
+    "island isolation",
+    "world geography",
+    "history maps",
+    "oceanic islands"
+   ],
+   "scenes": [
+    {
+     "cue": "Tristan da Cunha has no airstrip",
+     "countries": [
+      "South Africa",
+      "United Kingdom"
+     ],
+     "focus": {
+      "lat": -37.108,
+      "lon": -12.283,
+      "span": 10
+     },
+     "labels": [
+      {
+       "name": "Tristan da Cunha",
+       "lat": -37.108,
+       "lon": -12.283
+      }
+     ]
+    },
+    {
+     "cue": "rely entirely on a single rocky anchorage",
+     "countries": [
+      "South Africa",
+      "United Kingdom"
+     ],
+     "focus": {
+      "lat": -37.108,
+      "lon": -12.283,
+      "span": 5
+     },
+     "labels": [
+      {
+       "name": "Edinburgh of the Seven Seas",
+       "lat": -37.067,
+       "lon": -12.316
+      }
+     ]
+    },
+    {
+     "cue": "Portuguese explorers first discovered the remote island",
+     "countries": [
+      "Portugal",
+      "South Africa",
+      "United Kingdom"
+     ],
+     "focus": {
+      "lat": -25.0,
+      "lon": -5.0,
+      "span": 45
+     },
+     "labels": [
+      {
+       "name": "Tristan da Cunha",
+       "lat": -37.108,
+       "lon": -12.283
+      }
+     ]
+    },
+    {
+     "cue": "cargo ships remain the only lifeline",
+     "countries": [
+      "South Africa",
+      "United Kingdom"
+     ],
+     "focus": {
+      "lat": -33.924,
+      "lon": 18.424,
+      "span": 30
+     },
+     "labels": [
+      {
+       "name": "Cape Town",
+       "lat": -33.924,
+       "lon": 18.424
+      },
+      {
+       "name": "Tristan da Cunha",
+       "lat": -37.108,
+       "lon": -12.283
+      }
+     ]
+    }
+   ],
+   "topic": "Why Tristan da Cunha operates without an airstrip, relying entirely on a single rocky anchorage and a months-long boat journey to South Africa",
+   "map": {
+    "cue": "Tristan da Cunha has no airstrip",
+    "countries": [
+     "South Africa",
+     "United Kingdom"
+    ],
+    "focus": {
+     "lat": -37.108,
+     "lon": -12.283,
+     "span": 10
+    },
+    "labels": [
+     {
+      "name": "Tristan da Cunha",
+      "lat": -37.108,
+      "lon": -12.283
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Saint_Helena"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -381,6 +628,11 @@
    "topic": "Why Iceland's Eldfell volcano eruption on Heimaey prompted residents to pump freezing seawater to save their vital fishing harbor",
    "date": "2027-01-02",
    "video_id": "Bq_FIx2FSSk"
+  },
+  {
+   "topic": "How the Namib Desert's massive linear sand dunes form parallel corridors shaped by persistent offshore winds and Atlantic fog",
+   "date": "2027-01-02",
+   "video_id": "fHyuzOo5gXo"
   }
  ]
 }
