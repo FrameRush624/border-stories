@@ -19,7 +19,245 @@
    "date": "2026-12-29"
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "title": "Why the Nazca Lines Lasted Millennia",
+   "thumb_words": "Nazca Lines Preserved",
+   "text": "Across Peru's arid western coastal plains, massive ancient geoglyphs remain perfectly intact after centuries of exposure. This astonishing survival happens because the Pampa Colorada features a rare geological surface. A dark upper layer of iron-oxide pebbles covers a lighter subsoil. When the ancient Nazca culture cleared away surface stones to draw giant figures, the exposed pale earth stood out sharply. Because this coastal desert gets almost no rainfall or wind erosion, these colossal designs endured unchanged. Like this map mystery and subscribe for more.",
+   "description": "The Nazca Lines of Peru represent one of the most enduring archaeological mysteries in the world, carved into the arid earth centuries ago by the pre-Columbian Nazca culture. Located within the desert landscape of western South America, these massive geoglyphs have survived centuries of human history and environmental exposure. Their remarkable preservation is entirely a result of the unique geology and hyper-arid climate of the Pampa Colorada. \n\nUnlike regions subjected to heavy windstorms or frequent rainfall, this specific stretch of the Peruvian coast experiences minimal erosion. The surface of the plateau consists of dark, iron-oxide-coated pebbles that contrast sharply with the lighter-colored subsoil underneath. When ancient builders cleared the dark surface rocks to outline their geometric shapes and animal figures, the permanent contrast remained untouched by weather. Explore the geography and history behind the world's most fascinating landscapes with Strange Borders.",
+   "tags": [
+    "Nazca Lines",
+    "Peru history",
+    "ancient civilizations",
+    "South America geography",
+    "pre-Columbian history",
+    "Pampa Colorada",
+    "Peruvian coast",
+    "Nazca culture",
+    "archaeological wonders",
+    "desert geology",
+    "world geography",
+    "historical mysteries",
+    "Strange Borders"
+   ],
+   "scenes": [
+    {
+     "cue": "Across Peru's arid western coastal plains",
+     "countries": [
+      "Peru"
+     ],
+     "focus": {
+      "lat": -14.7378,
+      "lon": -75.1299,
+      "span": 5.0
+     },
+     "labels": [
+      {
+       "name": "Pampa Colorada",
+       "lat": -14.7378,
+       "lon": -75.1299
+      }
+     ]
+    },
+    {
+     "cue": "The ancient Nazca culture cleared away surface stones",
+     "countries": [
+      "Peru"
+     ],
+     "focus": {
+      "lat": -14.8333,
+      "lon": -75.1333,
+      "span": 1.0
+     },
+     "labels": [
+      {
+       "name": "Nazca Lines",
+       "lat": -14.8333,
+       "lon": -75.1333
+      }
+     ]
+    },
+    {
+     "cue": "This coastal desert gets almost no rainfall",
+     "countries": [
+      "Peru",
+      "Chile"
+     ],
+     "focus": {
+      "lat": -20.0,
+      "lon": -70.0,
+      "span": 15.0
+     },
+     "labels": [
+      {
+       "name": "Atacama Desert",
+       "lat": -22.0,
+       "lon": -69.0
+      }
+     ]
+    },
+    {
+     "cue": "Subscribe to Strange Borders",
+     "countries": [
+      "Peru"
+     ],
+     "focus": {
+      "lat": -9.19,
+      "lon": -75.0152,
+      "span": 25.0
+     },
+     "labels": [
+      {
+       "name": "Peru",
+       "lat": -9.19,
+       "lon": -75.0152
+      }
+     ]
+    }
+   ],
+   "topic": "Why the Nazca Lines in Peru remain perfectly preserved across centuries due to the unique geology of the Pampa Colorada",
+   "map": {
+    "cue": "Across Peru's arid western coastal plains",
+    "countries": [
+     "Peru"
+    ],
+    "focus": {
+     "lat": -14.7378,
+     "lon": -75.1299,
+     "span": 5.0
+    },
+    "labels": [
+     {
+      "name": "Pampa Colorada",
+      "lat": -14.7378,
+      "lon": -75.1299
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/History_of_Peru",
+    "https://en.wikipedia.org/wiki/Peru"
+   ]
+  },
+  {
+   "title": "Saving Heimaey's Harbor From Lava",
+   "thumb_words": "Pumping Seawater at Volcano",
+   "text": "In January nineteen seventy-three, Iceland's Eldfell volcano erupted on Heimaey island, destroying half the town and threatening to close its vital fishing harbor. Without this harbor, the island's entire fishing economy would collapse. To save it, residents pumped freezing seawater directly onto the advancing lava wall, cooling and diverting the molten rock away from the port. This desperate intervention preserved the harbor and its primary income source. Like this map mystery and subscribe for more.",
+   "description": "In January 1973, the Eldfell volcano erupted unexpectedly on Heimaey, the largest and most populated island off Iceland's south coast. The sudden lava flow destroyed half the town and threatened to seal off the local harbor, which served as the community's primary economic lifeline and main source of income.\n\nFaced with total economic ruin, residents and authorities launched an unprecedented engineering effort. They used high-powered pumps to blast freezing seawater directly onto the edge of the advancing lava flow. This massive cooling operation successfully solidified the molten rock, halting its progress and redirecting it away from the crucial harbor entrance.\n\nThis ingenious defense saved the island's vital maritime infrastructure, allowing the fishing community to survive and rebuild. Discover more fascinating human and geographical mini-stories from around the world by subscribing to Strange Borders.",
+   "tags": [
+    "Iceland",
+    "Eldfell",
+    "Heimaey",
+    "volcano",
+    "lava flow",
+    "Vestmannaeyjar",
+    "geography",
+    "natural disaster",
+    "history",
+    "fishing harbor",
+    "seawater cooling",
+    "island history",
+    "volcanic eruption",
+    "strange borders"
+   ],
+   "scenes": [
+    {
+     "cue": "Iceland's Eldfell volcano erupted on Heimaey",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 63.4395,
+      "lon": -20.2704,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Heimaey",
+       "lat": 63.4395,
+       "lon": -20.2704
+      }
+     ]
+    },
+    {
+     "cue": "destroying half the town and threatening to close its vital fishing harbor",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 63.4395,
+      "lon": -20.2704,
+      "span": 0.3
+     },
+     "labels": [
+      {
+       "name": "Eldfell",
+       "lat": 63.437,
+       "lon": -20.252
+      }
+     ]
+    },
+    {
+     "cue": "residents pumped freezing seawater directly onto the advancing lava wall",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 63.442,
+      "lon": -20.268,
+      "span": 0.3
+     },
+     "labels": [
+      {
+       "name": "Heimaey Harbor",
+       "lat": 63.444,
+       "lon": -20.272
+      }
+     ]
+    },
+    {
+     "cue": "This desperate intervention preserved the harbor and its primary income source",
+     "countries": [
+      "Iceland"
+     ],
+     "focus": {
+      "lat": 63.4395,
+      "lon": -20.2704,
+      "span": 8.0
+     },
+     "labels": [
+      {
+       "name": "Vestmannaeyjar",
+       "lat": 63.4395,
+       "lon": -20.2704
+      }
+     ]
+    }
+   ],
+   "topic": "Why Iceland's Eldfell volcano eruption on Heimaey prompted residents to pump freezing seawater to save their vital fishing harbor",
+   "map": {
+    "cue": "Iceland's Eldfell volcano erupted on Heimaey",
+    "countries": [
+     "Iceland"
+    ],
+    "focus": {
+     "lat": 63.4395,
+     "lon": -20.2704,
+     "span": 8.0
+    },
+    "labels": [
+     {
+      "name": "Heimaey",
+      "lat": 63.4395,
+      "lon": -20.2704
+     }
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Heimaey"
+   ]
+  }
+ ],
  "skipped": [
   "Baarle: the town split between Belgium and the Netherlands",
   "Why Alaska belongs to the United States",
@@ -366,6 +604,11 @@
    "topic": "How the Bermuda Triangle gained its enduring cartographic mystery status despite having no statistically higher rate of shipwrecks",
    "date": "2027-01-01",
    "video_id": "in09uadV47s"
+  },
+  {
+   "topic": "Why the remote volcanic island of Tristan da Cunha became the most isolated inhabited archipelago on Earth",
+   "date": "2027-01-02",
+   "video_id": "qG4vggPZ20k"
   }
  ]
 }
